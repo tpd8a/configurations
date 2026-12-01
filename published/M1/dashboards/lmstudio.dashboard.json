@@ -1,0 +1,68 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_9a58e757ed9a4b84a8fb430c6af24760",
+      "query" : {
+        "name" : "LMStudio",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT\n  REGEXP_EXTRACT(_raw, '^\\[([^\\]]+)\\]\\[([^\\]]+)\\](?:\\[([^\\]]+)\\])?\\s*([\\s\\S]*)$',\n\tARRAY['_time', 'level', 'component', 'message']),\n  _time, level, component, message, _source, _offset, _raw\nFROM server_logs.lines(path := '2026-1*\/2026-*log', break := '^\\[', max_events := 40000)"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_b15dcde09fcd42e6b991445d42ae4831",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "LMStudio",
+  "provenance" : {
+    "imported_at" : "2026-12-01T20:52:01Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_3a56aa70600c4368ac7845b4fd1da237",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_3a3c2d5fbfe94260b7a4bd85815184b1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1170f2429cd345dc96c4e1b600c95cb0",
+          "layout" : {
+            "height" : 520,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "LMStudio"
+              },
+              "data_source_ref" : "ds_9a58e757ed9a4b84a8fb430c6af24760",
+              "id" : "viz_3a3c2d5fbfe94260b7a4bd85815184b1",
+              "layer" : 1,
+              "title" : "LMStudio",
+              "type" : "events",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
