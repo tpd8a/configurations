@@ -1,7 +1,7 @@
 {
   "deviceId" : "mini",
   "groups" : [
-
+    "finance"
   ],
   "schemaVersion" : 1
 }
