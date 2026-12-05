@@ -3,7 +3,7 @@
   "deviceId" : "mini",
   "displayName" : "Mini",
   "groups" : [
-
+    "finance"
   ],
   "kind" : "mac",
   "layout" : 2,
