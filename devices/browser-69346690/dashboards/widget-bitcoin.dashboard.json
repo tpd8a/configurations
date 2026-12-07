@@ -1,0 +1,231 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_25cb04a849194d79ab04550d59192f93",
+      "query" : {
+        "alerts" : [
+          {
+            "actions" : [
+              {
+                "destination" : "test-hook",
+                "kind" : "webhook"
+              }
+            ],
+            "condition" : {
+              "kind" : "expression",
+              "text" : "close > 0"
+            },
+            "enabled" : false,
+            "id" : "225398BF-A834-498B-A2F9-11D5B001D776",
+            "message" : "BTC close {{value}}",
+            "name" : "Webhook live check (temp)",
+            "renotifyMinutes" : 1,
+            "runInBackground" : true,
+            "severity" : "Notice"
+          }
+        ],
+        "keep_history" : {
+          "mode" : "every",
+          "retention" : "1h"
+        },
+        "live_interval_ms" : 50,
+        "name" : "ds_btcusdt_price",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT symbol, priceChange, priceChangePercent, close FROM binance_spot.ws_ticker WHERE symbol = 'BTCUSDT'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_8ac00d436a2c402a8907d90063983667",
+      "query" : {
+        "chain" : {
+          "extend" : "ds_25cb04a849194d79ab04550d59192f93",
+          "query" : ""
+        },
+        "name" : "ds_2D927688",
+        "refresh_seconds" : 0,
+        "type" : "ds.chain"
+      }
+    }
+  ],
+  "id" : "dash_3fb94a79b40d4ec88c6205915a0e6414",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Widget Bitcoin",
+  "provenance" : {
+    "imported_at" : "2026-11-29T15:02:24Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_1aced39f476d4cfda07d23162d10fc71",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_8d0da384de7a43a79512e18b192e29d6"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_5c107e68145d4dd78e36013ebb18ac03",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_25cb04a849194d79ab04550d59192f93",
+              "id" : "viz_8d0da384de7a43a79512e18b192e29d6",
+              "layer" : 1,
+              "options" : {
+                "delta_field" : "priceChange",
+                "delta_pct_field" : "priceChangePercent",
+                "price_field" : "close"
+              },
+              "type" : "price_tile",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    },
+    {
+      "id" : "row_00185fd235274173abd27e3fa24bdf6a",
+      "layout" : {
+        "fill" : true
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_efccaf8bea61405c9977fdba63c485c2"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ffe00804e0a24bec80f7d4effc96ebc2",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "fieldOverrides" : {
+                  "priceChange" : {
+                    "fieldId" : "priceChange",
+                    "fillOpacity" : 0.55,
+                    "interpolation" : "smooth",
+                    "lineWidth" : 2.5
+                  }
+                },
+                "legend" : {
+                  "columns" : [
+                    "atCrosshair",
+                    "last",
+                    "first",
+                    "min",
+                    "mean",
+                    "max",
+                    "total",
+                    "count",
+                    "delta",
+                    "range"
+                  ],
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "style" : "table",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "DEC3F594-C0C1-4037-B11B-5DE7899B7B66",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "seriesOverrides" : {
+                            "priceChange" : {
+                              "excludeFromStack" : false,
+                              "fillOpacity" : 0.55,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "lineInterpolation" : "smooth",
+                              "lineWidth" : 2.5,
+                              "negate" : false
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "sma",
+                        "id" : "19F013F5-F7E0-4067-8D37-44687ADD72EA",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "sma",
+                          "index" : 0
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "ema",
+                        "id" : "7673B678-4D5D-4E66-94CD-AABC61380896",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "ema",
+                          "index" : 0
+                        }
+                      }
+                    ],
+                    "shapeId" : "line-over-time",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "arrival_ts"
+                        ],
+                        "y",
+                        [
+                          "priceChange"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_25cb04a849194d79ab04550d59192f93",
+              "id" : "viz_efccaf8bea61405c9977fdba63c485c2",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "stacked"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 2"
+    }
+  ]
+}
