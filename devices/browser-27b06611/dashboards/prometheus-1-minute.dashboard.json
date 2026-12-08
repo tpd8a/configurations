@@ -140,7 +140,7 @@
                 "version" : 2
               },
               "config" : {
-                "title" : "phone edit"
+                "title" : "phone edit second test"
               },
               "data_source_ref" : "ds_c41e9cd97f8b46009bf0d96f6f3295d8",
               "id" : "viz_8da246966659400db988abcfe95adf57",
@@ -148,7 +148,7 @@
               "options" : {
                 "stackMode" : "none"
               },
-              "title" : "phone edit",
+              "title" : "phone edit second test",
               "type" : "chart",
               "width" : 12
             }
