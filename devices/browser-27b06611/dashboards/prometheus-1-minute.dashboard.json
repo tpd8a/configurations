@@ -118,9 +118,6 @@
                             }
                           },
                           "fillOpacity" : 0,
-                          "seriesOverrides" : {
-
-                          },
                           "showPoints" : false
                         }
                       }
@@ -143,7 +140,7 @@
                 "version" : 2
               },
               "config" : {
-                "title" : "title"
+                "title" : "phone edit"
               },
               "data_source_ref" : "ds_c41e9cd97f8b46009bf0d96f6f3295d8",
               "id" : "viz_8da246966659400db988abcfe95adf57",
@@ -151,7 +148,7 @@
               "options" : {
                 "stackMode" : "none"
               },
-              "title" : "title",
+              "title" : "phone edit",
               "type" : "chart",
               "width" : 12
             }
