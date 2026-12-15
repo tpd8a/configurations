@@ -3,7 +3,7 @@
   "deviceId" : "browser-d079f0cf",
   "displayName" : "iPad",
   "groups" : [
-
+    "finance"
   ],
   "kind" : "mac",
   "layout" : 2,
