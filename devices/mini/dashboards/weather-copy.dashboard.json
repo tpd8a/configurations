@@ -1,0 +1,443 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_bafb8bf3877d4387bbe389040c1b0eec",
+      "query" : {
+        "name" : "Total Active Alerts Count",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT COUNT(*) as total FROM weather.alerts_active WHERE status = 'Actual' LIMIT 1"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9a3da69801c74cf0a0d1760eeddcdd77",
+      "query" : {
+        "name" : "Alerts by Severity",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT severity, COUNT(*) as count FROM weather.alerts_active WHERE status = 'Actual' GROUP BY severity ORDER BY count DESC LIMIT 20"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_8e4656a2b3c3471192d28f4b1c1b7098",
+      "query" : {
+        "name" : "Top Alert Areas",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT areaDesc, COUNT(*) as count FROM weather.alerts_active WHERE status = 'Actual' GROUP BY areaDesc ORDER BY count DESC LIMIT 15"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e108a7ab2c5f4d3b9574ec2504e90243",
+      "query" : {
+        "name" : "Alerts by Event Type",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT event, COUNT(*) as count FROM weather.alerts_active WHERE status = 'Actual' GROUP BY event ORDER BY count DESC LIMIT 15"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9b134eefc35547bf8c0fb955673b7edd",
+      "query" : {
+        "name" : "Recent Active Alerts Details",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT id, event, severity, status, areaDesc, headline FROM weather.alerts_active WHERE status = 'Actual' ORDER BY effective DESC LIMIT 10"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_dd78111d8eb74fe39b2b1ffb9a99e7cd",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Weather (copy)",
+  "provenance" : {
+    "imported_at" : "2026-11-17T10:46:31Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_2a7ac93f9eea45a1b58c2a6d74c76a00",
+      "layout" : {
+        "fill" : true
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_981b9eef14ff4b4da5bf049ac709cdbf"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1cc8ac96e6724ef2801cab33b2be847e",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Total Active Alerts",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_bafb8bf3877d4387bbe389040c1b0eec",
+              "id" : "viz_981b9eef14ff4b4da5bf049ac709cdbf",
+              "layer" : 1,
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_aead851f95974c519086eee90a1f1e18"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ed3cfb092d0e45aa999a6515d6e32eb2",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Alerts by Severity",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "6C466DC8-B3E7-4210-A89B-635E003A8036",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "count"
+                        }
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "severity"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_9a3da69801c74cf0a0d1760eeddcdd77",
+              "id" : "viz_aead851f95974c519086eee90a1f1e18",
+              "layer" : 1,
+              "options" : {
+                "seriesType" : "bar",
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_3048c7f1c0b648c68d747ec1cd757503"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1c79f5a8486742c19a74e246b94140d4",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Top 15 Alert Areas (by count)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "CB7EB2CF-1386-476B-88AE-7F38B8FAE892",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "count"
+                        }
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "areaDesc"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_8e4656a2b3c3471192d28f4b1c1b7098",
+              "id" : "viz_3048c7f1c0b648c68d747ec1cd757503",
+              "layer" : 1,
+              "options" : {
+                "seriesType" : "bar",
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_8606a07d3c3b4361a6557233f7c916e0"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b48c8bbf07e14c81977248554576cb75",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Top 15 Alert Events (by count)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "FD28B6B4-943B-45DF-9AED-D09826E86A92",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "count"
+                        }
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "event"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_e108a7ab2c5f4d3b9574ec2504e90243",
+              "id" : "viz_8606a07d3c3b4361a6557233f7c916e0",
+              "layer" : 1,
+              "options" : {
+                "seriesType" : "bar",
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_418e193d75324946a3c2458b076e04f9"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1977e461fe54476b8c69a7d8e1203810",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Alert Events Distribution (Pie)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "C369898E-33D4-440E-9E46-44F0E898B676",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "count"
+                        }
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "event"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_e108a7ab2c5f4d3b9574ec2504e90243",
+              "id" : "viz_418e193d75324946a3c2458b076e04f9",
+              "layer" : 1,
+              "options" : {
+                "seriesType" : "pie",
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_b62958bfe53b44d6b113d5d794323ed1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_7099e34ae9bf42db80010355d75b24c1",
+          "layout" : {
+            "panel_width" : 6
+          },
+          "title" : "Alert Events Distribution (Pie)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "B5673CE1-8D70-4E95-BE42-274FE1068C84",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "count"
+                        }
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "event"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_e108a7ab2c5f4d3b9574ec2504e90243",
+              "id" : "viz_b62958bfe53b44d6b113d5d794323ed1",
+              "layer" : 1,
+              "options" : {
+                "seriesType" : "pie",
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_2808d977b1f14084a255b8fbc2bbff19"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3209b07eebe742dc8ae14d97e5ca63b4",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "Most Recent Active Alerts (Last 10)",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_9b134eefc35547bf8c0fb955673b7edd",
+              "id" : "viz_2808d977b1f14084a255b8fbc2bbff19",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    }
+  ]
+}
