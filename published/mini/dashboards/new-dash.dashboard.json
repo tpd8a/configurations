@@ -11,6 +11,17 @@
         },
         "type" : "ds.sql"
       }
+    },
+    {
+      "id" : "ds_21f34092a22f4bdd94ba5b3e58743a8e",
+      "query" : {
+        "name" : "ds_21f34092",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "select __name__ as name, value from prom.instant WHERE query = 'node_load1' "
+        },
+        "type" : "ds.sql"
+      }
     }
   ],
   "id" : "dash_6f780d862bcd446aa22d5ebc3dedda49",
@@ -63,6 +74,46 @@
         }
       ],
       "title" : "Row 1"
+    },
+    {
+      "id" : "row_a661891c55fa404682175477ac26cf76",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_258a7ea861b847abb52801a73fee5920"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d5c8ae8e0af14f089584489b4bde2389",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_21f34092a22f4bdd94ba5b3e58743a8e",
+              "id" : "viz_258a7ea861b847abb52801a73fee5920",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 2"
     }
   ]
 }
