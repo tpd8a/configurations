@@ -98,16 +98,14 @@
               "id" : "viz_258a7ea861b847abb52801a73fee5920",
               "layer" : 1,
               "options" : {
-                "arrays" : "sparkline",
-                "booleans" : "yes_no",
-                "decimals" : "2",
-                "fixed_header" : "true",
-                "no_value" : "-",
-                "striped_rows" : "true",
-                "time_format" : "iso8601",
-                "wrap_cells" : "true"
+                "color_mode" : "value",
+                "content_alignment" : "center",
+                "fills_panel" : "true",
+                "orientation" : "horizontal",
+                "thresholds" : "20:blue, 30:yellow, 60:orange, 70:red",
+                "unit" : "percent"
               },
-              "type" : "table",
+              "type" : "single_value",
               "width" : 12
             }
           ]
