@@ -7,7 +7,7 @@
         "name" : "ds_609e13aa",
         "refresh_seconds" : 0,
         "sql" : {
-          "query" : ""
+          "query" : "SELECT * FROM FS.node_load15_lasthour_5m"
         },
         "type" : "ds.sql"
       }
@@ -38,6 +38,7 @@
           ],
           "id" : "panel_4e74987e16794492aba77948efb461fa",
           "layout" : {
+            "height" : 400,
             "panel_width" : 12
           },
           "visualizations" : [
