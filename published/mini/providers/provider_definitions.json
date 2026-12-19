@@ -14,5 +14,19 @@
     "specVersion" : 1,
     "sql_alias" : "prom",
     "type" : "custom"
+  },
+  {
+    "base_url" : "https:\/\/api.weather.gov",
+    "config_version" : 2,
+    "id" : "AE093BF5-0285-43ED-8E0F-915B44628B5E",
+    "name" : "weather.gov API",
+    "options" : {
+      "insecure_ssl" : false,
+      "timeout_seconds" : 30,
+      "verify_certificate" : true
+    },
+    "specId" : "weather-gov-api",
+    "sql_alias" : "weather",
+    "type" : "custom"
   }
 ]
