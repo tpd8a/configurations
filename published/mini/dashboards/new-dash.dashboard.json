@@ -1,5 +1,12 @@
 {
   "config_version" : 2,
+  "cycling" : {
+    "default_duration_seconds" : 30,
+    "enabled" : true,
+    "sequence" : [
+
+    ]
+  },
   "data_sources" : [
     {
       "id" : "ds_609e13aa7f4a47039f67524d1bab5de3",
@@ -36,6 +43,9 @@
   "rows" : [
     {
       "id" : "row_ced90a5f46574cedbf86814b63d603db",
+      "layout" : {
+        "page_token" : "page"
+      },
       "panels" : [
         {
           "columns" : [
@@ -85,6 +95,7 @@
           "id" : "panel_110da621390f4a47949030905189c5f1",
           "layout" : {
             "height" : 400,
+            "page_value" : "1",
             "panel_width" : 6
           },
           "title" : "Node load – last hour",
