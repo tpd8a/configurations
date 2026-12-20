@@ -10,7 +10,21 @@
         },
         "refresh_seconds" : 30,
         "sql" : {
-          "query" : "SELECT * FROM grafana_api.ds_query(dsUid := 'afylgi69fxs74f', targetsJson := '[{\"expr\": \"rate(node_cpu_seconds_total{mode=\\\"idle\\\"}[1m])\", \"refId\": \"A\", \"datasource\": {\"uid\": \"afylgi69fxs74f\"}, \"range\": true}]', \"from\" := 'now-10m', \"to\" := 'now')"
+          "query" : "SELECT * FROM grafana_api.ds_query(dsUid := '$dsuid_tok$', targetsJson := '[{\"expr\": \"rate(node_cpu_seconds_total{mode=\\\"idle\\\"}[1m])\", \"refId\": \"A\", \"datasource\": {\"uid\": \"$dsuid_tok$\"}, \"range\": true}]', \"from\" := 'now-10m', \"to\" := 'now')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_28845e6397ab4cdb9c17e5c5dc59b2ce",
+      "query" : {
+        "name" : "viz_dd_prom",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT name, uid FROM getdatasources"
         },
         "type" : "ds.sql"
       }
@@ -18,12 +32,31 @@
   ],
   "id" : "dash_3c7ee025323a41ffb8e422baaeeb979c",
   "inputs" : [
-
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_28845e6397ab4cdb9c17e5c5dc59b2ce",
+          "field_for_label" : "name",
+          "field_for_value" : "uid"
+        },
+        "display_location" : "top",
+        "label" : "Dropdown",
+        "location" : {
+          "visualization" : {
+            "vizID" : "viz_b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_e9deb327450d252bdb008b3f9bd8dada",
+      "token" : "dsuid_tok"
+    }
   ],
   "layout_type" : "bootstrap",
   "name" : "Grafana Test",
   "provenance" : {
-    "imported_at" : "2026-11-15T08:28:00Z",
+    "imported_at" : "2026-12-08T14:19:05Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -219,7 +252,7 @@
                 "stackMode" : "stacked",
                 "yAxisUnit" : "percent"
               },
-              "title" : "Idle CPU — via engine MCP",
+              "title" : "Idle CPU — via engine MCP $dsuid_tok$",
               "type" : "chart",
               "width" : 12
             }
