@@ -71,6 +71,83 @@
               "width" : 12
             }
           ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_7c69d147a5d04929b51ba69890c55b25"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_110da621390f4a47949030905189c5f1",
+          "layout" : {
+            "height" : 400,
+            "panel_width" : 6
+          },
+          "title" : "Node load – last hour",
+          "visualizations" : [
+            {
+              "chart" : {
+                "fieldOverrides" : {
+                  "timestamp" : {
+                    "fieldId" : "timestamp",
+                    "readAsTime" : "s"
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "8F809C66-565B-45EB-A1A5-289F3E90D659",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "field" : "value",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "showPoints" : false
+                        },
+                        "role" : "main"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "timestamp"
+                        ],
+                        "y",
+                        [
+                          "value"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "value"
+                ],
+                "timeField" : "timestamp",
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Node load – last hour"
+              },
+              "data_source_ref" : "ds_609e13aa7f4a47039f67524d1bab5de3",
+              "id" : "viz_7c69d147a5d04929b51ba69890c55b25",
+              "layer" : 1,
+              "title" : "Node load – last hour",
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
         }
       ],
       "title" : "Row 1"
