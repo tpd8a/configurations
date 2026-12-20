@@ -60,7 +60,7 @@
           "id" : "panel_4e74987e16794492aba77948efb461fa",
           "layout" : {
             "height" : 400,
-            "panel_width" : 6
+            "panel_width" : 4
           },
           "visualizations" : [
             {
@@ -96,7 +96,7 @@
           "layout" : {
             "height" : 400,
             "page_value" : "1",
-            "panel_width" : 6
+            "panel_width" : 4
           },
           "title" : "Node load – last hour",
           "visualizations" : [
