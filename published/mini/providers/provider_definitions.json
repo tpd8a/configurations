@@ -1,5 +1,20 @@
 [
   {
+    "auth" : {
+      "type" : "none"
+    },
+    "base_url" : "https:\/\/play.grafana.org",
+    "config_version" : 2,
+    "id" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+    "name" : "Grafana Play",
+    "options" : {
+      "insecure_ssl" : true,
+      "verify_certificate" : false
+    },
+    "specId" : "grafana.v2",
+    "type" : "custom"
+  },
+  {
     "base_url" : "http:\/\/pop-os.local:9090",
     "config_version" : 2,
     "enabled" : true,
