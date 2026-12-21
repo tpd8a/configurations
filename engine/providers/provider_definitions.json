@@ -369,5 +369,20 @@
     },
     "specId" : "grafana.v2",
     "type" : "custom"
+  },
+  {
+    "auth" : {
+      "type" : "bearer"
+    },
+    "base_url" : "https:\/\/test.grafana.org",
+    "config_version" : 2,
+    "id" : "AFD3A527-2B38-489E-BDB3-B957D70C653E",
+    "name" : "Grafana Test",
+    "options" : {
+      "insecure_ssl" : true,
+      "verify_certificate" : false
+    },
+    "specId" : "grafana.v2",
+    "type" : "custom"
   }
 ]
