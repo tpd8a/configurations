@@ -1,0 +1,18 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+
+  ],
+  "id" : "dash_1f5e9fa9b3694088b9fdb9d1691e0365",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Untitled Dashboard",
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+
+  ]
+}
