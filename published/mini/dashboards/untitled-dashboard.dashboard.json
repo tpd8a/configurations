@@ -1,18 +1,67 @@
 {
   "config_version" : 2,
   "data_sources" : [
-
+    {
+      "id" : "ds_d376789859124e7eb991bc815629235b",
+      "query" : {
+        "name" : "ds_d3767898",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    }
   ],
   "id" : "dash_216bdce2c6f24fc5835aec575a1bc5f9",
   "inputs" : [
 
   ],
   "layout_type" : "bootstrap",
-  "name" : "Untitled Dashboard",
+  "name" : "New Dashboard",
   "provider_refs" : [
 
   ],
   "rows" : [
-
+    {
+      "id" : "row_ff9f0133fc5c497db33d076d802cc101",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_1816f525dda94a48b0e844343d1e6874"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2a89bc2055df42bf98777951d3a6664d",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_d376789859124e7eb991bc815629235b",
+              "id" : "viz_1816f525dda94a48b0e844343d1e6874",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    }
   ]
 }
