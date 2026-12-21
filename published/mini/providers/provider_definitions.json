@@ -43,5 +43,16 @@
     "specId" : "weather-gov-api",
     "sql_alias" : "weather",
     "type" : "custom"
+  },
+  {
+    "base_url" : "construct-file:\/\/files-ee246bc7-de78-4f73-bfe5-42455149f3cb",
+    "config" : {
+      "folder" : "\/Users\/peter\/.lmstudio\/server-logs"
+    },
+    "config_version" : 2,
+    "id" : "files-ee246bc7-de78-4f73-bfe5-42455149f3cb",
+    "name" : "server-logs",
+    "specId" : "files",
+    "type" : "custom"
   }
 ]
