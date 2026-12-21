@@ -53,7 +53,7 @@
   "layout_type" : "bootstrap",
   "name" : "Polymarket Winners & Leaderboard",
   "provenance" : {
-    "imported_at" : "2026-11-16T21:10:14Z",
+    "imported_at" : "2026-12-21T12:46:20Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -83,6 +83,16 @@
               "data_source_ref" : "ds_a2f4a396f80145e1a205e2588647e47c",
               "id" : "viz_6304e51720b646c58eef8282bf2ed80d",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "type" : "table",
               "width" : 12
             }
@@ -108,6 +118,16 @@
               "data_source_ref" : "ds_09680d4db46c48d0a47017355f59dc70",
               "id" : "viz_ef5c43ef8040425fb2ee88ffbb950731",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "type" : "table",
               "width" : 12
             }
@@ -130,6 +150,48 @@
           "title" : "Top 10 by Volume (Chart)",
           "visualizations" : [
             {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "7CEFE1DE-3D0D-4A94-9BF1-3E531D3DFC6F",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 1.5,
+                          "field" : "volume",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "none"
+                        },
+                        "role" : "main"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "user_name"
+                        ],
+                        "y",
+                        [
+                          "volume"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "volume"
+                ],
+                "timeField" : "user_name",
+                "version" : 2
+              },
               "data_source_ref" : "ds_09680d4db46c48d0a47017355f59dc70",
               "id" : "viz_3ff914943de542029732cc1c5b4648b4",
               "layer" : 1,
@@ -158,6 +220,62 @@
           "title" : "Top 10 by PnL (Chart)",
           "visualizations" : [
             {
+              "chart" : {
+                "fieldOverrides" : {
+                  "rank" : {
+                    "axisPosition" : "right",
+                    "fieldId" : "rank"
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "2D5FB01F-A065-4FAC-A210-845E4E655614",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 1.5,
+                          "field" : "volume",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "stacked"
+                        },
+                        "role" : "main"
+                      },
+                      {
+                        "id" : "C523E01B-ECC2-4D7D-BF06-90774BD64F88",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "field" : "rank"
+                        },
+                        "role" : "layer"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "user_name"
+                        ],
+                        "y",
+                        [
+                          "volume"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "rank"
+                ],
+                "timeField" : "user_name",
+                "version" : 2
+              },
               "data_source_ref" : "ds_09680d4db46c48d0a47017355f59dc70",
               "id" : "viz_97ba7139d7694ac2bbfbf226dfac2c21",
               "layer" : 1,
@@ -239,6 +357,16 @@
               "data_source_ref" : "ds_435f0fcb7d0344a78a3cbe015368d7e3",
               "id" : "viz_3739d92611cd4929a2b77658ac42c9e7",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "type" : "table",
               "width" : 12
             }

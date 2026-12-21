@@ -1,0 +1,61 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_2d8b43547afa4236ab90a6578d0a7ad6",
+      "query" : {
+        "name" : "ds_2d8b4354",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM FS.node_load15_now"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_6c4b078403884a74ac7c5dc6d4fe1be8",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Untitled Dashboard",
+  "provenance" : {
+    "imported_at" : "2026-11-21T19:10:18Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_dbf72c647a7c40559671fff4d32e2ac7",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_c70ff1d4565f43eea535bb605176dd2a"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_68df1ce97ed7479fb896ed5c3087b23f",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_2d8b43547afa4236ab90a6578d0a7ad6",
+              "id" : "viz_c70ff1d4565f43eea535bb605176dd2a",
+              "layer" : 1,
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    }
+  ]
+}

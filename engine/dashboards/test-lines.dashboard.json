@@ -1,0 +1,98 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_7c3a52ea54a14cffb923e7b1f95a7df8",
+      "query" : {
+        "name" : "Search",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM range(query := 'node_load1', step := '5s', 'limit' := '10000') "
+        },
+        "time_mode" : {
+          "earliest" : "$input1.earliest$",
+          "latest" : "$input1.latest$",
+          "mode" : "fixed"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_b7f9845a318e450ca5334c13bd7b0421",
+  "inputs" : [
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "time"
+      },
+      "id" : "input_c7fef58e0f03447188f5841035ceccb8",
+      "token" : "input1"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Test Lines",
+  "provenance" : {
+    "imported_at" : "2026-12-01T15:44:33Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_935fd1557a654dc8bf11e7a4640ce6e6",
+      "layout" : {
+        "fill" : true
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_1c7c5fa4334c4b1ab401494506b4a713"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b2580b6cb103488cbcf3e49c27d0a114",
+          "layout" : {
+            "height" : 320,
+            "panel_width" : 12
+          },
+          "title" : "Search",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_7c3a52ea54a14cffb923e7b1f95a7df8",
+              "id" : "viz_1c7c5fa4334c4b1ab401494506b4a713",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    }
+  ]
+}

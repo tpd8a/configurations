@@ -53,7 +53,7 @@
   "layout_type" : "absolute",
   "name" : "Binance Live (WS)",
   "provenance" : {
-    "imported_at" : "2026-11-11T08:11:56Z",
+    "imported_at" : "2026-12-01T20:28:22Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -231,48 +231,21 @@
               "id" : "viz_382282e86df54c729a30cf66130482f3",
               "layer" : 1,
               "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
                 "columns" : "4",
+                "decimals" : "2",
                 "delta_pct_field" : "P",
+                "fixed_header" : "true",
+                "no_value" : "-",
                 "price_field" : "c",
-                "symbol_field" : "s"
+                "striped_rows" : "true",
+                "symbol_field" : "s",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
               },
               "title" : "Live 24h Ticker — BTC\/ETH\/SOL\/XRP",
               "type" : "table",
-              "width" : 12
-            }
-          ]
-        },
-        {
-          "columns" : [
-            {
-              "id" : "col_0",
-              "viz_ids" : [
-                "viz_ae7c236be29b431bb5f40fa4c9a1bdb8"
-              ],
-              "width" : 12
-            }
-          ],
-          "id" : "panel_51cf6c851a33435880b2c7cae40e0c55",
-          "layout" : {
-            "absolute_h" : 720,
-            "absolute_w" : 1296,
-            "absolute_x" : 0,
-            "absolute_y" : 336,
-            "panel_width" : 12
-          },
-          "visualizations" : [
-            {
-              "data_source_ref" : "ds_03d3b85614d34b2ab3ad714819ba4fd6",
-              "id" : "viz_ae7c236be29b431bb5f40fa4c9a1bdb8",
-              "layer" : 1,
-              "options" : {
-                "columns" : "7",
-                "delta_pct_field" : "priceChangePercent",
-                "font_sizing" : "manual:2.5",
-                "price_field" : "askPrice",
-                "symbol_field" : "symbol"
-              },
-              "type" : "kpi_mosaic",
               "width" : 12
             }
           ]
@@ -371,7 +344,7 @@
                       {
                         "id" : "AA95B043-CA4F-45BE-B127-566128F27B0E",
                         "kind" : "pricetile",
-                        "optionsJSON" : "e30="
+                        "optionsJSON" : ""
                       }
                     ],
                     "shapeId" : "price-tile",
@@ -465,7 +438,7 @@
                 "fills_panel" : "true",
                 "price_field" : "bid",
                 "show_sparkline" : "false",
-                "style" : "marquee",
+                "style" : "",
                 "symbol_field" : "symbol"
               },
               "title" : "Last Price",

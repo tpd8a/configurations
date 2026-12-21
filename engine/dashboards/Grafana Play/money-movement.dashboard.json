@@ -1,0 +1,835 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_518edec53706b8ae8dbd186d53e681fe",
+      "query" : {
+        "name" : "Transfer Requests \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__range])) * 3600\",\"legendFormat\":\"Transfer Requests \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4ef7e3eded67e3c20c7f62fbdf78211c",
+      "query" : {
+        "name" : "Fraud Checks \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range])) * 3600\",\"legendFormat\":\"Fraud Checks \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9f4bc78ce498316415a3195968479527",
+      "query" : {
+        "name" : "Journals Posted \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_ledger_journals_posted_total{service_name=\\\"ledger\\\", service_namespace=\\\"$namespace$\\\"}[$__range])) * 3600\",\"legendFormat\":\"Journals Posted \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_18cb9538fd4f8e3eecca1abbf7931050",
+      "query" : {
+        "name" : "FedNow Settled \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\", result=\\\"accepted\\\"}[$__range])) * 3600\",\"legendFormat\":\"FedNow Settled \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_752bd0107b517e99eae9310eee0b4782",
+      "query" : {
+        "name" : "FedNow Success Rate",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\", result=\\\"accepted\\\"}[$__range])) \\\/ sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))\",\"legendFormat\":\"FedNow Success Rate\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_472ef9f7ca218310773616ce0ff67383",
+      "query" : {
+        "name" : "Failed Transfers \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result!=\\\"settled\\\"}[$__range])) * 3600\",\"legendFormat\":\"Failed Transfers \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_c0b48c6d4396c7bb3b770eadf2c4cd2e",
+      "query" : {
+        "name" : "Transfer Funnel",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"label_replace(sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__range])), \\\"stage\\\", \\\"1 · Transfer requests\\\", \\\"\\\", \\\"\\\") or label_replace(sum(increase(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range])), \\\"stage\\\", \\\"2 · Fraud checks\\\", \\\"\\\", \\\"\\\") or label_replace(sum(increase(app_banking_ledger_journals_posted_total{service_name=\\\"ledger\\\", service_namespace=\\\"$namespace$\\\"}[$__range])), \\\"stage\\\", \\\"3 · Journals posted\\\", \\\"\\\", \\\"\\\") or label_replace(sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\", result=\\\"accepted\\\"}[$__range])), \\\"stage\\\", \\\"4 · FedNow settled\\\", \\\"\\\", \\\"\\\")\",\"format\":\"table\",\"instant\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_0302b0f9e00fcc88e2604e8c798d697e",
+      "query" : {
+        "name" : "Failure Taxonomy",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(result) (rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result!=\\\"settled\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{result}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4d79ce612f5c57689128a5856af85340",
+      "query" : {
+        "name" : "Fraud-Screened Value ($\/h)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fraud_checked_amount_minor_sum{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) \\\/ 100 * 3600\",\"legendFormat\":\"Screened $\\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b82f63f0383ceff84035f06a073436d9",
+      "query" : {
+        "name" : "Own-Account vs External",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_own_account_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"Own-account transfers\",\"refId\":\"A\"},{\"expr\":\"sum(rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"External transfers\",\"refId\":\"B\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4edd8a62525cb4c6ad0f4822c0ec1c10",
+      "query" : {
+        "name" : "Transfer Amount Distribution",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"histogram_quantile(0.50, sum by(le) (rate(app_banking_transfer_amount_minor_bucket{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval]))) \\\/ 100\",\"legendFormat\":\"P50\",\"refId\":\"A\"},{\"expr\":\"histogram_quantile(0.95, sum by(le) (rate(app_banking_transfer_amount_minor_bucket{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval]))) \\\/ 100\",\"legendFormat\":\"P95\",\"refId\":\"B\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e3655523609fd9a47cc8606c9a373ce6",
+      "query" : {
+        "name" : "Read-Model Freshness",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"histogram_quantile(0.95, sum by(le) (rate(app_banking_balance_event_lag_seconds_bucket{service_name=\\\"balance\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])))\",\"legendFormat\":\"Balance P95 lag\",\"refId\":\"A\"},{\"expr\":\"histogram_quantile(0.95, sum by(le) (rate(app_banking_transaction_read_model_lag_seconds_bucket{service_name=\\\"transaction\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])))\",\"legendFormat\":\"Transaction history P95 lag\",\"refId\":\"B\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_513b1f4a5d402a0e97402e8ed7cba63e",
+  "inputs" : [
+    {
+      "config" : {
+        "default" : "appenv-grafana-play-cluster",
+        "display_location" : "top",
+        "initial_value" : "appenv-grafana-play-cluster",
+        "label" : "Cluster",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_182c8ad626ec411e92eb924bcee7be83",
+      "token" : "cluster"
+    },
+    {
+      "config" : {
+        "default" : "banking-prod",
+        "display_location" : "top",
+        "initial_value" : "banking-prod",
+        "label" : "Namespace",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_4f0a366d4833434fb2e83aa4d99ad0d5",
+      "token" : "namespace"
+    },
+    {
+      "config" : {
+        "default" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "display_location" : "top",
+        "initial_value" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "label" : "OnCall API URL",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_15c5ead44347449ba554caa3b7a0bbe0",
+      "token" : "oncall_api"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-6h",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_a6ec3fe53af9443fabd936620e3b07d4",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_bda61a1e83e84b158375d6aec2580d62",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_5393db7cc505469d8fb277db2d1bd844",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_3e33148e8895488aa59e6aa517d5173f",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_ba19b535354b4d079d34832f5f5f2df3",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_6bd8dbcbdf2348a7b75e7ccbb2ff5421",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_a6ea2a876863477ba96fd9cfa8903100",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Money Movement",
+  "provenance" : {
+    "imported_at" : "2026-12-21T12:24:32Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "appenv-banking-money-movement",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "refresh" : {
+    "autorun_default" : true,
+    "interval_seconds" : 30
+  },
+  "rows" : [
+    {
+      "id" : "row_d4733f38bca51886fe37957bd0cce973",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_1_col_0",
+              "viz_ids" : [
+                "viz_349cf67a342f63c00426133721d9197b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_154be6076fd973be799a1cd026c70d1b",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_349cf67a342f63c00426133721d9197b",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_648e98ec1eb31a2f3da82ca7a41d1160",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_b7644c99bdcc4a2cf7c86a42b318cad5"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b85a43ad03ee2d6cd12dd10098c244b4",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Transfer Requests \/h"
+              },
+              "data_source_ref" : "ds_518edec53706b8ae8dbd186d53e681fe",
+              "id" : "viz_b7644c99bdcc4a2cf7c86a42b318cad5",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:blue",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_f5f18fa6b973ebe1fc76cb95c3cef968"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_5c46ffb83450e251310c28bb09b427ef",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud Checks \/h"
+              },
+              "data_source_ref" : "ds_4ef7e3eded67e3c20c7f62fbdf78211c",
+              "id" : "viz_f5f18fa6b973ebe1fc76cb95c3cef968",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_0c2715d64b3478dd56fbbe10ca790a50"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_894e617a47dae8cdcbd2e3827a5936d8",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Journals Posted \/h"
+              },
+              "data_source_ref" : "ds_9f4bc78ce498316415a3195968479527",
+              "id" : "viz_0c2715d64b3478dd56fbbe10ca790a50",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:blue",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_bcea7ad556824864a0cd5d37bf4e9dcd"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ac958cdd63b591907368b8dafdd00e9b",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "FedNow Settled \/h"
+              },
+              "data_source_ref" : "ds_18cb9538fd4f8e3eecca1abbf7931050",
+              "id" : "viz_bcea7ad556824864a0cd5d37bf4e9dcd",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_6ed26499071217dbf12f18df004cf40e"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4b878d7b01747471bdf035268ff84fb6",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "FedNow Success Rate"
+              },
+              "data_source_ref" : "ds_752bd0107b517e99eae9310eee0b4782",
+              "id" : "viz_6ed26499071217dbf12f18df004cf40e",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "precision" : "1",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,0.95:orange,0.99:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_4dca184b367b071b796c483eaeb5153b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_fa5bb10f6cdd2d0ebe3e8e501f19bfd4",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Failed Transfers \/h"
+              },
+              "data_source_ref" : "ds_472ef9f7ca218310773616ce0ff67383",
+              "id" : "viz_4dca184b367b071b796c483eaeb5153b",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,5:orange,25:red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_0dc6779441c774b072f42282f40aaa81",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_ce177b13bae474ea66ae2ebb61bf1907"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_66446c20806beed8f23f63025237240c",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Transfer Funnel"
+              },
+              "data_source_ref" : "ds_c0b48c6d4396c7bb3b770eadf2c4cd2e",
+              "id" : "viz_ce177b13bae474ea66ae2ebb61bf1907",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "linear",
+                "legend_position" : "hidden",
+                "min" : "0",
+                "orientation" : "horizontal",
+                "precision" : "0",
+                "thresholds" : "0:light-blue",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_7fe60139a6945e3060365ff781dd0e00"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_52ddc4bddb66136cbd5800bc251e69ab",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Failure Taxonomy"
+              },
+              "data_source_ref" : "ds_0302b0f9e00fcc88e2604e8c798d697e",
+              "id" : "viz_7fe60139a6945e3060365ff781dd0e00",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "75",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "result",
+                "series_label_template" : "{{result}}",
+                "show_points" : "never",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_10_col_0",
+              "viz_ids" : [
+                "viz_bc881e8ddd48c274985edf62f7601e22"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_a60dd6099346b1b1418dc22ca499c71b",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud-Screened Value ($\/h)"
+              },
+              "data_source_ref" : "ds_4d79ce612f5c57689128a5856af85340",
+              "id" : "viz_bc881e8ddd48c274985edf62f7601e22",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "hidden",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_label_template" : "Screened $\/h",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "unit" : "currencyUSD"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_7b86095595c7d2b2d2d692d220deb62a",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_2d138bf8e3556022073b1e9a8f5e2f4c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_26ce2fddc1333d0c24c5d1a405be7eda",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Own-Account vs External"
+              },
+              "data_source_ref" : "ds_b82f63f0383ceff84035f06a073436d9",
+              "id" : "viz_2d138bf8e3556022073b1e9a8f5e2f4c",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_25f02569e4126c7a51eb401fff43813c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_31e68929d6458d1018625abb7324743a",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Transfer Amount Distribution"
+              },
+              "data_source_ref" : "ds_4edd8a62525cb4c6ad0f4822c0ec1c10",
+              "id" : "viz_25f02569e4126c7a51eb401fff43813c",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "unit" : "currencyUSD"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_13_col_0",
+              "viz_ids" : [
+                "viz_2a935c91eed133e98103468eed24c8b1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_af9b85e8aa686ae3066ae0be8baea64a",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Read-Model Freshness"
+              },
+              "data_source_ref" : "ds_e3655523609fd9a47cc8606c9a373ce6",
+              "id" : "viz_2a935c91eed133e98103468eed24c8b1",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "unit" : "s"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

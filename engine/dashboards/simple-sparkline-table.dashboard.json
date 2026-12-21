@@ -26,6 +26,7 @@
       }
     }
   ],
+  "description" : "Shell test 1",
   "id" : "dash_168d5e005e174691803f385059ec3dcb",
   "inputs" : [
 
@@ -34,7 +35,7 @@
   "name" : "Simple Sparkline Table",
   "polling_interval_seconds" : 5,
   "provenance" : {
-    "imported_at" : "2026-05-15T12:02:38Z",
+    "imported_at" : "2026-12-20T18:53:33Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -67,8 +68,87 @@
               "data_source_ref" : "ds_94efb98949994e2a88c94a2b6b20b942",
               "id" : "viz_0eeb45feb153476097ac13e3f85dfc6c",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "title" : "Market Table (L11 live-edit check)",
               "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_806065349c8646628584638fcfd8a849"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3e860894a2cf4258b0efb19b57210f01",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "Market Cap by Symbol",
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "F34E078A-3BB2-4AA2-B508-0C60E84800D6",
+                        "kind" : "pie",
+                        "optionsJSON" : {
+                          "innerRadiusRatio" : 0,
+                          "labelField" : "",
+                          "maxSlices" : 8,
+                          "showLabels" : true,
+                          "showPercentages" : true,
+                          "sortBy" : "valueDescending",
+                          "valueField" : "market_cap"
+                        },
+                        "role" : "main"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "symbol"
+                        ],
+                        "y",
+                        [
+                          "market_cap"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "market_cap"
+                ],
+                "timeField" : "symbol",
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Market Cap by Symbol"
+              },
+              "data_source_ref" : "ds_94efb98949994e2a88c94a2b6b20b942",
+              "id" : "viz_806065349c8646628584638fcfd8a849",
+              "layer" : 1,
+              "title" : "Market Cap by Symbol",
+              "type" : "chart",
               "width" : 12
             }
           ]

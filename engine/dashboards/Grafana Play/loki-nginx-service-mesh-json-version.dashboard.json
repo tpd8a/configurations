@@ -1,0 +1,1303 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_92361b7863312b8821842e2177c303c6",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: Datasource",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'loki'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_64aa51799761769c1f81c5694d91fa0b",
+      "query" : {
+        "name" : "Variable: Label Name",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'ac4000ca-1959-45f5-aa45-2bd0898f7026', dsType := 'loki')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a1d66eb95d150c5c8d91a7d7b810ae72",
+      "query" : {
+        "name" : "Variable: Label Value",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'ac4000ca-1959-45f5-aa45-2bd0898f7026', dsType := 'loki', labelName := '$label_name')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_845ab3e8f62b77501ab1748fd99458d1",
+      "query" : {
+        "name" : "Variable: Job",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'ac4000ca-1959-45f5-aa45-2bd0898f7026', dsType := 'loki', labelName := 'job')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_226fae1d7c68ff85c442880698ba0ff0",
+      "query" : {
+        "name" : "Variable: Instance",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'ac4000ca-1959-45f5-aa45-2bd0898f7026', dsType := 'loki', labelName := 'instance')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_5145ff22614e4cfe0b730c865628a688",
+      "query" : {
+        "name" : "Total requests  ",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(host) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"}[$__interval]))  \",\"legendFormat\":\"\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_1a0e9068f6412fdd9f6f33794ab07e40",
+      "query" : {
+        "name" : "Requests per status code",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by (status) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  __error__=\\\"\\\" [$__interval]))\",\"instant\":false,\"legendFormat\":\"HTTP Status: {{status}}\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '20')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_8e202e08752232434fc4beefd28e8280",
+      "query" : {
+        "name" : "NGINX logs in bytes",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"bytes_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"}[$__interval])\",\"instant\":true,\"legendFormat\":\"$label_value\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_04bcd1e8b760a5708b1a14a36ec7a4bd",
+      "query" : {
+        "name" : "Total Bytes Sent",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by (host) (sum_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | unwrap body_bytes_sent |  __error__=\\\"\\\" [$__interval]))\",\"instant\":true,\"legendFormat\":\"Bytes sent\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a15d18279efac5ea7bc98e9e56e227c1",
+      "query" : {
+        "name" : "Realtime visitors ",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"count(sum by (remote_addr) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  __error__=\\\"\\\" [$__interval])))\",\"instant\":true,\"legendFormat\":\"\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375', interval := '5m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_322bc7daf976038d556afcd3c780e6c9",
+      "query" : {
+        "name" : "# NGINX log lines",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"}[$__interval])\",\"instant\":true,\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9685d2813f05dfde4c2ae557845ad2e8",
+      "query" : {
+        "name" : "% of 5xx requests ",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum(count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | status >= 500 |__error__=\\\"\\\"[$__interval])) \\\/ (sum(count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | __error__=\\\"\\\"[$__interval]))\\\/ 100)\",\"instant\":false,\"legendFormat\":\"\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_0174dc473c439a461a9de24460731638",
+      "query" : {
+        "name" : "% of requests by Googlebot",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum(count_over_time(({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} |= \\\"Googlebot\\\")[$__interval])) \\\/ (sum(count_over_time(({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} != \\\"Googlebot\\\")[$__interval])) \\\/ 100)\",\"instant\":true,\"legendFormat\":\"\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1', interval := '10m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_220bc70da54a53111ce6e6769bab592f",
+      "query" : {
+        "name" : "Requests per Country",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by (geoip_country_code) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | geoip_country_code != \\\"\\\" | __error__=\\\"\\\" [$__interval]))\",\"instant\":false,\"legendFormat\":\"{{geoip_country_code}}\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_f5b447862781683ebda7e46cb308dc49",
+      "query" : {
+        "name" : "Top Countries",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"topk(10, sum by (geoip_country_code) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | geoip_country_code != \\\"\\\" and  __error__=\\\"\\\" [$__interval])))\",\"instant\":true,\"legendFormat\":\"{{remote_addr}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_896460704d475c7bf2f0947572e8fdc2",
+      "query" : {
+        "name" : "Recent requests",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_logs(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"{$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | line_format \\\"➡️ {{.request_method}} {{.request_uri}} with HTTP status: {{.status}} \\\"\",\"legendFormat\":\"\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_66c0ab5aa99d14b97e4bd1a4a2b5bdaa",
+      "query" : {
+        "name" : "95th percentile of Request Time",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"quantile_over_time(0.95,{$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | unwrap request_time |  __error__=\\\"\\\"  [$__interval]) by (host)\",\"legendFormat\":\"95th percentile\",\"refId\":\"C\"},{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"max by (host) (max_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | unwrap request_time |  __error__=\\\"\\\"  [$__interval]))\",\"legendFormat\":\"max latency\",\"refId\":\"D\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '50')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_ad22b23409d4bd12c2a80ff0cb15e351",
+      "query" : {
+        "name" : "HTTP status codes over time",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by (status) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  __error__=\\\"\\\" [$__interval]))\",\"legendFormat\":\"HTTP Status {{status}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '50')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9311bb9c5a39f9fd7535e8d7b6828615",
+      "query" : {
+        "name" : "Bytes Sent",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"sum by (host) (sum_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json | status=200 | unwrap body_bytes_sent |  __error__=\\\"\\\" [$__interval]))\",\"legendFormat\":\"Bytes sent\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '50')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_8097840adfda9e49772dfa3055f7f0f1",
+      "query" : {
+        "name" : "Top 10 HTTP Referers",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"topk(10, sum by (http_referer) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  http_referer != \\\"\\\" and http_referer !~ \\\".*?$host$.*?\\\" and http_referer !~ \\\".*?\\\\\\\\*\\\\\\\\*\\\\\\\\*.*?\\\" | __error__=\\\"\\\" [15m])))\",\"instant\":true,\"legendFormat\":\"{{http_referer}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_bae053eee6beb0e3fb095238e2a8ebc0",
+      "query" : {
+        "name" : "Top 10 User Agents",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"topk(10, sum by (http_user_agent) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  __error__=\\\"\\\" [15m])))\",\"instant\":true,\"legendFormat\":\"{{http_user_agent}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_5a80be87f2b5b5381d7ade64165bafc7",
+      "query" : {
+        "name" : "Top 10 visitor IPs",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"topk(10, sum by (remote_addr, geoip_country_code) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} | json |  __error__=\\\"\\\" [15m])))\",\"instant\":true,\"legendFormat\":\"{{remote_addr}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_ce0307087ac8a8fed362360efc8876bd",
+      "query" : {
+        "name" : "Top 10 Requested Pages",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"\",\"uid\":\"$datasource$\"},\"expr\":\"topk(10, sum by (request_uri) (count_over_time({$label_name$=~\\\"$label_value$\\\", job=~\\\"$job$\\\", instance=~\\\"$instance$\\\"} !~ `\\\\.ico|\\\\.svg|\\\\.css|\\\\.png|\\\\.txt|\\\\.js|\\\\.xml` | json | status = 200 and request_uri != \\\"\\\/\\\" | __error__=\\\"\\\" [15m])))\",\"instant\":true,\"legendFormat\":\"{{request_uri}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_001d7022b037bf53520d701e444f1875",
+  "inputs" : [
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_92361b7863312b8821842e2177c303c6",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "default" : "ac4000ca-1959-45f5-aa45-2bd0898f7026",
+        "display_location" : "top",
+        "initial_value" : "ac4000ca-1959-45f5-aa45-2bd0898f7026",
+        "label" : "Datasource",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_555b6020c7be4393956a3f7bdddc3fff",
+      "token" : "datasource"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_64aa51799761769c1f81c5694d91fa0b",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "default" : "filename",
+        "display_location" : "top",
+        "initial_value" : "filename",
+        "label" : "Label Name",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_e959a2d3a21343ef88ca7621f81469a9",
+      "token" : "label_name"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_a1d66eb95d150c5c8d91a7d7b810ae72",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "choices" : [
+          {
+            "default" : false,
+            "disabled" : false,
+            "label" : "All",
+            "value" : "*"
+          }
+        ],
+        "default" : "\/var\/log\/nginx\/json_access.log",
+        "display_location" : "top",
+        "formatting" : {
+          "all_value" : ".+",
+          "delimiter" : "|",
+          "escape" : "regex",
+          "prefix" : "(",
+          "suffix" : ")"
+        },
+        "initial_value" : "\/var\/log\/nginx\/json_access.log",
+        "label" : "Label Value",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "multiselect"
+      },
+      "id" : "input_621bd425209240f4aab717063690b316",
+      "token" : "label_value"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_845ab3e8f62b77501ab1748fd99458d1",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "choices" : [
+          {
+            "default" : true,
+            "disabled" : false,
+            "label" : "All",
+            "value" : "*"
+          }
+        ],
+        "default" : "*",
+        "display_location" : "top",
+        "formatting" : {
+          "all_value" : ".*",
+          "delimiter" : "|",
+          "escape" : "regex",
+          "prefix" : "(",
+          "suffix" : ")"
+        },
+        "initial_value" : "*",
+        "label" : "Job",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "multiselect"
+      },
+      "id" : "input_a70183252b3e4bfcbb38f345bd9e6ec8",
+      "token" : "job"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_226fae1d7c68ff85c442880698ba0ff0",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "choices" : [
+          {
+            "default" : true,
+            "disabled" : false,
+            "label" : "All",
+            "value" : "*"
+          }
+        ],
+        "default" : "*",
+        "display_location" : "top",
+        "formatting" : {
+          "all_value" : ".*",
+          "delimiter" : "|",
+          "escape" : "regex",
+          "prefix" : "(",
+          "suffix" : ")"
+        },
+        "initial_value" : "*",
+        "label" : "Instance",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "multiselect"
+      },
+      "id" : "input_acd0650e9d5642af8a0ba64a46587bb6",
+      "token" : "instance"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-6h",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_e112d3b6bd4246f2a94f97f8e090e283",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_1a871db8e37d4ffe80d6c76485617fbf",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_efef3c42ae3247238ea3e72c0c5d02af",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_7e74fee481524725a8cd97f2cd101ef5",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_8582ed1e1358427fb024b0936e515b57",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_ea01bca01e9441889f1aa5b22451a03a",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_f951c394dfd943a386f5e841155c9843",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Loki NGINX Service Mesh - JSON version",
+  "provenance" : {
+    "imported_at" : "2026-12-21T06:50:29Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "T512JVH7z",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "rows" : [
+    {
+      "id" : "row_3d1c5df6ea51acdaba4920dacb70d6ca",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_4bb851e0d2da0525dd95f5a3466f69b2"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_900da0f6aed005c5e1b43599fd894370",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Total requests  "
+              },
+              "data_source_ref" : "ds_5145ff22614e4cfe0b730c865628a688",
+              "id" : "viz_4bb851e0d2da0525dd95f5a3466f69b2",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "sum",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_fb1b1802f1e15d68316a477ec4502258"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_509ff820b1ae0d154591825b1cc5aeb8",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Requests per status code"
+              },
+              "data_source_ref" : "ds_1a0e9068f6412fdd9f6f33794ab07e40",
+              "id" : "viz_fb1b1802f1e15d68316a477ec4502258",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "sum",
+                "thresholds" : "0:#6E9DE4,20:#497CCA",
+                "thresholds_mode" : "percentage"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_30_col_0",
+              "viz_ids" : [
+                "viz_eb19e4751f9850555e4b864fa0b2f205"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_22640bb045546f28225fb8907e742b81",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "NGINX logs in bytes"
+              },
+              "data_source_ref" : "ds_8e202e08752232434fc4beefd28e8280",
+              "id" : "viz_eb19e4751f9850555e4b864fa0b2f205",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "precision" : "0",
+                "reduction" : "sum",
+                "thresholds" : "0:semi-dark-orange",
+                "thresholds_mode" : "absolute",
+                "unit" : "decbytes"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_2fa5d944687823828bf501cc4b2b20d2"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f3d332249339b59d6dcd6afdfafaba9e",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Total Bytes Sent"
+              },
+              "data_source_ref" : "ds_04bcd1e8b760a5708b1a14a36ec7a4bd",
+              "id" : "viz_2fa5d944687823828bf501cc4b2b20d2",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "sum",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute",
+                "unit" : "decbytes"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_34_col_0",
+              "viz_ids" : [
+                "viz_a633688a0f3d9cff5d4d8811617c4a8d"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_288687f27287ccf8eada7bc468119ed6",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_a633688a0f3d9cff5d4d8811617c4a8d",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_22_col_0",
+              "viz_ids" : [
+                "viz_9f1625bc9708baaf6148e89a11986759"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_48325a69c41cde972a5fe8ddf8788429",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Realtime visitors "
+              },
+              "data_source_ref" : "ds_a15d18279efac5ea7bc98e9e56e227c1",
+              "id" : "viz_9f1625bc9708baaf6148e89a11986759",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "mean",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_31_col_0",
+              "viz_ids" : [
+                "viz_a45eb2cc16e6cccc17cc85e4fc43e4f6"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d2fb677b96f0b243b9f5fb6bee4e5ee5",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "# NGINX log lines"
+              },
+              "data_source_ref" : "ds_322bc7daf976038d556afcd3c780e6c9",
+              "id" : "viz_a45eb2cc16e6cccc17cc85e4fc43e4f6",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "precision" : "0",
+                "reduction" : "sum",
+                "thresholds" : "0:semi-dark-orange",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_19_col_0",
+              "viz_ids" : [
+                "viz_2f1b6417a204d640792baf50c951bea6"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0debdb418b18466efa417c7da699e29e",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "% of 5xx requests "
+              },
+              "data_source_ref" : "ds_9685d2813f05dfde4c2ae557845ad2e8",
+              "id" : "viz_2f1b6417a204d640792baf50c951bea6",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "max" : "100",
+                "min" : "0",
+                "orientation" : "auto",
+                "precision" : "1",
+                "reduction" : "max",
+                "thresholds" : "0:purple,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percent"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_18_col_0",
+              "viz_ids" : [
+                "viz_9cad69ce34b781e8909f1a8443342f90"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_865d57f3b0be11b19572fc3f4a392661",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "% of requests by Googlebot"
+              },
+              "data_source_ref" : "ds_0174dc473c439a461a9de24460731638",
+              "id" : "viz_9cad69ce34b781e8909f1a8443342f90",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "max" : "100",
+                "min" : "0",
+                "orientation" : "auto",
+                "reduction" : "last",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute",
+                "unit" : "percent"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_14_col_0",
+              "viz_ids" : [
+                "viz_8aeaa852e2d9da22223844d08c12163b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_897d4f611d5763631676c47412416b19",
+          "layout" : {
+            "height" : 330,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Requests per Country"
+              },
+              "data_source_ref" : "ds_220bc70da54a53111ce6e6769bab592f",
+              "id" : "viz_8aeaa852e2d9da22223844d08c12163b",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:#96D98D,5:#73BF69,10:#56A64B",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_32_col_0",
+              "viz_ids" : [
+                "viz_94317a468e78b251ffd624c1032f79f9"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_5cca912f7f4c3ef45b9ae691b606d1d1",
+          "layout" : {
+            "height" : 330,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Top Countries"
+              },
+              "data_source_ref" : "ds_f5b447862781683ebda7e46cb308dc49",
+              "id" : "viz_94317a468e78b251ffd624c1032f79f9",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:transparent",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_f18705e5febe2551859b7edde355d379"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4d775608f1f2b095ebc190ed03fc6a37",
+          "layout" : {
+            "height" : 330,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Recent requests"
+              },
+              "data_source_ref" : "ds_896460704d475c7bf2f0947572e8fdc2",
+              "id" : "viz_f18705e5febe2551859b7edde355d379",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "KPI's"
+    },
+    {
+      "id" : "row_6f085ffd741d63929c6b5f1a6c627c60",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_16_col_0",
+              "viz_ids" : [
+                "viz_3f42ba0426de96378ea703813b8eb240"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_e5de71b6928874cb8c6b5de9d36327d3",
+          "layout" : {
+            "height" : 270,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "95th percentile of Request Time"
+              },
+              "data_source_ref" : "ds_66c0ab5aa99d14b97e4bd1a4a2b5bdaa",
+              "id" : "viz_3f42ba0426de96378ea703813b8eb240",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "hue",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byName\",\"options\":\"95th percentile\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"max latency\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"max latency\"},\"properties\":[{\"id\":\"custom.fillOpacity\",\"value\":30}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:green,0.2:#EAB839,0.3:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "s",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_810161ee70d67d3b00b7452c4fb8102c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d1895e34ed07ceab964bc2976bcd42dd",
+          "layout" : {
+            "height" : 270,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "HTTP status codes over time"
+              },
+              "data_source_ref" : "ds_ad22b23409d4bd12c2a80ff0cb15e351",
+              "id" : "viz_810161ee70d67d3b00b7452c4fb8102c",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "39",
+                "gradient_mode" : "hue",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byName\",\"options\":\"HTTP Status 500\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"{statuscode=\\\"200\\\"} 200\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"{statuscode=\\\"404\\\"} 404\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"semi-dark-purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"{statuscode=\\\"500\\\"} 500\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"HTTP Status 404\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"light-orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"HTTP Status 301\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"HTTP Status 200\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"semi-dark-blue\",\"mode\":\"fixed\"}}]}]",
+                "precision" : "0",
+                "series_dimension_fields" : "status",
+                "series_label_template" : "HTTP Status {{status}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "stacking_mode" : "none",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_afd2bad7b7091d712e2d135809f98871"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_a405da7cc7af974e2e5547e393cbf042",
+          "layout" : {
+            "height" : 270,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Bytes Sent"
+              },
+              "data_source_ref" : "ds_9311bb9c5a39f9fd7535e8d7b6828615",
+              "id" : "viz_afd2bad7b7091d712e2d135809f98871",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "hue",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byName\",\"options\":\"Bytes sent\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"appfelstrudel\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"yellow\",\"mode\":\"fixed\"}}]}]",
+                "series_label_template" : "Bytes sent",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "decbytes",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Request statistics over time"
+    },
+    {
+      "id" : "row_bdefc5a97808f49df9aeb0fc05fefb62",
+      "layout" : {
+        "collapsed" : true
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_5fc9f1f4ebeccdf18a5e8d13dd0a3236"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2a1847b3f2182e391335462b16eb5866",
+          "layout" : {
+            "height" : 180,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Top 10 HTTP Referers"
+              },
+              "data_source_ref" : "ds_8097840adfda9e49772dfa3055f7f0f1",
+              "id" : "viz_5fc9f1f4ebeccdf18a5e8d13dd0a3236",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_c1094efe6f6ce0433c4dcf69a100b5f3"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_5704c9ea532fc3fde2d97111a7fbf01a",
+          "layout" : {
+            "height" : 180,
+            "panel_width" : 7
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Top 10 User Agents"
+              },
+              "data_source_ref" : "ds_bae053eee6beb0e3fb095238e2a8ebc0",
+              "id" : "viz_c1094efe6f6ce0433c4dcf69a100b5f3",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_df8f4e1e5a2deb0a9941a4c7eda607c1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_7339d29ba55702a4eefa7827beefb11b",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Top 10 visitor IPs"
+              },
+              "data_source_ref" : "ds_5a80be87f2b5b5381d7ade64165bafc7",
+              "id" : "viz_df8f4e1e5a2deb0a9941a4c7eda607c1",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_277cd96abd412707f4ea63c05742d3a4"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d33efd1a1b86a23d51b49a529bec295e",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 7
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Top 10 Requested Pages"
+              },
+              "data_source_ref" : "ds_ce0307087ac8a8fed362360efc8876bd",
+              "id" : "viz_277cd96abd412707f4ea63c05742d3a4",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Acquisition and Behaviour"
+    }
+  ]
+}

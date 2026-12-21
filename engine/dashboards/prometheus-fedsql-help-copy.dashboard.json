@@ -1,0 +1,316 @@
+{
+  "absolute_geometry_version" : 1,
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_32f958b1d5304aada1dfb2cb966b6d18",
+      "query" : {
+        "name" : "New datasource",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "select __name__ as name, value from prom.range  WHERE query = 'node_load1' AND earliest='$timerange.earliest$' AND latest='now' AND step='5m'"
+        },
+        "time_mode" : {
+          "earliest" : "$timerange.earliest$",
+          "latest" : "$timerange.latest$",
+          "mode" : "fixed"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_366076304cf74d9a9aad00545c763eff",
+      "query" : {
+        "name" : "New datasource",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM FS.node_load15_now"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_99f7ac55c118493ba7a33d4063b02fe3",
+      "query" : {
+        "name" : "New datasource",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM FS.prom_search_labels_like_name"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e17d0aa1eaec4906b39d0246f03fe48a",
+      "query" : {
+        "name" : "New datasource",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM FS.node_load15_lasthour_5m"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "description" : "Live, runnable federated-SQL examples over the Prometheus connector (node_load). Derived tables, multi-series wide JOIN, long format, instant. Time bounds are a fixed example window — swap for your own epoch-seconds range.",
+  "id" : "dash_9971df45ea0546f3806cfd15426e60e6",
+  "inputs" : [
+    {
+      "config" : {
+        "default" : "-6h",
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "time"
+      },
+      "id" : "input_2875d131f7fe4b70bc05992329a63873",
+      "token" : "timerange"
+    }
+  ],
+  "layout_type" : "absolute",
+  "name" : "Prometheus FedSQL Help (copy)",
+  "provenance" : {
+    "imported_at" : "2026-10-31T11:37:05Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_459f5790f8634ff5a6fbd67826160af3",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_594b3b36dfeb47e186be66b4558433ca"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ab25e6f3a80f4fe0a4d8661266e527a7",
+          "layout" : {
+            "absolute_h" : 300,
+            "absolute_w" : 460,
+            "absolute_x" : 0,
+            "absolute_y" : 0,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "AAAAAAAA-0000-0000-0000-000000000000",
+                        "kind" : "table"
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_32f958b1d5304aada1dfb2cb966b6d18",
+              "id" : "viz_594b3b36dfeb47e186be66b4558433ca",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_9e260127e9534c26b080f9d4ba6a314d"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ae0a88d9f74844daa3ea649cf4b99b09",
+          "layout" : {
+            "absolute_h" : 300,
+            "absolute_w" : 460,
+            "absolute_x" : 480,
+            "absolute_y" : 0,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "AAAAAAAA-0000-0000-0000-000000000000",
+                        "kind" : "table"
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_366076304cf74d9a9aad00545c763eff",
+              "id" : "viz_9e260127e9534c26b080f9d4ba6a314d",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_b556dc8779464ecc97337b48922b8f03"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4f9bccbc16ae4e66b82723e3990bf793",
+          "layout" : {
+            "absolute_h" : 300,
+            "absolute_w" : 460,
+            "absolute_x" : 0,
+            "absolute_y" : 320,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "AAAAAAAA-0000-0000-0000-000000000000",
+                        "kind" : "table"
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_99f7ac55c118493ba7a33d4063b02fe3",
+              "id" : "viz_b556dc8779464ecc97337b48922b8f03",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_98a2fbcf94824af5b213ecb029d0ba34"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_7093a295426047829de7c58dd5dbc433",
+          "layout" : {
+            "absolute_h" : 300,
+            "absolute_w" : 460,
+            "absolute_x" : 480,
+            "absolute_y" : 320,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "AAAAAAAA-0000-0000-0000-000000000000",
+                        "kind" : "table"
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "data_source_ref" : "ds_e17d0aa1eaec4906b39d0246f03fe48a",
+              "id" : "viz_98a2fbcf94824af5b213ecb029d0ba34",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_b2eb530e5f66420c80baabecf81974af"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_feb01e8d8cce44fa919f8d49fd7af778",
+          "layout" : {
+            "absolute_h" : 260,
+            "absolute_w" : 940,
+            "absolute_x" : 0,
+            "absolute_y" : 640,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "AAAAAAAA-0000-0000-0000-000000000000",
+                        "kind" : "table"
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "id" : "viz_b2eb530e5f66420c80baabecf81974af",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "FedSQL Examples"
+    }
+  ]
+}

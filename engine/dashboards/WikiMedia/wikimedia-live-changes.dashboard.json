@@ -24,7 +24,7 @@
   "layout_type" : "absolute",
   "name" : "Wikimedia Live Changes",
   "provenance" : {
-    "imported_at" : "2026-10-23T19:18:44Z",
+    "imported_at" : "2026-12-20T14:43:01Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -57,173 +57,21 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "comment" : {
                     "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "comment",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fieldId" : "comment"
                   },
                   "timestamp" : {
                     "color" : "#1E88E5",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "timestamp",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fieldId" : "timestamp"
                   },
                   "title" : {
                     "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "title",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fieldId" : "title"
                   }
                 },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
-                "panes" : [
-                  {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
-                    "id" : "main",
-                    "marks" : [
-
-                    ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
-                  }
-                ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "data_source_ref" : "ds_b011c2155b0dc9b6e1fb5adc7a04e453",
               "id" : "viz_4d691d1bb74741338c6fe407197d0abe",
@@ -273,77 +121,15 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "894706B3-92DF-499D-A8D5-959F85BE01B7",
-                        "kind" : "donut",
-                        "optionsJSON" : "e30="
+                        "kind" : "donut"
                       }
                     ],
-                    "shapeId" : "donut",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -355,71 +141,10 @@
                           "count"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "Graph"

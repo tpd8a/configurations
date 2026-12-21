@@ -1,0 +1,264 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_8c8fcc65cb3b4ac69aae91d679f10d5a",
+      "query" : {
+        "name" : "ds_8c8fcc65",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT window_start AS _time, COUNT(*) AS fetches FROM construct_perf GROUP BY window_start ORDER BY window_start"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_cce72e5638054abeb5eb168f1e2c58f6",
+      "query" : {
+        "name" : "ds_cce72e56",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4a293e79f0b14d0595532083553a943c",
+      "query" : {
+        "name" : "ds_4a293e79",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT 42 AS n"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_4dbc0d1de2b2441b8c36844f3fccf034",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "G3 MCP check",
+  "provenance" : {
+    "imported_at" : "2026-12-05T14:59:51Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_4375b7832574401087f4999ddbeddf5f",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_9e76fd1825a64f02a75c4438fc4d6f07"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0104eef8cd64433b9907f110dd3c7b86",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "80EE0F7F-CCD4-45BA-A146-45CE4E07FE09",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "field" : "fetches",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "showPoints" : false
+                        }
+                      }
+                    ],
+                    "shapeId" : "line",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "fetches"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "fetches"
+                ],
+                "shapeId" : "line",
+                "timeField" : "_time",
+                "version" : 2
+              },
+              "data_source_ref" : "ds_8c8fcc65cb3b4ac69aae91d679f10d5a",
+              "id" : "viz_9e76fd1825a64f02a75c4438fc4d6f07",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_754bc5d1bafd443ea20f014fb4b25e87"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_c1229da17e954962b28146d37d2c0a2f",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "Fetches per window",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fetches per window"
+              },
+              "data_source_ref" : "ds_8c8fcc65cb3b4ac69aae91d679f10d5a",
+              "id" : "viz_754bc5d1bafd443ea20f014fb4b25e87",
+              "layer" : 1,
+              "title" : "Fetches per window",
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_f8b3c58be94b4593a77783a8d874bb9b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_cbad24b925994fb9b3c90ded6c4f63b3",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "E0DED58B-3858-4CD8-BDA5-A9A42593444F",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 1.5,
+                          "field" : "fetches",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "none"
+                        }
+                      }
+                    ],
+                    "shapeId" : "column",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "fetches"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "fetches"
+                ],
+                "shapeId" : "column",
+                "timeField" : "_time",
+                "version" : 2
+              },
+              "data_source_ref" : "ds_cce72e5638054abeb5eb168f1e2c58f6",
+              "id" : "viz_f8b3c58be94b4593a77783a8d874bb9b",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_050b5f65a3344bde90af1c159e5f8b72"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_582348ff0398438f983b12edf19f1951",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "5b stub",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "5b stub"
+              },
+              "data_source_ref" : "ds_4a293e79f0b14d0595532083553a943c",
+              "id" : "viz_050b5f65a3344bde90af1c159e5f8b72",
+              "layer" : 1,
+              "title" : "5b stub",
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Engine"
+    },
+    {
+      "id" : "row_774a60a3c59d4e1ebbb51c454d713ed9",
+      "panels" : [
+
+      ],
+      "title" : "A"
+    },
+    {
+      "id" : "row_e6167c81d2a94b83bb46cbb9c25e0241",
+      "panels" : [
+
+      ],
+      "title" : "B"
+    }
+  ]
+}

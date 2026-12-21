@@ -4,37 +4,84 @@
     {
       "id" : "ds_c41e9cd97f8b46009bf0d96f6f3295d8",
       "query" : {
-        "name" : "ds_c41e9cd9",
+        "name" : "ds_base_node_load1",
         "query" : {
           "method" : "GET"
         },
         "refresh_seconds" : 60,
         "sql" : {
-          "query" : "SELECT * FROM prom.range where end = 'now' AND query='node_load1' AND  start='-1h' AND step='1s'"
+          "query" : "SELECT 1.5 as count, * FROM prom.range where end = 'now' AND query='node_load1' AND   step='1m'"
         },
         "steps" : [
           {
-            "alias" : "sma",
+            "alias" : "ema",
             "args" : {
-              "period" : "60",
+              "period" : "13",
               "source" : "value"
             },
-            "id" : "st_sma",
-            "library" : "sma"
+            "id" : "st_ema",
+            "library" : "ema"
           }
         ],
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a7c81d14a10362b6e90c8901c092cbea",
+      "query" : {
+        "name" : "TEMP minute buckets",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT CAST(timestamp AS INTEGER) - (CAST(timestamp AS INTEGER) % 60) AS minute, value FROM prom.range WHERE end = 'now' AND query='node_load1' AND start='-1h' AND step='1m'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_1774ed3ec981416ca3d3874ebfae2039",
+      "query" : {
+        "name" : "TEMP high load events",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT timestamp AS _time, 'High load' AS label, value AS detail FROM prom.range WHERE end = 'now' AND query='node_load1' AND start='-1h' AND step='1m' AND value > 2"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_2bf8dd61d4f54871b0342ad007468009",
+      "query" : {
+        "name" : "node_load1 latest",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT timestamp, value FROM prom.range WHERE end = 'now' AND query='node_load1' AND start='-5m' AND step='1m' ORDER BY timestamp DESC LIMIT 1"
+        },
         "type" : "ds.sql"
       }
     }
   ],
   "id" : "dash_2cada85b315d450c8fe841774a3e0ed5",
   "inputs" : [
-
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time",
+        "location" : {
+          "visualization" : {
+            "vizID" : "viz_8da246966659400db988abcfe95adf57"
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "time"
+      },
+      "id" : "input_f0376bfbdd594184bf7c106b6296da8c",
+      "token" : "input1"
+    }
   ],
   "layout_type" : "bootstrap",
   "name" : "Prometheus 1 Minute",
   "provenance" : {
-    "imported_at" : "2026-11-28T08:35:53Z",
+    "imported_at" : "2026-12-20T15:58:57Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -60,55 +107,207 @@
           ],
           "id" : "panel_cf38b69378634ae2a1ed0927a9851a3f",
           "layout" : {
-            "height" : 260,
+            "height" : 640,
             "panel_width" : 12
           },
           "visualizations" : [
             {
               "chart" : {
+                "annotationLane" : "on",
+                "annotations" : [
+                  {
+                    "eventMarker" : {
+                      "id" : "7E1AB0DD-1A64-4C47-9786-650E6EB43E2B",
+                      "label" : "Alert A",
+                      "timestamp" : 819274271
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "id" : "F0FACEB2-458C-4105-AE8B-E9ABEB0BD86E",
+                      "label" : "Alert B",
+                      "timestamp" : 819274331
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "id" : "2B5FBC02-1C89-4CB6-8663-75B83918F144",
+                      "label" : "Alert C",
+                      "timestamp" : 819274391
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "id" : "F298EE2B-FCDC-4299-8431-6AE2A43500F6",
+                      "label" : "Alert D",
+                      "timestamp" : 819274451
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "id" : "FAF2022C-140F-46FA-8624-67359B61332B",
+                      "label" : "Alert E",
+                      "timestamp" : 819274511
+                    }
+                  },
+                  {
+                    "timeRange" : {
+                      "color" : "orange",
+                      "end" : 819275471,
+                      "id" : "59A74A68-B1D7-46CD-A839-2750FE3812F0",
+                      "label" : "Maintenance window for the node exporters",
+                      "start" : 819274871
+                    }
+                  },
+                  {
+                    "timeRange" : {
+                      "color" : "purple",
+                      "end" : 819275771,
+                      "id" : "4BD8492B-A50B-480B-BA5B-9F4C2E50AF82",
+                      "label" : "Canary rollout",
+                      "start" : 819275171
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "green",
+                      "id" : "520AA299-9387-49C7-A274-251BB55524F1",
+                      "label" : "Deploy v2.4.1",
+                      "timestamp" : 819275771
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "5EA81246-097A-4E91-B47A-7197D3E25744",
+                      "label" : "Disk pressure on node-3",
+                      "timestamp" : 819276071
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "4FDFC483-9DE5-4EC0-96A7-CFC1481230B5",
+                      "label" : "OOM kill",
+                      "timestamp" : 819276101
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "9711AB00-D4F9-4AC4-B97C-89B15CEB0DBA",
+                      "label" : "Pod restart",
+                      "timestamp" : 819276131
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "8085E1AB-469D-4224-BC7A-45E412E8BB4C",
+                      "label" : "Pod restart",
+                      "timestamp" : 819276161
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "A7469CD7-2E89-4072-AEBB-83EEC3B1D879",
+                      "label" : "Page sent",
+                      "timestamp" : 819276191
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "30D43EFC-C374-42F7-8D9A-41601336E084",
+                      "label" : "Ack by on-call",
+                      "timestamp" : 819276221
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "598EBB6C-EF07-48E7-8C2C-C55EEF55F3C0",
+                      "label" : "Rollback started",
+                      "timestamp" : 819276251
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "red",
+                      "id" : "8A1226E5-15DE-45A6-AE32-E4DCB788F521",
+                      "label" : "Rollback done",
+                      "timestamp" : 819276281
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "id" : "8EA29470-180F-43E5-ADD1-7F17749AF683",
+                      "label" : "All clear",
+                      "timestamp" : 819276671
+                    }
+                  }
+                ],
                 "fieldOverrides" : {
+                  "count" : {
+                    "axisPosition" : "left",
+                    "fieldId" : "count"
+                  },
+                  "ema" : {
+                    "axisPosition" : "left",
+                    "color" : "series:2",
+                    "fieldId" : "ema",
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dotted",
+                    "lineWidth" : 1
+                  },
                   "node_load1" : {
-                    "color" : "#7CB342black",
-                    "dataLinks" : [
-
-                    ],
+                    "color" : "series:7",
                     "fieldId" : "node_load1",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fillOpacity" : 0.15000000000000002,
+                    "interpolation" : "smooth",
+                    "lineWidth" : 2.5,
+                    "showPoints" : false
                   },
-                  "sma" : {
-                    "axisPosition" : "right",
-                    "color" : "#1E88E5",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "sma",
-                    "fillOpacity" : 0,
-                    "hideFromLegend" : false,
-                    "lineWidth" : 3.5,
-                    "valueMappings" : [
-
-                    ]
-                  },
-                  "value" : {
-                    "color" : "#1E88E5",
-                    "dataLinks" : [
-
-                    ],
+                  "node_load15" : {
                     "decimals" : 2,
-                    "fieldId" : "value",
+                    "fieldId" : "node_load15",
                     "fillOpacity" : 0.45,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
                     "lineStyle" : "solid",
                     "lineWidth" : 2.5,
-                    "unit" : "percent",
-                    "valueMappings" : [
-
-                    ]
+                    "unit" : "percent"
+                  },
+                  "sma" : {
+                    "axisPosition" : "right",
+                    "color" : "series:7",
+                    "displayName" : "sma",
+                    "fieldId" : "sma",
+                    "fillOpacity" : 0,
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dotted",
+                    "lineWidth" : 1.5
+                  },
+                  "value" : {
+                    "axisPosition" : "right",
+                    "color" : "series:7",
+                    "decimals" : 2,
+                    "fieldId" : "value",
+                    "fillOpacity" : 0.25,
+                    "interpolation" : "smooth",
+                    "lineStyle" : "solid",
+                    "lineWidth" : 2.5,
+                    "showPoints" : false,
+                    "unit" : "percent"
                   }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : true,
+                  "sortBy" : "markOrder",
+                  "style" : "table",
+                  "togglable" : true
                 },
                 "panes" : [
                   {
@@ -118,128 +317,44 @@
                         "id" : "CAEEF1B4-5CFE-4315-8F57-D7E1B600D11F",
                         "kind" : "line",
                         "optionsJSON" : {
-                          "field" : "",
+                          "field" : "value",
                           "fill" : {
-                            "fade" : {
+                            "palette" : {
 
                             }
                           },
                           "fillOpacity" : 0,
-                          "seriesField" : "__name__",
-                          "seriesOverrides" : {
-                            "node_load1" : {
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#7CB342black"
-                                }
-                              },
-                              "excludeFromStack" : false,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "negate" : false
-                            },
-                            "node_load15" : {
-                              "decimals" : 2,
-                              "excludeFromStack" : false,
-                              "fillOpacity" : 0.45,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "lineInterpolation" : "smooth",
-                              "lineStyle" : "solid",
-                              "lineWidth" : 2.5,
-                              "negate" : false,
-                              "unit" : "percent"
-                            },
-                            "sma" : {
-                              "axis" : "right",
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#1E88E5"
-                                }
-                              },
-                              "excludeFromStack" : false,
-                              "fillOpacity" : 0,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "lineWidth" : 3.5,
-                              "negate" : false
-                            },
-                            "value" : {
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#1E88E5"
-                                }
-                              },
-                              "decimals" : 2,
-                              "excludeFromStack" : false,
-                              "fillOpacity" : 0.45,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "lineInterpolation" : "smooth",
-                              "lineStyle" : "solid",
-                              "lineWidth" : 2.5,
-                              "negate" : false,
-                              "unit" : "percent"
-                            }
-                          },
+                          "interpolation" : "smooth",
                           "showPoints" : false
                         }
                       },
                       {
-                        "id" : "BC24C4FF-11D9-42E8-9271-81DD59719998",
+                        "id" : "CAEEF1B4-5CFE-4315-8F57-D7E1B600D11F-count",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "field" : "count",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "interpolation" : "smooth",
+                          "showPoints" : false
+                        },
+                        "role" : "layer"
+                      },
+                      {
+                        "derivedFromIndicatorId" : "ema",
+                        "id" : "C4EEA307-7F1F-47C2-99C6-E0B2A0D93C50",
                         "kind" : "indicator_line",
                         "optionsJSON" : {
                           "dashed" : false,
-                          "field" : "sma",
-                          "index" : 0,
-                          "seriesOverrides" : {
-                            "node_load1" : {
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#7CB342black"
-                                }
-                              },
-                              "excludeFromStack" : false,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "negate" : false
-                            },
-                            "sma" : {
-                              "axis" : "right",
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#1E88E5"
-                                }
-                              },
-                              "excludeFromStack" : false,
-                              "fillOpacity" : 0,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "lineWidth" : 3.5,
-                              "negate" : false
-                            },
-                            "value" : {
-                              "colour" : {
-                                "hex" : {
-                                  "_0" : "#1E88E5"
-                                }
-                              },
-                              "decimals" : 2,
-                              "excludeFromStack" : false,
-                              "fillOpacity" : 0.45,
-                              "hidden" : false,
-                              "hideFromLegend" : false,
-                              "lineInterpolation" : "smooth",
-                              "lineStyle" : "solid",
-                              "lineWidth" : 2.5,
-                              "negate" : false,
-                              "unit" : "percent"
-                            }
-                          }
+                          "field" : "ema",
+                          "index" : 0
                         }
                       }
                     ],
-                    "shapeId" : "line",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -249,12 +364,11 @@
                         "y",
                         [
                           "value"
-                        ],
-                        "group",
-                        [
-                          "__name__"
                         ]
                       ]
+                    },
+                    "yAxis" : {
+                      "rightScale" : "same"
                     }
                   }
                 ],
@@ -264,15 +378,123 @@
               "id" : "viz_8da246966659400db988abcfe95adf57",
               "layer" : 1,
               "options" : {
-                "stackMode" : "stacked"
+                "stackMode" : "none"
               },
               "type" : "chart",
               "width" : 12
             }
           ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_d7555a5844af4919a228c39f810bb605"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1310c3f48c12448ea2a82f188bc082b0",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "TEMP columns",
+          "visualizations" : [
+            {
+              "chart" : {
+                "annotationSources" : [
+                  {
+                    "datasourceId" : "ds_1774ed3ec981416ca3d3874ebfae2039",
+                    "label" : "label",
+                    "text" : "detail"
+                  }
+                ],
+                "fieldOverrides" : {
+                  "minute" : {
+                    "fieldId" : "minute",
+                    "readAsTime" : "s"
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "92967247-D91E-4665-B321-1D9A6D907B87",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 1.5,
+                          "field" : "value",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "none"
+                        },
+                        "role" : "main"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "minute"
+                        ],
+                        "y",
+                        [
+                          "value"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "value"
+                ],
+                "timeField" : "minute",
+                "version" : 2
+              },
+              "data_source_ref" : "ds_a7c81d14a10362b6e90c8901c092cbea",
+              "id" : "viz_d7555a5844af4919a228c39f810bb605",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_d8ff18aac2d3481c97f4e975057ad46a"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_9e203a0e4e51458ab247264ba6bdd205",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "node_load1 (current)",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "node_load1 (current)"
+              },
+              "data_source_ref" : "ds_2bf8dd61d4f54871b0342ad007468009",
+              "id" : "viz_d8ff18aac2d3481c97f4e975057ad46a",
+              "layer" : 1,
+              "title" : "node_load1 (current)",
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
         }
-      ],
-      "title" : "Prometheus 1 minute"
+      ]
     }
   ]
 }

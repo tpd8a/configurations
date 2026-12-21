@@ -3,36 +3,6 @@
   "config_version" : 2,
   "data_sources" : [
     {
-      "id" : "ds_cf0e6b8ed89241778ccd67c6326d191a",
-      "query" : {
-        "name" : "ds_230B6A69",
-        "query" : {
-          "method" : "GET"
-        },
-        "refresh_seconds" : 60,
-        "type" : "ds.search"
-      }
-    },
-    {
-      "id" : "ds_6161b194371c495480c5c7172e9854fe",
-      "query" : {
-        "name" : "ds_4E7EB510",
-        "refresh_seconds" : 60,
-        "type" : "ds.search"
-      }
-    },
-    {
-      "id" : "ds_0f3d15cabd7c47278e1027772472ea68",
-      "query" : {
-        "name" : "ds_D35A3113",
-        "query" : {
-          "method" : "GET"
-        },
-        "refresh_seconds" : 60,
-        "type" : "ds.search"
-      }
-    },
-    {
       "id" : "ds_e995c8e6d178a2efc47fa850f92def8c",
       "query" : {
         "name" : "viz_b74463b5e78f4961a851af2140c070a8",
@@ -80,7 +50,7 @@
   "layout_type" : "absolute",
   "name" : "AI Sql Perf",
   "provenance" : {
-    "imported_at" : "2026-10-21T07:53:29Z",
+    "imported_at" : "2026-12-20T16:49:16Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -104,9 +74,9 @@
           "id" : "panel_2edbf524f8e44ae89dd1a98c0d09973d",
           "layout" : {
             "absolute_h" : 240,
-            "absolute_w" : 1176,
-            "absolute_x" : 0,
-            "absolute_y" : 0,
+            "absolute_w" : 984,
+            "absolute_x" : 1224,
+            "absolute_y" : 696,
             "panel_width" : 12
           },
           "semantic_meta" : {
@@ -125,6 +95,16 @@
               "data_source_ref" : "ds_e995c8e6d178a2efc47fa850f92def8c",
               "id" : "viz_b74463b5e78f4961a851af2140c070a8",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "type" : "table",
               "width" : 12
             }
@@ -147,86 +127,33 @@
           ],
           "id" : "panel_9ab3ad7e452445758f63ff9188a382c0",
           "layout" : {
-            "absolute_h" : 432,
-            "absolute_w" : 1176,
-            "absolute_x" : 0,
-            "absolute_y" : 264,
+            "absolute_h" : 360,
+            "absolute_w" : 888,
+            "absolute_x" : 1344,
+            "absolute_y" : 72,
             "panel_width" : 6
           },
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "318A1110-7DF1-46AE-9F0F-43BE9FAFE508",
                         "kind" : "candle",
-                        "optionsJSON" : "e30="
+                        "optionsJSON" : {
+                          "closeField" : "ohlc_close",
+                          "dojiThreshold" : 0.01,
+                          "highField" : "ohlc_high",
+                          "lowField" : "ohlc_low",
+                          "openField" : "ohlc_open",
+                          "polarity" : "higherIsBetter",
+                          "renderer" : "candlestick"
+                        }
                       }
                     ],
-                    "shapeId" : "candlestick",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -241,75 +168,24 @@
                           "ohlc_close"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "data_source_ref" : "ds_63360cefdfaeb227646da691a1aab0ef",
               "id" : "viz_3cd2956baafa430e95d6524044f49916",
               "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
               "type" : "table",
               "width" : 12
             }

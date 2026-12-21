@@ -1,10 +1,10 @@
 {
   "focus" : {
-    "color" : "#000000",
-    "enabled" : true,
+    "color" : "accent",
+    "enabled" : false,
     "glow" : true,
-    "lineWidth" : 5,
-    "style" : "ring"
+    "lineWidth" : 2,
+    "style" : "brackets"
   },
   "playSets" : [
     {

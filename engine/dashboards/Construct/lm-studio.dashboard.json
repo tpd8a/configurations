@@ -13,29 +13,29 @@
         },
         "refresh_seconds" : 60,
         "sql" : {
-          "query" : "SELECT\n  REGEXP_EXTRACT(_raw, '^\\[([^\\]]+)\\]\\[([^\\]]+)\\](?:\\[([^\\]]+)\\])?\\s*([\\s\\S]*)$',\n                 ARRAY['_time', 'level', 'component', 'message']),\n  _time, level, component, message, _source, _offset, _raw\nFROM server_logs.lines(path := '2026-09\/2026-09-2*log', break := '^\\[', max_events := 10000)"
+          "query" : "SELECT\n  REGEXP_EXTRACT(_raw, '^\\[([^\\]]+)\\]\\[([^\\]]+)\\](?:\\[([^\\]]+)\\])?\\s*([\\s\\S]*)$',\n                 ARRAY['_time', 'level', 'component', 'message']),\n  _time, level, component, message, _source, _offset, _raw\nFROM server_logs.lines(path := '2026-12\/2026-*log', break := '^\\[', max_events := 1000)"
         },
         "type" : "ds.sql"
       }
     },
     {
+      "connector_stream" : "lines",
       "id" : "ds_fa6fdb446d8048d79311f1cd01d2e475",
-      "provider_ref" : "AA41D3A5-C2DF-4A51-9B7B-C9F2390EC673",
+      "provider_ref" : "files-ee246bc7-de78-4f73-bfe5-42455149f3cb",
       "query" : {
-        "name" : "ds_CC939A8E",
+        "name" : "LM Studio (real-time)",
         "query" : {
           "method" : "GET",
           "parameters" : {
-            "format" : "txt",
-            "maxRows" : "10000",
-            "path" : "*"
+            "break" : "^\\[",
+            "max_events" : "40000",
+            "path" : "2026-12\/2026-*log",
+            "tql" : "extract _raw \/^\\[(?<_time>[^\\]]+)\\]\\[(?<level>[^\\]]+)\\](?:\\[(?<component>[^\\]]+)\\])?\\s*(?<message>[\\s\\S]*)$\/ | parsetime _time \"yyyy-MM-dd HH:mm:ss\""
           }
         },
         "refresh_seconds" : 0,
-        "sql" : {
-          "query" : ""
-        },
-        "type" : "ds.sql"
+        "refresh_type" : "realtime",
+        "type" : "ds.search"
       }
     }
   ],
@@ -46,7 +46,7 @@
   "layout_type" : "bootstrap",
   "name" : "LM Studio",
   "provenance" : {
-    "imported_at" : "2026-11-02T13:28:12Z",
+    "imported_at" : "2026-12-13T12:21:38Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -85,6 +85,41 @@
                 "time_field" : "_time",
                 "timeline_enabled" : "true"
               },
+              "type" : "events",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_1ee5af037ee64b49afaf4d0194788912"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_a37d75a2832a4eb4a5fecf73a42c52c5",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "LM Studio — real-time tail",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Panel with issue"
+              },
+              "data_source_ref" : "ds_fa6fdb446d8048d79311f1cd01d2e475",
+              "id" : "viz_1ee5af037ee64b49afaf4d0194788912",
+              "layer" : 1,
+              "options" : {
+                "raw_field" : "message",
+                "stats_mode" : "severity",
+                "time_field" : "_time",
+                "timeline_enabled" : "true"
+              },
+              "title" : "Panel with issue",
               "type" : "events",
               "width" : 12
             }

@@ -1,0 +1,852 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_d859cf31bbfadbfbdb0ff72d7360a8da",
+      "query" : {
+        "name" : "Fraud Checks \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range])) * 3600\",\"legendFormat\":\"Fraud checks \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_dde72402ae1e49ccd5d991f46d28320f",
+      "query" : {
+        "name" : "Decline Ratio",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"(sum(rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\", decision=\\\"FRAUD_DECISION_REJECT\\\"}[$__range])) or vector(0)) \\\/ sum(rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))\",\"legendFormat\":\"Decline ratio\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b5b05fa6bf2c16dfddedfc5cb67679d4",
+      "query" : {
+        "name" : "$ Scored \/h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fraud_checked_amount_minor_sum{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range])) \\\/ 100 * 3600\",\"legendFormat\":\"$ scored \\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d4989ee90f4b40d5ee12bf32c4460f32",
+      "query" : {
+        "name" : "Auth Failure Ratio",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"(sum(rate(app_banking_auth_login_attempts_total{service_name=\\\"auth\\\", service_namespace=\\\"$namespace$\\\", result=\\\"invalid\\\"}[$__range])) or vector(0)) \\\/ sum(rate(app_banking_auth_login_attempts_total{service_name=\\\"auth\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))\",\"legendFormat\":\"Auth failure ratio\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b45184fd4409cf885a644601dff3830a",
+      "query" : {
+        "name" : "Audit Lag P95",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"histogram_quantile(0.95, sum by(le) (rate(app_banking_audit_event_delivery_lag_seconds_bucket{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__range])))\",\"legendFormat\":\"Audit lag P95\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_056ff258a5977cca475eb53d6299029f",
+      "query" : {
+        "name" : "Fraud Checks by Decision",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(decision) (rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{decision}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_85eacaf72d8a3b0b30871c7fd5636282",
+      "query" : {
+        "name" : "Fraud Checks by Risk Tier",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(risk_tier) (rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{risk_tier}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b9b87e890b88b542a196204280194537",
+      "query" : {
+        "name" : "Value Scored ($\/h)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fraud_checked_amount_minor_sum{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) \\\/ 100 * 3600\",\"legendFormat\":\"Scored $\\\/h\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_bb38cc0379f64d2305427dcdf92fab6a",
+      "query" : {
+        "name" : "Login Attempts by Result",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(result) (rate(app_banking_auth_login_attempts_total{service_name=\\\"auth\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{result}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_62b170e7746f1d091dc559da32857522",
+      "query" : {
+        "name" : "Session Validations",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(result) (rate(app_banking_auth_session_validations_total{service_name=\\\"auth\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{result}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_cb44780acf0d905ec3af875c683d948e",
+      "query" : {
+        "name" : "Audit Events Consumed by Type",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(event_type) (rate(app_banking_audit_events_consumed_total{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 3600\",\"legendFormat\":\"{{event_type}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_ee725c54e67efce14190676ff2fd7caf",
+      "query" : {
+        "name" : "Audit Pipeline Health",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"histogram_quantile(0.95, sum by(le) (rate(app_banking_audit_event_delivery_lag_seconds_bucket{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])))\",\"legendFormat\":\"Delivery lag P95 (s)\",\"refId\":\"A\"},{\"expr\":\"sum(rate(app_banking_audit_worker_retries_total{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"legendFormat\":\"Worker retries \\\/s\",\"refId\":\"B\"},{\"expr\":\"sum(rate(app_banking_audit_outbox_pending_events_sum{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) \\\/ sum(rate(app_banking_audit_outbox_pending_events_count{service_name=\\\"audit\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"legendFormat\":\"Avg outbox pending\",\"refId\":\"C\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_125122b59d91809f5e264914358d8304",
+  "inputs" : [
+    {
+      "config" : {
+        "default" : "appenv-grafana-play-cluster",
+        "display_location" : "top",
+        "initial_value" : "appenv-grafana-play-cluster",
+        "label" : "Cluster",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_3db5ec5b510c420ca44225475ebe2a74",
+      "token" : "cluster"
+    },
+    {
+      "config" : {
+        "default" : "banking-prod",
+        "display_location" : "top",
+        "initial_value" : "banking-prod",
+        "label" : "Namespace",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_829fc31b0bb2408586b49ab57db16023",
+      "token" : "namespace"
+    },
+    {
+      "config" : {
+        "default" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "display_location" : "top",
+        "initial_value" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "label" : "OnCall API URL",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_c7edb403331f4c64b785b7fb99f069c8",
+      "token" : "oncall_api"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-6h",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_9cba91b4605f4a0b9ff936ee39d93b23",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_782ad8709efb411797931e14130f7873",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_832047e73b6f4267b7851fd6fd5d7e2a",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_b75c405eba9a4bd99533396c76588503",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_0b3f0740a4744246ba1019afa8118db9",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_236f256e2d364a0a93729ad75f468387",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_a8753559f79343f0b9033037d31af015",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Risk & Fraud Posture 2",
+  "provenance" : {
+    "imported_at" : "2026-12-21T12:41:30Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "refresh" : {
+    "autorun_default" : true,
+    "interval_seconds" : 30
+  },
+  "rows" : [
+    {
+      "id" : "row_a5399ac0b29e5c30bea77ba57f5cd754",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_1_col_0",
+              "viz_ids" : [
+                "viz_bc480cf2649bb0f22ffc3750ea2614a5"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0812100509b4ffae44b78fd0dbd4a25f",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_bc480cf2649bb0f22ffc3750ea2614a5",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_d6c545ce797b7ae6311f4fd8810439fb",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_1563ec2e298b4e17b6a2e5cb884a8aa3"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0e7a6f9ae12b4035cbe03dfa026179cd",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud Checks \/h"
+              },
+              "data_source_ref" : "ds_d859cf31bbfadbfbdb0ff72d7360a8da",
+              "id" : "viz_1563ec2e298b4e17b6a2e5cb884a8aa3",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:blue",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_92df22b78c536e5adb57b43fe820ddf0"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f01186cb8856786354a3ed604ec1026a",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Decline Ratio 2"
+              },
+              "data_source_ref" : "ds_dde72402ae1e49ccd5d991f46d28320f",
+              "id" : "viz_92df22b78c536e5adb57b43fe820ddf0",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "radial",
+                "max" : "0.2",
+                "min" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,0.05:orange,0.1:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "title" : "Decline Ratio 2",
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_90edc0edf4a9fe6fb1de3676e4c50dcc"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f6a5377a66230e58b266aee0c00627fd",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "$ Scored \/h"
+              },
+              "data_source_ref" : "ds_b5b05fa6bf2c16dfddedfc5cb67679d4",
+              "id" : "viz_90edc0edf4a9fe6fb1de3676e4c50dcc",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:blue",
+                "thresholds_mode" : "absolute",
+                "unit" : "currencyUSD"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_0e0fdd05e7186dd2ebf6614e1853ed5b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_9be2054ed688dcd53768525513d86ee8",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Auth Failure Ratio"
+              },
+              "data_source_ref" : "ds_d4989ee90f4b40d5ee12bf32c4460f32",
+              "id" : "viz_0e0fdd05e7186dd2ebf6614e1853ed5b",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,0.02:orange,0.1:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_a251ffefee3a2064786c5a73e72d5cf4"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2bad7163dd345a2219c50970efc56919",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Audit Lag P95"
+              },
+              "data_source_ref" : "ds_b45184fd4409cf885a644601dff3830a",
+              "id" : "viz_a251ffefee3a2064786c5a73e72d5cf4",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,2:orange,5:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "s"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_23655cbb8c3fbc74e148ae2f6ad6e3e1",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_ec7d8499035f070f951084c0ed9a6797"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2fb5fb8ecb68f49ecaa80fb8603b8428",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud Checks by Decision"
+              },
+              "data_source_ref" : "ds_056ff258a5977cca475eb53d6299029f",
+              "id" : "viz_ec7d8499035f070f951084c0ed9a6797",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "75",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "decision",
+                "series_label_template" : "{{decision}}",
+                "show_points" : "never",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_1748efa30e692ee382fed6bf3beb9d24"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6e8ba2847640cade765f06279a28d848",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud Checks by Risk Tier"
+              },
+              "data_source_ref" : "ds_85eacaf72d8a3b0b30871c7fd5636282",
+              "id" : "viz_1748efa30e692ee382fed6bf3beb9d24",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "75",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "risk_tier",
+                "series_label_template" : "{{risk_tier}}",
+                "show_points" : "never",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_dd959639aad9a40ad66216413461fbfc"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_368abd1e65e88ef31054da1e3f070571",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Value Scored ($\/h)"
+              },
+              "data_source_ref" : "ds_b9b87e890b88b542a196204280194537",
+              "id" : "viz_dd959639aad9a40ad66216413461fbfc",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "hidden",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_label_template" : "Scored $\/h",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "unit" : "currencyUSD"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_d8eb47fea9294cffe0b9f882e3acd683",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_10_col_0",
+              "viz_ids" : [
+                "viz_6d8aa326299f9b327cd4992b1929a4e1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1e9a44751ed6169b96d0d5c946242b1f",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Login Attempts by Result"
+              },
+              "data_source_ref" : "ds_bb38cc0379f64d2305427dcdf92fab6a",
+              "id" : "viz_6d8aa326299f9b327cd4992b1929a4e1",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "result",
+                "series_label_template" : "{{result}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_2882388e991554cc137ea1f880a0309a"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_7f486b36ef2a450061921750cb9b21a8",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Session Validations"
+              },
+              "data_source_ref" : "ds_62b170e7746f1d091dc559da32857522",
+              "id" : "viz_2882388e991554cc137ea1f880a0309a",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "result",
+                "series_label_template" : "{{result}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_25c1d18a3ddba0c767bb23476c57865a"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d6a8ab2626d4619dc2923d022fde02b9",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Audit Events Consumed by Type"
+              },
+              "data_source_ref" : "ds_cb44780acf0d905ec3af875c683d948e",
+              "id" : "viz_25c1d18a3ddba0c767bb23476c57865a",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "75",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "event_type",
+                "series_label_template" : "{{event_type}}",
+                "show_points" : "never",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per hour"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_e1df4f032ce532e10bce786a7911e499",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_13_col_0",
+              "viz_ids" : [
+                "viz_ddb80549663f96862b1493690241d8b8"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_79e16052bd0a3f3b88b4e7f8bdb6b0b0",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Audit Pipeline Health"
+              },
+              "data_source_ref" : "ds_ee725c54e67efce14190676ff2fd7caf",
+              "id" : "viz_ddb80549663f96862b1493690241d8b8",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|success|\\\\bok\\\\b|approved|accepted|valid|created|ELIGIBLE$|APPROVE\\\\b|posted\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT\\\\b|invalid|downstream_error|INELIGIBLE|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|urgent|retr(y|ies)|pending|BELOW_MINIMUM\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/^P99\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"dark-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p95\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/p50\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"super-light-blue\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/Own-account transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"purple\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/External transfers\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"blue\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "true"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

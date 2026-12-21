@@ -1,0 +1,4475 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+      "query" : {
+        "name" : "Time Series (Wide)",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_wide_multi.csv')"
+        },
+        "steps" : [
+          {
+            "alias" : "ema_api_10",
+            "args" : {
+              "period" : "10",
+              "source" : "api"
+            },
+            "id" : "st_ema_api_10",
+            "library" : "ema"
+          }
+        ],
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_854154a590a74e4680e7674e803cb623",
+      "query" : {
+        "name" : "OHLCV Candles",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_ohlcv.csv')"
+        },
+        "steps" : [
+          {
+            "alias" : "rsi",
+            "args" : {
+              "period" : "14",
+              "source" : "close"
+            },
+            "id" : "st_rsi",
+            "library" : "rsi"
+          },
+          {
+            "alias" : "bb",
+            "args" : {
+              "k" : "2",
+              "period" : "20",
+              "source" : "close"
+            },
+            "id" : "st_bb",
+            "library" : "bollinger"
+          }
+        ],
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_38c5bac340d6495e89334b617da1af27",
+      "query" : {
+        "name" : "Categories",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_categories.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e723f56d0922401d90fca2a9b8f6a9b3",
+      "query" : {
+        "name" : "Box Plot",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_boxplot.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_5d2c7d511bb941a59476daf81549e36f",
+      "query" : {
+        "name" : "Heatmap Grid",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_heatmap.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a46d8259da544b598f2ab35a8298db97",
+      "query" : {
+        "name" : "Availability",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_availability.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_81a8d02a22824aaa93bc1877f8ca97c6",
+      "query" : {
+        "name" : "Long-Form (Pivot)",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_longform.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_c84bab68f3a64e189829dc79daa6224e",
+      "query" : {
+        "name" : "Scatter\/Bubble",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_scatter.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_72009de037d34fba8cdd43a1e3ac6686",
+      "query" : {
+        "name" : "Events",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_events.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_7f86b30f382d4d7fb01443d294601975",
+      "query" : {
+        "name" : "Gauge Values",
+        "query" : {
+          "method" : "GET",
+          "parameters" : {
+            "tql" : "rowkey label"
+          }
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_gauges.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_96d1523f66fa4d92b2ea92fbdbbb3201",
+      "query" : {
+        "name" : "Single Values",
+        "query" : {
+          "method" : "GET",
+          "parameters" : {
+            "tql" : "rowkey metric"
+          }
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_singlevalue.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_ec3b9379e2fc4cbc8510456def8e4aef",
+      "query" : {
+        "name" : "Trellis Data",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_trellis.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_f7ab62e97de44c34b90cf5ffe5152198",
+      "query" : {
+        "name" : "Wide Multi-Series",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_wide_multi.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b4738205df86449a8c897c21096f7674",
+      "query" : {
+        "name" : "Venn Diagram",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'chart_venn.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_14f99b5d3f60417a850627edeb2bf876",
+      "query" : {
+        "name" : "ds_5890672A",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'schematic_zones.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b9be953ffcab4d2c80bcd5031a892f97",
+      "query" : {
+        "name" : "ds_127850D4",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 60,
+        "sql" : {
+          "query" : "SELECT * FROM workspace.csv(path := 'financial_market_data.csv')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "description" : "Comprehensive test dashboard covering every chart mark type, gauge variant, and data shape. Use this to verify each visualization renders correctly with its expected data format.",
+  "id" : "dash_f19c5da72f0049bdb7133ed72236e097",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Chart Overlays Demo (#987)",
+  "polling_interval_seconds" : 90000,
+  "provenance" : {
+    "imported_at" : "2026-11-24T11:50:33Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_ba4ba831fe1841c8bb4f9e39b638b0ee",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_line",
+              "viz_ids" : [
+                "viz_5bb597e65f73466ca4de469243ccf363"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Floating banner test",
+          "id" : "panel_6966fe81255e40b08366eb7779de1197",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 0,
+            "height" : 440,
+            "panel_width" : 12
+          },
+          "semantic_meta" : {
+            "category" : "health",
+            "role" : "informational",
+            "signals" : [
+              "cpu"
+            ]
+          },
+          "title" : "Overlays demo — thresholds, bands, events (#987)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "annotations" : [
+                  {
+                    "valueRange" : {
+                      "color" : "green",
+                      "id" : "9CE7111F-6E84-4B99-9EFF-05149807CB9E",
+                      "label" : "Normal band 5–10",
+                      "yMax" : 10,
+                      "yMin" : 5
+                    }
+                  },
+                  {
+                    "eventMarker" : {
+                      "color" : "blue",
+                      "id" : "2FF2C98C-D1A5-4D16-916C-5B8707774D06",
+                      "label" : "Deploy",
+                      "timestamp" : 801765535
+                    }
+                  },
+                  {
+                    "timeRange" : {
+                      "color" : "red",
+                      "end" : 801766375,
+                      "id" : "18573A64-1864-4C21-978E-2A4EA9EE67D6",
+                      "label" : "Incident",
+                      "start" : 801765895
+                    }
+                  },
+                  {
+                    "timeRange" : {
+                      "color" : "#8E24AA",
+                      "end" : 801766735,
+                      "id" : "6833C3D6-8829-4A9D-92D9-6C98E6726767",
+                      "label" : "Restart (zero-length)",
+                      "start" : 801766735
+                    }
+                  }
+                ],
+                "fieldOverrides" : {
+                  "_time" : {
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "_time",
+                    "hideFromLegend" : false,
+                    "readAsTime" : "auto",
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "api" : {
+                    "color" : "#43A047",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "api",
+                    "fillOpacity" : 0.4,
+                    "hideFromLegend" : false,
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dashed",
+                    "lineWidth" : 4,
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "cache" : {
+                    "color" : "#FB8C00",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "cache",
+                    "fillOpacity" : 0.05,
+                    "hideFromLegend" : false,
+                    "interpolation" : "stepBefore",
+                    "lineWidth" : 3.5,
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "web" : {
+                    "axisPosition" : "right",
+                    "color" : "#E53935",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "web",
+                    "fillOpacity" : 0.05,
+                    "hideFromLegend" : false,
+                    "interpolation" : "smooth",
+                    "lineStyle" : "solid",
+                    "lineWidth" : 3.5,
+                    "pointShape" : "diamond",
+                    "showPoints" : true,
+                    "unit" : "bytes",
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "worker" : {
+                    "axisPosition" : "left",
+                    "color" : "#8E24AA",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "worker",
+                    "fillOpacity" : 0.30000000000000004,
+                    "hideFromLegend" : false,
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dotted",
+                    "lineWidth" : 5,
+                    "unit" : "s",
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "0883999D-A32F-4B8A-A921-FABF6057B5D8",
+                    "marks" : [
+                      {
+                        "id" : "2E5B4C4A-EAC4-4E47-A022-CF78D4A16F35",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "fill" : {
+                            "fade" : {
+
+                            }
+                          },
+                          "seriesOverrides" : {
+                            "api" : {
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#43A047"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "fillOpacity" : 0.4,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "lineInterpolation" : "smooth",
+                              "lineStyle" : "dashed",
+                              "lineWidth" : 4,
+                              "negate" : false
+                            },
+                            "cache" : {
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#FB8C00"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "fillOpacity" : 0.05,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "lineInterpolation" : "stepStart",
+                              "lineWidth" : 3.5,
+                              "negate" : false
+                            },
+                            "web" : {
+                              "axis" : "right",
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#E53935"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "fillOpacity" : 0.05,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "lineInterpolation" : "smooth",
+                              "lineStyle" : "solid",
+                              "lineWidth" : 3.5,
+                              "negate" : false,
+                              "pointShape" : "diamond",
+                              "showPoints" : true,
+                              "unit" : "bytes"
+                            },
+                            "worker" : {
+                              "axis" : "left",
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#8E24AA"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "fillOpacity" : 0.30000000000000004,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "lineInterpolation" : "smooth",
+                              "lineStyle" : "dotted",
+                              "lineWidth" : 5,
+                              "negate" : false,
+                              "unit" : "s"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "shapeId" : "line",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "api",
+                          "web",
+                          "worker",
+                          "cache",
+                          "db"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "thresholds" : [
+                  {
+                    "color" : "amber",
+                    "id" : "066E196C-794D-42B8-BDAB-979B027672B8",
+                    "label" : "Warn 20",
+                    "style" : "dashedLine",
+                    "value" : 20
+                  },
+                  {
+                    "color" : "orange",
+                    "id" : "9CDF05F2-AE5D-40A1-A5A2-CBCC5F286D5D",
+                    "label" : "Busy ≥ 24",
+                    "style" : "filledArea",
+                    "value" : 24
+                  },
+                  {
+                    "color" : "red",
+                    "id" : "EC8F10A0-A9C5-46F9-A07C-A8845167B2C9",
+                    "label" : "Critical ≥ 27",
+                    "style" : "filledArea",
+                    "value" : 27
+                  },
+                  {
+                    "axisFieldId" : "web",
+                    "color" : "red",
+                    "id" : "27B46241-0340-4FC0-85F2-BE3CCC40C097",
+                    "label" : "web > 30 (right axis)",
+                    "style" : "dottedLine",
+                    "value" : 30
+                  }
+                ],
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Line Chart (Wide-Form)"
+              },
+              "data_source_ref" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+              "id" : "viz_5bb597e65f73466ca4de469243ccf363",
+              "layer" : 1,
+              "title" : "Line Chart (Wide-Form)",
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_area",
+              "viz_ids" : [
+                "viz_96be48570ddc4f3eb4d0f275e3369693",
+                "viz_a234cba8cf514744a72b141435214111"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Need to know",
+          "id" : "panel_0246bc3f381c4eaca626154c34393dd9",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 0,
+            "height" : 440,
+            "panel_width" : 12
+          },
+          "title" : "Checked",
+          "visualizations" : [
+            {
+              "chart" : {
+                "fieldOverrides" : {
+                  "api" : {
+                    "color" : "#43A047",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "api",
+                    "hideFromLegend" : false,
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "web" : {
+                    "axisPosition" : "left",
+                    "color" : "#E53935",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "web",
+                    "hideFromLegend" : false,
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "F846DA39-DE58-4740-AB0E-1DAA610D4EEC",
+                    "marks" : [
+                      {
+                        "id" : "D76EC385-BE61-4750-8DED-DCD60A4CFD57",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "field" : "",
+                          "seriesOverrides" : {
+                            "api" : {
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#43A047"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "negate" : false
+                            },
+                            "web" : {
+                              "axis" : "left",
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#E53935"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "negate" : false
+                            }
+                          },
+                          "stackMode" : "stacked"
+                        }
+                      }
+                    ],
+                    "shapeId" : "stacked-column",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "api",
+                          "web",
+                          "cache"
+                        ],
+                        "stack",
+                        [
+
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 1
+              },
+              "config" : {
+                "title" : "Area Chart (Stacked)"
+              },
+              "data_source_ref" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+              "id" : "viz_96be48570ddc4f3eb4d0f275e3369693",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "stacked"
+              },
+              "title" : "Area Chart (Stacked)",
+              "type" : "chart",
+              "width" : 6
+            },
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "30823DE4-20C6-4339-A5AC-993937E30951",
+                        "kind" : "pricetile",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "price-tile",
+                    "slotBindings" : {
+                      "storage" : [
+                        "y",
+                        [
+                          "price"
+                        ],
+                        "x",
+                        [
+                          "symbol"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "data_source_ref" : "ds_b9be953ffcab4d2c80bcd5031a892f97",
+              "id" : "viz_a234cba8cf514744a72b141435214111",
+              "layer" : 1,
+              "type" : "single_value",
+              "width" : 6
+            }
+          ]
+        }
+      ],
+      "title" : "1. Line & Area (Wide-Form Time Series)"
+    },
+    {
+      "id" : "row_01a07ceb0c324693867d685f499e0411",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_col",
+              "viz_ids" : [
+                "viz_f072017307a84f43aa7a4ea39b28698d"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_de5135c454ab4434bea3d2f77d487e1f",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 0,
+            "height" : 380,
+            "panel_width" : 6
+          },
+          "title" : "Floating banner test — step 2",
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+                  "headcount" : {
+                    "dataLinks" : [
+                      {
+                        "evalAssignments" : [
+
+                        ],
+                        "id" : "8D88244B-1B4F-47DC-8807-E82996371865",
+                        "label" : "Drill-down",
+                        "setTokens" : [
+
+                        ],
+                        "unsetTokens" : [
+
+                        ]
+                      }
+                    ],
+                    "fieldId" : "headcount",
+                    "hideFromLegend" : false,
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "top",
+                  "showValues" : true,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "F46EAA52-5CCF-4038-BB9C-E9B7F3E6B839",
+                    "marks" : [
+                      {
+                        "id" : "2CE4FAE5-3968-42A2-B1CA-FC54268D3F13",
+                        "kind" : "singlevalue",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "single-value",
+                    "slotBindings" : {
+                      "storage" : [
+                        "y",
+                        [
+                          "headcount"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+                    "department"
+                  ],
+                  "enabled" : true,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 1,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Column Chart (Categories)"
+              },
+              "data_source_ref" : "ds_38c5bac340d6495e89334b617da1af27",
+              "id" : "viz_f072017307a84f43aa7a4ea39b28698d",
+              "layer" : 1,
+              "options" : {
+                "fills_panel" : "true"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_bar",
+              "viz_ids" : [
+                "viz_3852aab9a74143a58d702df32350dfcf"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3be7d43f813a4032913d1a20aa90c297",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 240,
+            "height" : 380,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "789058DA-AC30-4FE9-9AB4-FAA96F614E4B",
+                    "marks" : [
+                      {
+                        "id" : "7FBAAAC9-11B4-429B-B676-243D726BC9AB",
+                        "kind" : "bar",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "barWidthRatio" : 0.9,
+                          "cornerRadius" : 3,
+                          "field" : "headcount",
+                          "fill" : {
+                            "solid" : {
+                              "_0" : {
+                                "danger" : {
+
+                                }
+                              }
+                            }
+                          },
+                          "horizontal" : true,
+                          "seriesOverrides" : {
+
+                          },
+                          "stackMode" : "none"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Bar Chart (Horizontal)"
+              },
+              "data_source_ref" : "ds_38c5bac340d6495e89334b617da1af27",
+              "id" : "viz_3852aab9a74143a58d702df32350dfcf",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "2. Column & Bar (Categories)"
+    },
+    {
+      "id" : "row_0fafe081311c4056a71500d03ca21b3d",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_stk_col",
+              "viz_ids" : [
+                "viz_ad6ebd241a4946dab91f327bc59d982d"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_c608f1fe8b634b88b6695f853cc81e23",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 240,
+            "height" : 380,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "0AD6835B-219F-415D-9C1A-9B28A8519E97",
+                    "marks" : [
+                      {
+                        "id" : "4FC0EF73-6377-40E2-99E3-138DB9BAACEA",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 2,
+                          "field" : "",
+                          "fill" : {
+                            "gradient" : {
+                              "_0" : {
+                                "direction" : "verticalDownward",
+                                "from" : {
+                                  "accent" : {
+
+                                  }
+                                },
+                                "stops" : [
+
+                                ],
+                                "to" : {
+                                  "danger" : {
+
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "seriesOverrides" : {
+
+                          },
+                          "stackMode" : "stacked"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Stacked Column (Wide Multi)"
+              },
+              "data_source_ref" : "ds_f7ab62e97de44c34b90cf5ffe5152198",
+              "id" : "viz_ad6ebd241a4946dab91f327bc59d982d",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_stk_area",
+              "viz_ids" : [
+                "viz_5cb9c528ee0c4a1f89230e05a43d9a8b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6dc06708e1f14a7ca817e56f977818d5",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 240,
+            "height" : 380,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "36FC1440-653D-42DE-BD9F-A490775DB805",
+                    "marks" : [
+                      {
+                        "id" : "E7966B52-5446-4651-8DD4-1C87BB4D69B7",
+                        "kind" : "area",
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "field" : "",
+                          "fill" : {
+                            "fade" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0.5,
+                          "seriesOverrides" : {
+
+                          },
+                          "showLine" : true,
+                          "stackMode" : "stacked",
+                          "strokeOpacity" : 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Stacked Area (Wide Multi)"
+              },
+              "data_source_ref" : "ds_f7ab62e97de44c34b90cf5ffe5152198",
+              "id" : "viz_5cb9c528ee0c4a1f89230e05a43d9a8b",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "3. Stacked Column & Stacked Area (Multi-Series)"
+    },
+    {
+      "id" : "row_8231ca5969a14022817a43e08d885cfd",
+      "layout" : {
+        "collapsed" : true
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_pie",
+              "viz_ids" : [
+                "viz_d1bbc89e97b94749a6f86680a81e67c2"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_34105069b5ce4a49801363874211a192",
+          "layout" : {
+            "absolute_h" : 216,
+            "absolute_w" : 312,
+            "absolute_x" : 1368,
+            "absolute_y" : 120,
+            "height" : 600,
+            "panel_width" : 6
+          },
+          "title" : "Floating banner test — step 3",
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+                  "headcount" : {
+                    "color" : "#FB8C00",
+                    "dataLinks" : [
+                      {
+                        "evalAssignments" : [
+
+                        ],
+                        "id" : "BE1A30EA-6CFA-4F48-A303-F94E1AA349F1",
+                        "label" : "Drill-down",
+                        "setTokens" : [
+
+                        ],
+                        "unsetTokens" : [
+
+                        ]
+                      }
+                    ],
+                    "fieldId" : "headcount",
+                    "hideFromLegend" : false,
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "80A319CE-83EB-4033-B5E1-6879D58891B8",
+                        "kind" : "pie",
+                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiaGVhZGNvdW50Ijp7ImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjRkI4QzAwIn19LCJleGNsdWRlRnJvbVN0YWNrIjpmYWxzZSwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJuZWdhdGUiOmZhbHNlLCJoaWRkZW4iOmZhbHNlfX19"
+                      }
+                    ],
+                    "shapeId" : "pie",
+                    "slotBindings" : {
+                      "storage" : [
+                        "y",
+                        [
+                          "headcount"
+                        ],
+                        "x",
+                        [
+                          "department"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "BB6A92E3-2484-4EBC-8052-8D6412CFAA5B",
+                    "marks" : [
+                      {
+                        "id" : "2C1EFCA0-7A37-4D0F-AF40-F4E20BB79D94",
+                        "kind" : "column",
+                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiaGVhZGNvdW50Ijp7ImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJjb2xvdXIiOnsiaGV4Ijp7Il8wIjoiI0ZCOEMwMCJ9fSwibmVnYXRlIjpmYWxzZSwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJoaWRkZW4iOmZhbHNlfX19"
+                      }
+                    ],
+                    "shapeId" : "column-by-category",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "department"
+                        ],
+                        "y",
+                        [
+                          "headcount"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Pie Chart"
+              },
+              "data_source_ref" : "ds_38c5bac340d6495e89334b617da1af27",
+              "id" : "viz_d1bbc89e97b94749a6f86680a81e67c2",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "none"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_donut",
+              "viz_ids" : [
+                "viz_0839f3e99ca54124857c314758c77add"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_055c22b78f1d45208361784e1a2bfd2c",
+          "layout" : {
+            "absolute_h" : 264,
+            "absolute_w" : 768,
+            "absolute_x" : 936,
+            "absolute_y" : 720,
+            "height" : 600,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 8,
+                  "position" : "right",
+                  "showValues" : true,
+                  "sortBy" : "valueDesc",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "17185BC2-9868-4EBF-AF6D-3076C1324AD8",
+                    "marks" : [
+                      {
+                        "id" : "1CC9D2E1-D44B-4F74-B8AB-65DFB7B2EE69",
+                        "kind" : "donut",
+                        "optionsJSON" : "eyJ2YWx1ZUZpZWxkIjogImhlYWRjb3VudCIsICJsYWJlbEZpZWxkIjogImRlcGFydG1lbnQiLCAic29ydEJ5IjogInZhbHVlRGVzY2VuZGluZyIsICJtYXhTbGljZXMiOiA4LCAic2hvd0xhYmVscyI6IHRydWUsICJzaG93UGVyY2VudGFnZXMiOiB0cnVlLCAiaW5uZXJSYWRpdXNSYXRpbyI6IDAuNX0="
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Donut Chart"
+              },
+              "data_source_ref" : "ds_38c5bac340d6495e89334b617da1af27",
+              "id" : "viz_0839f3e99ca54124857c314758c77add",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "4. Pie & Donut (Categories)"
+    },
+    {
+      "id" : "row_137e5c0e77f94bf8acfd0ed6a42d19d6",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_point",
+              "viz_ids" : [
+                "viz_aab6ddd1d3df422a8c73a29c0f3d2f85"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ce63c74b9dbc4bf5b90d43fbdc1a81b3",
+          "layout" : {
+            "absolute_h" : 80,
+            "absolute_w" : 696,
+            "absolute_x" : 648,
+            "absolute_y" : 96,
+            "height" : 380,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "dimensionFields" : [
+                  "category"
+                ],
+                "panes" : [
+                  {
+                    "id" : "6E232CA8-7677-4420-BBA2-ABE1B0BBC750",
+                    "marks" : [
+                      {
+                        "id" : "C973B4B4-CB8B-4159-B967-D90F7E40D4DA",
+                        "kind" : "point",
+                        "optionsJSON" : {
+                          "colourField" : "colour",
+                          "defaultSymbol" : "circle.circle.fill",
+                          "effectField" : "effect",
+                          "field" : "",
+                          "fill" : {
+                            "none" : {
+
+                            }
+                          },
+                          "seriesOverrides" : {
+
+                          },
+                          "sizeField" : "size",
+                          "sizeRange" : [
+                            20,
+                            500
+                          ],
+                          "symbolField" : "symbol",
+                          "symbolSize" : 80,
+                          "variableField" : "variable"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "seriesFields" : [
+                  "y_val"
+                ],
+                "timeField" : "x_val",
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Point \/ Scatter Plot"
+              },
+              "data_source_ref" : "ds_c84bab68f3a64e189829dc79daa6224e",
+              "id" : "viz_aab6ddd1d3df422a8c73a29c0f3d2f85",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_venn",
+              "viz_ids" : [
+                "viz_cd4ed9c29f7f47a78517abc31a6dcb54"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_22340169ed394810a9351aad005aa273",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 744,
+            "height" : 380,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 0,
+                  "position" : "hidden",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : false
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "1F67CFD3-679A-4707-9DDE-955072F55192",
+                    "marks" : [
+                      {
+                        "id" : "F865FEA2-A290-46F9-90F7-99F55182FC36",
+                        "kind" : "point",
+                        "optionsJSON" : "eyJmaWVsZCI6ICIiLCAiZmlsbCI6IHsicGFsZXR0ZSI6IHt9fSwgInN5bWJvbFNpemUiOiA1MDAwMCwgInNlcmllc092ZXJyaWRlcyI6IHt9LCAic2l6ZUZpZWxkIjogInNpemUiLCAiY29sb3VyRmllbGQiOiAiY29sb3VyIiwgInN5bWJvbEZpZWxkIjogInN5bWJvbCIsICJkZWZhdWx0U3ltYm9sIjogImNpcmNsZS5jaXJjbGUuZmlsbCIsICJzaXplUmFuZ2UiOiBbMjAwLCA1MDAwMF0sICJ2YXJpYWJsZUZpZWxkIjogInZhcmlhYmxlIiwgImVmZmVjdEZpZWxkIjogImVmZmVjdCJ9"
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "seriesField" : "category",
+                "timeField" : "x_val",
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+                  "y_val"
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Venn Diagram (Large Points)"
+              },
+              "data_source_ref" : "ds_b4738205df86449a8c897c21096f7674",
+              "id" : "viz_cd4ed9c29f7f47a78517abc31a6dcb54",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_long",
+              "viz_ids" : [
+                "viz_bf30825cbc304fc8a34f2fbd9ef740c5"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b6e3a2c95dd74e5d88e0b5e35503a9ea",
+          "layout" : {
+            "absolute_h" : 216,
+            "absolute_w" : 312,
+            "absolute_x" : 936,
+            "absolute_y" : 672,
+            "height" : 380,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "D7C28945-7C9E-4333-8164-E470EAF21813",
+                    "marks" : [
+                      {
+                        "id" : "B5FD12EC-4F18-4A13-9D8C-022D06BBFDD3",
+                        "kind" : "line",
+                        "optionsJSON" : "eyJmaWVsZCI6ICIiLCAic2VyaWVzT3ZlcnJpZGVzIjoge30sICJzaG93UG9pbnRzIjogdHJ1ZSwgImZpbGxPcGFjaXR5IjogMCwgImZpbGwiOiB7InBhbGV0dGUiOiB7fX19"
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "seriesField" : "host",
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Long-Form Pivot (Multi-Series)"
+              },
+              "data_source_ref" : "ds_81a8d02a22824aaa93bc1877f8ca97c6",
+              "id" : "viz_bf30825cbc304fc8a34f2fbd9ef740c5",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "5. Point\/Scatter, Venn & Long-Form Pivot"
+    },
+    {
+      "id" : "row_957d1262cfef4c97bf4a92bec5402e75",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_candle",
+              "viz_ids" : [
+                "viz_2b73b81a63ab422e9d2fc3c2052b6a51"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6aafdc0bfbc54d76b13cd30e91a5254c",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 744,
+            "height" : 480,
+            "panel_width" : 6
+          },
+          "title" : "Banner test — 4\/5",
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "8A9BD2EA-742D-4FD3-A6BC-BF5CCCE0454B",
+                    "label" : "Price",
+                    "marks" : [
+                      {
+                        "id" : "78BCB362-E9B7-4DA4-A92B-559987A386FE",
+                        "kind" : "candle",
+                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImNhbmRsZXN0aWNrIn0="
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.3,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "BA323350-FCC4-49DE-8859-D4757800F597",
+                    "label" : "Volume",
+                    "marks" : [
+                      {
+                        "id" : "A6187618-A584-44EF-8E09-8CA5545292EB",
+                        "kind" : "column",
+                        "optionsJSON" : "eyJmaWVsZCI6ICJ2b2x1bWUiLCAiYXhpcyI6ICJsZWZ0IiwgInN0YWNrTW9kZSI6ICJub25lIiwgImZpbGwiOiB7InBhbGV0dGUiOiB7fX0sICJzZXJpZXNPdmVycmlkZXMiOiB7fSwgImNvcm5lclJhZGl1cyI6IDEuNX0="
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Candlestick (OHLCV)"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_2b73b81a63ab422e9d2fc3c2052b6a51",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_hollow",
+              "viz_ids" : [
+                "viz_805142d3563f4ebe9b95dd1fd52435f1"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_db8e557c57004ad2ab84d3180c41cefc",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 984,
+            "height" : 480,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "ED51D48B-E3E2-41DF-AF2F-0590F149BE1C",
+                    "marks" : [
+                      {
+                        "id" : "D0FB01FF-E019-4450-84BD-57B1BFC23F82",
+                        "kind" : "candle",
+                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImhvbGxvdyJ9"
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Hollow Candlestick"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_805142d3563f4ebe9b95dd1fd52435f1",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "6. Candlestick & Hollow (OHLCV)"
+    },
+    {
+      "id" : "row_3d6564a60eb64ca398dd2a86a89a623c",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_boll",
+              "viz_ids" : [
+                "viz_f1b664476a114758aa615cb793a93e77"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_92ab09b9d61440f1b94025d356933381",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 984,
+            "height" : 400,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "9EA6EC4E-72B3-4C40-850F-769BACCC66A9",
+                        "kind" : "candle",
+                        "optionsJSON" : "e30="
+                      },
+                      {
+                        "id" : "A4917F58-EC25-4F68-A890-515B01E4F019",
+                        "kind" : "indicator_band",
+                        "optionsJSON" : "eyJmaWVsZCI6ImJiIiwiZmlsbE9wYWNpdHkiOjAuMTV9"
+                      }
+                    ],
+                    "shapeId" : "candlestick",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "open",
+                          "high",
+                          "low",
+                          "close"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Bollinger Bands"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_f1b664476a114758aa615cb793a93e77",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_ema",
+              "viz_ids" : [
+                "viz_ed01749968db4d2881f17a875e0a4f15"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_a8b557256c3a4ac2a7fbe587b8c3bb7e",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 984,
+            "height" : 400,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "fieldOverrides" : {
+                  "_time" : {
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "_time",
+                    "hideFromLegend" : false,
+                    "readAsTime" : "auto",
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "28861E4A-B528-4EF3-A556-D433179EA89F",
+                        "kind" : "line",
+                        "optionsJSON" : {
+                          "field" : "api",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "seriesOverrides" : {
+
+                          },
+                          "showPoints" : false
+                        }
+                      },
+                      {
+                        "id" : "48C802A9-794B-456B-A6D7-FE664534FF67",
+                        "kind" : "column",
+                        "optionsJSON" : {
+                          "axis" : "right",
+                          "field" : "web"
+                        }
+                      }
+                    ],
+                    "shapeId" : "line",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "api"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "api"
+                ],
+                "shapeId" : "line",
+                "thresholds" : [
+                  {
+                    "color" : "amber",
+                    "id" : "FB4335A0-57BE-4D14-BBEA-79FFCDBD29C1",
+                    "label" : "COLOUR FIX 10",
+                    "style" : "solidLine",
+                    "value" : 10
+                  }
+                ],
+                "timeField" : "_time",
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Line + EMA Overlay"
+              },
+              "data_source_ref" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+              "id" : "viz_ed01749968db4d2881f17a875e0a4f15",
+              "layer" : 1,
+              "title" : "Line + EMA Overlay",
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "7. Technical Indicators: Bollinger & EMA"
+    },
+    {
+      "id" : "row_294abc003ea6458da974117d4b20b74a",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_macd",
+              "viz_ids" : [
+                "viz_6b51789957ce44cab04b2ac856d8c474"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3ddaedee40334608b1e5f436aecedb2a",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 1224,
+            "height" : 760,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 0.7,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "EE0651BF-95B7-4719-B733-F40A2E87DE49",
+                        "kind" : "candle",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "candlestick",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "open",
+                          "high",
+                          "low",
+                          "close"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : true,
+                        "scale" : "linear",
+                        "showGridlines" : false
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.3,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "pane_macd_close",
+                    "label" : "MACD",
+                    "marks" : [
+                      {
+                        "id" : "32245656-E5EF-4371-96F1-604B925F7A08",
+                        "kind" : "indicator_bar",
+                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MiwicG9sYXJpdHkiOiJoaWdoZXJJc0JldHRlciJ9"
+                      },
+                      {
+                        "id" : "3F625247-4003-41D5-833F-1D31823770A0",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MCwiZGFzaGVkIjpmYWxzZX0="
+                      },
+                      {
+                        "id" : "F549BDC8-3C0E-4B49-AB34-3C34F342A690",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MSwiZGFzaGVkIjp0cnVlfQ=="
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "showAxisLabelsXOverride" : false,
+                "showGridLinesXOverride" : false,
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "MACD Indicator"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_6b51789957ce44cab04b2ac856d8c474",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "F8137410-6E92-4A63-B3CF-5684076C0944",
+              "viz_ids" : [
+                "viz_ed7753076698487299e967f9c961247e"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_1872568fcca94285b4b0049b06ef9712",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 1224,
+            "height" : 1140,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 0.7,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "EE0651BF-95B7-4719-B733-F40A2E87DE49",
+                        "kind" : "table",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "table",
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.3,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "pane_macd_close",
+                    "label" : "MACD",
+                    "marks" : [
+                      {
+                        "id" : "69397F94-0267-42B3-9502-791441CDBED6",
+                        "kind" : "table",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "table-totals",
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "MACD Indicator"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_ed7753076698487299e967f9c961247e",
+              "layer" : 1,
+              "options" : {
+                "show_totals_row" : "true"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_rsi",
+              "viz_ids" : [
+                "viz_ea739878ecca45fda33d0b990d899fbd"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_cd010836d0f140488d4a0894784bdfc0",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 1224,
+            "height" : 480,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 0.75,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "2649B7EA-8EAA-4967-A902-5FDD7E49348F",
+                        "kind" : "candle",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "candlestick",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "open",
+                          "high",
+                          "low",
+                          "close"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.25,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "pane_rsi14",
+                    "label" : "RSI",
+                    "marks" : [
+                      {
+                        "id" : "8B0ED988-A189-4A6E-8609-86D856B247E0",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : "eyJmaWVsZCI6InJzaTE0IiwiaW5kZXgiOjAsImRhc2hlZCI6ZmFsc2V9"
+                      },
+                      {
+                        "id" : "DF9F2B6A-602C-43F7-9C07-2500727FCE62",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6NzAsImF4aXMiOiJsZWZ0IiwiY29sb3VyIjoic2Vjb25kYXJ5IiwiZGFzaGVkIjp0cnVlfQ=="
+                      },
+                      {
+                        "id" : "9A915143-DED8-4ABC-8A77-ED681A0C9D50",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6MzAsImF4aXMiOiJsZWZ0IiwiY29sb3VyIjoic2Vjb25kYXJ5IiwiZGFzaGVkIjp0cnVlfQ=="
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "max" : 100,
+                        "min" : 0,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "RSI Indicator"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_ea739878ecca45fda33d0b990d899fbd",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_vwap",
+              "viz_ids" : [
+                "viz_4ec06152aab742eeb9333b9fc8335e33"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6d30fbe92f7d4399ad4ffbfee8ebe1f5",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 1464,
+            "height" : 480,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "EB9FAC17-EF12-4009-B7B7-651291FD5381",
+                        "kind" : "candle",
+                        "optionsJSON" : "e30="
+                      },
+                      {
+                        "id" : "11DF073B-8364-4BF8-9FBD-2D9327FE9148",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : "eyJmaWVsZCI6InZ3YXBfdiIsImluZGV4IjowLCJkYXNoZWQiOnRydWUsImZpbGxIZXgiOiIjRkZCMzAwIn0="
+                      }
+                    ],
+                    "shapeId" : "candlestick",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "open",
+                          "high",
+                          "low",
+                          "close"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "VWAP Overlay"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_4ec06152aab742eeb9333b9fc8335e33",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_rsi",
+              "viz_ids" : [
+                "viz_1a39b6e3adce4084b805f4f35967bc6d"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_05c6cf303ace4fd0bc98d69e77e3411b",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 1464,
+            "height" : 480,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "F1138C33-BDD6-422B-92F5-4E05295ECE34",
+                    "label" : "Price",
+                    "marks" : [
+                      {
+                        "id" : "2638127C-C31C-48E0-B943-B80B9929FC4A",
+                        "kind" : "candle",
+                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImNhbmRsZXN0aWNrIn0="
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.25,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "pane_rsi14",
+                    "label" : "RSI",
+                    "marks" : [
+                      {
+                        "derivedFromIndicatorId" : "rsi14",
+                        "id" : "5C6C2A44-76D2-45F8-9EFD-AAB9911F9CA0",
+                        "kind" : "line",
+                        "optionsJSON" : "eyJmaWxsT3BhY2l0eSI6MCwic2VyaWVzT3ZlcnJpZGVzIjp7fSwic2hvd1BvaW50cyI6ZmFsc2UsImZpbGwiOnsicGFsZXR0ZSI6e319LCJmaWVsZCI6InJzaTE0In0="
+                      },
+                      {
+                        "derivedFromIndicatorId" : "rsi14",
+                        "id" : "B8530FB6-BA0E-462C-AB14-3725FC62D16F",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6NzAuMH0="
+                      },
+                      {
+                        "derivedFromIndicatorId" : "rsi14",
+                        "id" : "285CB6AE-0307-44DC-A6B1-5BCE2916FEA8",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6MzAuMH0="
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "max" : 100,
+                        "min" : 0,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  },
+                  {
+                    "heightRatio" : 0.25,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "pane_rsi",
+                    "label" : "Relative Strength Index",
+                    "marks" : [
+                      {
+                        "derivedFromIndicatorId" : "rsi",
+                        "id" : "74DE53E2-A064-43C6-B0F2-C5C16D0C2569",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : "eyJkYXNoZWQiOmZhbHNlLCJmaWVsZCI6InJzaSIsImluZGV4IjowfQ=="
+                      },
+                      {
+                        "derivedFromIndicatorId" : "rsi",
+                        "id" : "1F8E0819-8E45-4987-B933-7456D3B137A5",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6NzAuMH0="
+                      },
+                      {
+                        "derivedFromIndicatorId" : "rsi",
+                        "id" : "27A669EE-A981-4B8A-A094-F311FA186D28",
+                        "kind" : "rule",
+                        "optionsJSON" : "eyJ2YWx1ZSI6MzAuMH0="
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "max" : 100,
+                        "min" : 0,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 1,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "RSI via .ta stage (new)"
+              },
+              "data_source_ref" : "ds_854154a590a74e4680e7674e803cb623",
+              "id" : "viz_1a39b6e3adce4084b805f4f35967bc6d",
+              "layer" : 1,
+              "options" : {
+                "field_roles" : "{\"rsi14\":\"series\"}",
+                "fields" : "rsi14"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "8. Technical Indicators: MACD, RSI, VWAP"
+    },
+    {
+      "id" : "row_5fa77995037748daa708e789c41c0751",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_boxplot",
+              "viz_ids" : [
+                "viz_e6b62aa8608a4df18cdb8c59934db07f"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_167f8e0b6de445638f1820e04af73b5d",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 1464,
+            "height" : 400,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "A47E32D3-04FF-42BD-8565-C3C478233B90",
+                    "marks" : [
+                      {
+                        "id" : "11225A2E-18A6-425D-A8C0-A22DA37B0D03",
+                        "kind" : "boxplot",
+                        "optionsJSON" : "eyJtaW5GaWVsZCI6ICJtaW4iLCAicTFGaWVsZCI6ICJxMSIsICJtZWRpYW5GaWVsZCI6ICJtZWRpYW4iLCAicTNGaWVsZCI6ICJxMyIsICJtYXhGaWVsZCI6ICJtYXgiLCAiY29sb3VySGV4IjogIiMwQTg0RkYiLCAibWVkaWFuQ29sb3VySGV4IjogIiNGRkZGRkYifQ=="
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Box Plot"
+              },
+              "data_source_ref" : "ds_e723f56d0922401d90fca2a9b8f6a9b3",
+              "id" : "viz_e6b62aa8608a4df18cdb8c59934db07f",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_heatmap",
+              "viz_ids" : [
+                "viz_c80dbd751bc84c5f92fb5847a3e8c9d7"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_8f66838d43d54076bea10b4cdc9c3912",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 1704,
+            "height" : 400,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Heatmap Tile (Grid)"
+              },
+              "data_source_ref" : "ds_5d2c7d511bb941a59476daf81549e36f",
+              "id" : "viz_c80dbd751bc84c5f92fb5847a3e8c9d7",
+              "layer" : 1,
+              "options" : {
+                "color_scale" : "blueRed",
+                "symbol_field" : "hour",
+                "value_field" : "activity",
+                "weight_field" : "activity"
+              },
+              "type" : "heatmap_tile",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "9. Box Plot & Heatmap"
+    },
+    {
+      "id" : "row_fc210e49a7d943b29ce9c0e500695893",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_avail",
+              "viz_ids" : [
+                "viz_234d3b94ac854dd7853e149c1939302b"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_af572ee303b04296a199fe431d578fe2",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 1704,
+            "height" : 300,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "direction" : "neutral",
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "418C3354-C3BD-48D9-9F36-33CC27C30358",
+                    "marks" : [
+                      {
+                        "id" : "DFC67074-34CF-4CE1-82C8-84BBBDA7FC12",
+                        "kind" : "availability",
+                        "optionsJSON" : "eyJlbnRpdHlGaWVsZCI6ICJzZXJ2aWNlIiwgInN0YXR1c0ZpZWxkIjogInN0YXR1cyIsICJzdGF0dXNDb2xvdXJzIjogW3siaWQiOiAiMUJERjI3NDUtRDlGOC00MjU0LUJGQUEtNzhFMjE4RTNEQTVFIiwgInN0YXR1c1ZhbHVlIjogInVwIiwgImNvbG91ckhleCI6ICIjMzRDNzU5IiwgInRlcm0iOiAiVXAifSwgeyJpZCI6ICJCQkFFRjMxMS1DNkIyLTQyMTEtQThDQi1CMDIxNTRCOEYwNUEiLCAic3RhdHVzVmFsdWUiOiAiZGVncmFkZWQiLCAiY29sb3VySGV4IjogIiNGRjk1MDAiLCAidGVybSI6ICJEZWdyYWRlZCJ9LCB7ImlkIjogIkU4RkFCQTYyLTQ0QTEtNDYzMy04MzBBLThGODI0M0Y4QUFBNiIsICJzdGF0dXNWYWx1ZSI6ICJkb3duIiwgImNvbG91ckhleCI6ICIjRkYzQjMwIiwgInRlcm0iOiAiRG93biJ9XSwgInVua25vd25Db2xvdXJIZXgiOiAiIzNBM0EzQyIsICJzaG93TGFiZWxzIjogdHJ1ZX0="
+                      }
+                    ],
+                    "yAxis" : {
+                      "gridLines" : true,
+                      "position" : "left",
+                      "scale" : "linear"
+                    }
+                  }
+                ],
+                "trellis" : {
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "valueFields" : [
+
+                ],
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Availability Timeline"
+              },
+              "data_source_ref" : "ds_a46d8259da544b598f2ab35a8298db97",
+              "id" : "viz_234d3b94ac854dd7853e149c1939302b",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_rule",
+              "viz_ids" : [
+                "viz_2d1fc5e510814aa685c1afa8858a1089"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f4299f33e4cf43d9a8d5494afb3eb9dd",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 1704,
+            "height" : 300,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "alerts" : [
+
+                ],
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+                  "api" : {
+                    "color" : "#1E88E5",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "api",
+                    "fillOpacity" : 0.25,
+                    "hideFromLegend" : false,
+                    "interpolation" : "smooth",
+                    "lineWidth" : 5,
+                    "valueMappings" : [
+
+                    ]
+                  },
+                  "ema_api_10" : {
+                    "axisPosition" : "right",
+                    "color" : "#E53935",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "ema_api_10",
+                    "hideFromLegend" : false,
+                    "lineWidth" : 3,
+                    "showPoints" : true,
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "BD8C2857-515C-47AB-B61C-B409078FEB86",
+                    "marks" : [
+                      {
+                        "id" : "30A54046-0515-401E-BE6E-0BF0AF900AAC",
+                        "kind" : "line",
+                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiYXBpIjp7Im5lZ2F0ZSI6ZmFsc2UsImhpZGRlbiI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjMUU4OEU1In19LCJmaWxsT3BhY2l0eSI6MC4yNSwibGluZUludGVycG9sYXRpb24iOiJzbW9vdGgiLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJsaW5lV2lkdGgiOjV9LCJlbWFfYXBpXzEwIjp7Im5lZ2F0ZSI6ZmFsc2UsImhpZGRlbiI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjRTUzOTM1In19LCJzaG93UG9pbnRzIjp0cnVlLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJheGlzIjoicmlnaHQiLCJsaW5lV2lkdGgiOjN9fX0="
+                      }
+                    ],
+                    "shapeId" : "line-over-time",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "api"
+                        ]
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "cpu"
+                ],
+                "severityCatalog" : {
+                  "terms" : [
+                    {
+                      "colourHex" : "#5AC8FA",
+                      "rank" : 1,
+                      "term" : "Notice"
+                    },
+                    {
+                      "colourHex" : "#FF9500",
+                      "rank" : 2,
+                      "term" : "Watch"
+                    },
+                    {
+                      "colourHex" : "#FF3B30",
+                      "rank" : 3,
+                      "term" : "Action"
+                    }
+                  ]
+                },
+                "slotBindings" : {
+                  "storage" : [
+                    "y",
+                    [
+                      "cpu"
+                    ]
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 1,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "config" : {
+                "title" : "Line + Rule Marks"
+              },
+              "data_source_ref" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+              "id" : "viz_2d1fc5e510814aa685c1afa8858a1089",
+              "layer" : 1,
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "10. Availability & Rule Marks"
+    },
+    {
+      "id" : "row_3be7c54859694228bbcb0839c85d93ad",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_trellis",
+              "viz_ids" : [
+                "viz_1820e2814def47a38c97ff7505c39c6c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4315cce39c274efc9402a638db8037de",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 1944,
+            "height" : 400,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "fieldOverrides" : {
+                  "region" : {
+                    "color" : "#7CB342",
+                    "dataLinks" : [
+
+                    ],
+                    "fieldId" : "region",
+                    "fillOpacity" : 0.45,
+                    "hideFromLegend" : false,
+                    "interpolation" : "smooth",
+                    "lineWidth" : 2,
+                    "valueMappings" : [
+
+                    ]
+                  }
+                },
+                "panes" : [
+                  {
+                    "id" : "03D3DA47-1C5A-4CDB-B3FD-E6D228A254A9",
+                    "marks" : [
+                      {
+                        "id" : "1F224EF2-AD3E-4B76-9AE1-6FC294D2BCD2",
+                        "kind" : "area",
+                        "optionsJSON" : {
+                          "fill" : {
+                            "solid" : {
+                              "_0" : {
+                                "danger" : {
+
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "shapeId" : "stacked-area",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "latency"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "latency"
+                ],
+                "trellis" : {
+                  "dimensionFields" : [
+                    "region"
+                  ],
+                  "enabled" : true,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2
+              },
+              "config" : {
+                "title" : "Trellis \/ Small Multiples"
+              },
+              "data_source_ref" : "ds_ec3b9379e2fc4cbc8510456def8e4aef",
+              "id" : "viz_1820e2814def47a38c97ff7505c39c6c",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "stacked"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "11. Trellis \/ Small Multiples"
+    },
+    {
+      "id" : "row_e921981716014ccb83aa4062f4d296ef",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_rad",
+              "viz_ids" : [
+                "viz_ff4fdf60dcc948cf84759921f584478c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2be52935f6164ad4a7d33e91f899041e",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 1944,
+            "height" : 280,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Radial Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_ff4fdf60dcc948cf84759921f584478c",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "radial",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_fill",
+              "viz_ids" : [
+                "viz_0f2477a6b18a4dae808b527575b526bb"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_fa8c56b2cdd8476eba195a89b60e1099",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 1944,
+            "height" : 280,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fill Radial Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_0f2477a6b18a4dae808b527575b526bb",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "fillRadial",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_lin",
+              "viz_ids" : [
+                "viz_90113027f1d74c028d3a8ef4676af787"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4757d50cbe23440880ec370323b683bf",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 2208,
+            "height" : 280,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Linear Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_90113027f1d74c028d3a8ef4676af787",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "linear",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_bar",
+              "viz_ids" : [
+                "viz_45bdbeb4a4494c8a822241b89f63a660"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_e04dcd70a7cc4553abdcd5a64e092873",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 2208,
+            "height" : 280,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Bar Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_45bdbeb4a4494c8a822241b89f63a660",
+              "layer" : 1,
+              "options" : {
+                "display_mode" : "gradient",
+                "gauge_type" : "barGauge",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_mark",
+              "viz_ids" : [
+                "viz_62c37a1e683847f2ab70367b937c2ea8"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2fa3902abacf498fb5e62a51470eceeb",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 2208,
+            "height" : 280,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Marker Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_62c37a1e683847f2ab70367b937c2ea8",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "marker",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_g_filler",
+              "viz_ids" : [
+                "viz_9e36f69c4e774c0b814e144739fbc526"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_47faa29fc64744d4b9e6030ee44988b1",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 2448,
+            "height" : 280,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Filler Gauge"
+              },
+              "data_source_ref" : "ds_7f86b30f382d4d7fb01443d294601975",
+              "id" : "viz_9e36f69c4e774c0b814e144739fbc526",
+              "layer" : 1,
+              "options" : {
+                "gauge_type" : "filler",
+                "max" : "100",
+                "min" : "0",
+                "thresholds" : "0:green,70:yellow,90:red",
+                "unit" : "%",
+                "value_field" : "value"
+              },
+              "type" : "gauge",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "12. Gauge Types"
+    },
+    {
+      "id" : "row_1319b6343aec42758ae1b5d9b228caae",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_p_sv",
+              "viz_ids" : [
+                "viz_de0ccb1fb8734259b924b5aafec458fd"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_7758477009b244e482d39198da4ef2c5",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 2448,
+            "height" : 200,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Single Value"
+              },
+              "data_source_ref" : "ds_96d1523f66fa4d92b2ea92fbdbbb3201",
+              "id" : "viz_de0ccb1fb8734259b924b5aafec458fd",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "thresholds" : "0:green,80:yellow,95:red",
+                "unit" : "",
+                "value_field" : "value"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_p_table",
+              "viz_ids" : [
+                "viz_0901679c6acd4516aca605b50ba8b878"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_31524b797a3341938e6a44d1486c881f",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 624,
+            "absolute_y" : 2448,
+            "height" : 400,
+            "panel_width" : 8
+          },
+          "title" : "Floating banner test — step 4 ✨",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Table (Time Series)"
+              },
+              "data_source_ref" : "ds_5c0c3212fd8b418fa7878ab16d8cf27f",
+              "id" : "viz_0901679c6acd4516aca605b50ba8b878",
+              "layer" : 1,
+              "options" : {
+                "count" : "15",
+                "show_row_numbers" : "true",
+                "show_totals_row" : "false"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_d3e69555a0424ef88109364ae885e7e6"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3030ca940c964d5b9a61eab12e1f29bf",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 2688,
+            "height" : 280,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "chart" : {
+                "adaptMode" : "auto",
+                "annotations" : [
+
+                ],
+                "colorPalette" : {
+                  "theme" : {
+
+                  }
+                },
+                "cursor" : {
+                  "shared" : true,
+                  "snapToBucket" : true
+                },
+                "dimensionFields" : [
+
+                ],
+                "direction" : "neutral",
+                "fieldOverrides" : {
+
+                },
+                "fitMode" : {
+                  "fit" : {
+
+                  }
+                },
+                "legend" : {
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "togglable" : true
+                },
+                "meta" : {
+                  "background" : {
+                    "clear" : {
+
+                    }
+                  }
+                },
+                "nullHandling" : "gap",
+                "panelLegend" : {
+                  "allowClickToggle" : true,
+                  "position" : "bottom",
+                  "showStats" : [
+
+                  ],
+                  "sortBy" : "none"
+                },
+                "panelXAxis" : {
+                  "hidden" : false,
+                  "scale" : "linear",
+                  "showGridlines" : true
+                },
+                "panes" : [
+                  {
+                    "heightRatio" : 1,
+                    "hiddenFields" : [
+
+                    ],
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "647D53E3-3AD3-444A-9403-46935714E98F",
+                        "kind" : "landscape",
+                        "optionsJSON" : "e30="
+                      }
+                    ],
+                    "shapeId" : "landscape",
+                    "slotBindings" : {
+                      "storage" : [
+
+                      ]
+                    },
+                    "yAxis" : {
+                      "position" : "left",
+                      "primary" : {
+                        "hidden" : false,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
+                    }
+                  }
+                ],
+                "seriesFields" : [
+
+                ],
+                "slotBindings" : {
+                  "storage" : [
+
+                  ]
+                },
+                "thresholds" : [
+
+                ],
+                "time" : {
+                  "bucketSize" : {
+                    "auto" : {
+
+                    }
+                  }
+                },
+                "tooltip" : {
+                  "mode" : "multi",
+                  "sort" : "descending",
+                  "sticky" : false
+                },
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "medium"
+                },
+                "version" : 2,
+                "xAxis" : {
+                  "gridLines" : true
+                }
+              },
+              "data_source_ref" : "ds_14f99b5d3f60417a850627edeb2bf876",
+              "id" : "viz_d3e69555a0424ef88109364ae885e7e6",
+              "layer" : 1,
+              "options" : {
+                "sceneRef" : "\/Users\/peter\/Library\/Containers\/com.transparentd8a.Construct\/Data\/Documents\/ConstructTV\/workspace\/user\/dashboards\/k8s-schematic.local.json"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "13. Single Value & Table"
+    }
+  ]
+}

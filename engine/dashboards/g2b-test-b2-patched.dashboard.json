@@ -1,0 +1,123 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_29b16e26b96047928176f1285f904c90",
+      "query" : {
+        "name" : "ds_29b16e26",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_cd6129c1ffe048ac81e6c2792d85e539",
+      "query" : {
+        "name" : "ds_cd6129c1",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT '1' as One"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_79c2869de9464a11bf94da572f7bf1cc",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "G2b test (B2 patched)",
+  "provenance" : {
+    "imported_at" : "2026-12-05T10:20:16Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_9eae98044e534e97adc8b2ffb9adbd86",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_0a511b83fee9436a952f541c9fbe8c10"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_08d589d173b8444584d0598ea52c0dfc",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "One",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "B4 saved by the engine"
+              },
+              "data_source_ref" : "ds_29b16e26b96047928176f1285f904c90",
+              "id" : "viz_0a511b83fee9436a952f541c9fbe8c10",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "title" : "B4 saved by the engine",
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_febf2b22897f4734b4077ee1cb515885"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6b8fadde9bf849a18e7a19f48a4a07f0",
+          "layout" : {
+            "panel_width" : 12
+          },
+          "title" : "B1 added",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_cd6129c1ffe048ac81e6c2792d85e539",
+              "id" : "viz_febf2b22897f4734b4077ee1cb515885",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "title" : "SQL One",
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    }
+  ]
+}

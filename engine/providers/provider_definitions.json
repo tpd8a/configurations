@@ -208,123 +208,6 @@
     "id" : "files-f260f07b-c9ee-405a-bea6-e4ed1907d475",
     "name" : "construct_examples",
     "specId" : "files",
-    "streams" : [
-      {
-        "columns" : [
-
-        ],
-        "description" : "App event JSON lines: ts is the event time, ctx is split into ctx_region \/ ctx_version.",
-        "dynamicSchema" : true,
-        "format" : "ndjson",
-        "globalTimeField" : "ts",
-        "id" : "app_events",
-        "method" : "GET",
-        "name" : "App events",
-        "path" : "\/events",
-        "transforms" : [
-          {
-            "unwrap" : {
-              "field" : "_raw"
-            }
-          },
-          {
-            "lift" : {
-              "path" : [
-                "_raw"
-              ]
-            }
-          },
-          {
-            "flatten" : {
-              "depth" : 2
-            }
-          },
-          {
-            "parseTime" : {
-              "field" : "ts",
-              "format" : "iso8601"
-            }
-          },
-          {
-            "coerceTypes" : {
-              "fields" : {
-                "latency_ms" : "integer",
-                "ts_ms" : "integer"
-              }
-            }
-          }
-        ],
-        "userParams" : [
-          {
-            "default" : "app\/*.jsonl",
-            "key" : "path",
-            "label" : "Files",
-            "location" : "query",
-            "required" : false
-          },
-          {
-            "key" : "earliest",
-            "label" : "Earliest",
-            "location" : "query",
-            "required" : false,
-            "role" : "timeStart",
-            "time" : {
-              "format" : "epoch_seconds"
-            }
-          },
-          {
-            "key" : "latest",
-            "label" : "Latest",
-            "location" : "query",
-            "required" : false,
-            "role" : "timeEnd",
-            "time" : {
-              "format" : "epoch_seconds"
-            }
-          },
-          {
-            "default" : "{{config.root_max_files}}",
-            "key" : "max_files",
-            "label" : "Max files",
-            "location" : "query",
-            "required" : false,
-            "role" : "limit"
-          },
-          {
-            "default" : "{{config.root_tail_bytes}}",
-            "key" : "tail_bytes",
-            "label" : "Max bytes read",
-            "location" : "query",
-            "required" : false,
-            "role" : "limit"
-          },
-          {
-            "default" : "{{config.root_max_events}}",
-            "key" : "max_events",
-            "label" : "Max events",
-            "location" : "query",
-            "required" : false,
-            "role" : "limit"
-          },
-          {
-            "default" : "{{config.root_max_follow_files}}",
-            "key" : "max_follow_files",
-            "label" : "Max files followed (real time)",
-            "location" : "query",
-            "required" : false,
-            "role" : "limit"
-          },
-          {
-            "default" : "65536",
-            "key" : "max_event_bytes",
-            "label" : "Max bytes per event",
-            "location" : "query",
-            "required" : false,
-            "role" : "limit"
-          }
-        ]
-      }
-    ],
     "type" : "custom"
   },
   {
@@ -397,32 +280,6 @@
     "type" : "custom"
   },
   {
-    "base_url" : "https:\/\/pop-os.local:9090",
-    "config_version" : 2,
-    "id" : "7BD7208E-DC35-4448-A590-7CE8FF8F5709",
-    "name" : "Prom",
-    "options" : {
-      "insecure_ssl" : true,
-      "timeout_seconds" : 30,
-      "verify_certificate" : false
-    },
-    "specId" : "prometheus",
-    "type" : "custom"
-  },
-  {
-    "base_url" : "http:\/\/localhost:1234",
-    "config_version" : 2,
-    "id" : "B29FC298-C000-4234-B00A-F3786F11A02A",
-    "name" : "LM Studio",
-    "options" : {
-      "insecure_ssl" : false,
-      "timeout_seconds" : 30,
-      "verify_certificate" : true
-    },
-    "specId" : "lm-studio",
-    "type" : "custom"
-  },
-  {
     "base_url" : "http:\/\/pop-os.local:9090",
     "config_version" : 2,
     "health_check" : {
@@ -458,29 +315,6 @@
     "type" : "custom"
   },
   {
-    "base_url" : "https:\/\/grafana.wikimedia.org",
-    "config_version" : 2,
-    "id" : "D7962C25-D6A7-4EC8-AA4B-7D41E52ACDF8",
-    "name" : "Grafans Wikimedia",
-    "options" : {
-      "insecure_ssl" : true,
-      "timeout_seconds" : 30,
-      "verify_certificate" : false
-    },
-    "specId" : "grafana",
-    "sql_alias" : "graf",
-    "type" : "custom"
-  },
-  {
-    "base_url" : "https:\/\/api.github.com",
-    "config_version" : 2,
-    "id" : "DB8CF49D-49FC-4C80-BE26-DD9CDA0B2EBD",
-    "name" : "GitHub",
-    "specId" : "github",
-    "specVersion" : 1,
-    "type" : "custom"
-  },
-  {
     "base_url" : "https:\/\/pop-os.local:8089",
     "config_version" : 2,
     "health_check" : {
@@ -499,18 +333,41 @@
     "type" : "splunk"
   },
   {
-    "base_url" : "https:\/\/stream.wikimedia.org",
-    "config_version" : 2,
-    "id" : "FA8DC381-1CD8-40BF-BFF6-BC09E1F11CE7",
-    "name" : "Wikimedia EventStreams",
-    "specId" : "wikimedia-eventstreams",
-    "type" : "custom"
-  },
-  {
     "base_url" : "file:\/\/localhost",
     "config_version" : 2,
     "id" : "prov_structurizr_static",
     "name" : "Structurizr Static Data",
     "type" : "file"
+  },
+  {
+    "auth" : {
+      "type" : "none"
+    },
+    "base_url" : "https:\/\/play.grafana.org",
+    "config_version" : 2,
+    "id" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+    "name" : "Grafana Play",
+    "options" : {
+      "insecure_ssl" : true,
+      "verify_certificate" : false
+    },
+    "specId" : "grafana.v2",
+    "type" : "custom"
+  },
+  {
+    "auth" : {
+      "type" : "none"
+    },
+    "base_url" : "https:\/\/grafana.wikimedia.org",
+    "config_version" : 2,
+    "id" : "ADCD7FC5-2AED-4D8F-8E91-07694E8A84B0",
+    "name" : "Grafana",
+    "options" : {
+      "insecure_ssl" : false,
+      "timeout_seconds" : 30,
+      "verify_certificate" : true
+    },
+    "specId" : "grafana.v2",
+    "type" : "custom"
   }
 ]

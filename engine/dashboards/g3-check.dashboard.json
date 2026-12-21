@@ -1,0 +1,22 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+
+  ],
+  "id" : "dash_9e42f5ee04254c3b842d782f260f6077",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "G3 check",
+  "provenance" : {
+    "imported_at" : "2026-12-05T14:37:55Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+
+  ]
+}

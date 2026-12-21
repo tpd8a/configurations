@@ -1,0 +1,918 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_921668567be10ff761807aff2c093a9d",
+      "query" : {
+        "name" : "Variable: service_name",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'grafanacloud-prom', labelName := 'service_name')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a3da9496b4813fb4ce9f384ef7b6542c",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"max((count(GRAFANA_ALERTS{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\", grafana_slo_severity=\\\"critical\\\", alertstate=\\\"firing\\\"})) OR on() vector(0))\",\"instant\":true,\"interval\":\"\",\"legendFormat\":\"Critical alert\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_3a502219ede611f9de6fd5047be89ba3",
+      "query" : {
+        "name" : "Time Window",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"label_replace(vector(1), \\\"time_period\\\", \\\"28d\\\", \\\"\\\", \\\"\\\")\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"time_window\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9d301dd59d9d6098663804dab8961132",
+      "query" : {
+        "name" : "SLO",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"vector(0.95)\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a512f6f2afa69f8d29c3a959c9d24424",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"max((count(GRAFANA_ALERTS{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\", grafana_slo_severity=\\\"warning\\\", alertstate=\\\"firing\\\"})) OR on() vector(0))\",\"instant\":true,\"interval\":\"\",\"legendFormat\":\"Warning alert\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_fa197855e55a4137727b5bfaa3673ede",
+      "query" : {
+        "name" : "SLI",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"clamp_max(sum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))\\n\\\/ sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:])), 1)\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"recorded_data\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"((sum(rate(http_server_duration_milliseconds_bucket{le=\\\"1000\\\",service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m)) or 0 * sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) \\\/ (sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m)))) AND timestamp(sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) < 1790093593\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"computed_before_creation_time\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1425')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_16a346ff73a26cd06ddddfec09f25915",
+      "query" : {
+        "name" : "28d SLI",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"clamp_max(\\nsum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[28d:5m]))\\n\\\/ sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[28d:5m])), 1)\",\"instant\":true,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":false,\"refId\":\"recorded_data\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_00c3a539ff68c5284c3e61f000ef7725",
+      "query" : {
+        "name" : "Error Budget Burndown",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"300 * sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__range:5m] @ ${__to:date:seconds} offset 1s)) unless on() absent(grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"})\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"totalEvents\",\"range\":true,\"refId\":\"Total Events\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"clamp_min(300 * (sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:5m] offset 1s)) \\n- sum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:5m] offset 1s))), 0)\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"failureEventsInRange\",\"range\":true,\"refId\":\"Failures in Range\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1425')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_feeca0fd173c53daf3f1451e5d17f373",
+      "query" : {
+        "name" : "28d Remaining Error Budget",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"exemplar\":false,\"expr\":\"(\\n\\t\\tclamp_max(sum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[28d:5m]))\\n\\t\\t\\\/ sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[28d:5m])), 1)\\n\\t\\t- 0.95\\n\\t)\\n\\t\\\/ (1 - 0.95)\",\"instant\":true,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_6b7e2684b81d42e980c81cd80cb328ad",
+      "query" : {
+        "name" : "Error Budget Burn Rate",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"(\\n\\t\\t1 - clamp_max((sum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))\\n\\t\\t\\\/ sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))), 1)\\n)\\n\\\/ (1 - 0.95)\\n# omit NaN by comparing to Infinity\\n< 1e+308\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"recorded_data\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"((1 - ((sum(rate(http_server_duration_milliseconds_bucket{le=\\\"1000\\\",service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m)) or 0 * sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) \\\/ (sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))))) \\\/ (1 - 0.95)) AND timestamp(sum(rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) < 1790093593\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"computed_before_creation_time\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1425')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_46ec3effa90f4aedc0ecc90852cc938e",
+      "query" : {
+        "name" : "Current Burn Rate",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"exemplar\":false,\"expr\":\"(\\n\\t\\t1 - clamp_max((sum(sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))\\n\\t\\t\\\/ sum(sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))), 1)\\n)\\n\\\/ (1 - 0.95)\\n# omit NaN by comparing to Infinity\\n< 1e+308\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '375')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_fff159c1de715432c3a63e7d39afeba5",
+      "query" : {
+        "name" : "SLI",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"clamp_max(sum by (grafana_slo_uuid, service_name) (sum_over_time((grafana_slo_success_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:]))\\n\\\/ sum by (grafana_slo_uuid, service_name) (sum_over_time((grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"} < +Inf)[$__interval:])), 1)\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"{{service_name}}\",\"range\":true,\"refId\":\"recorded_data\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"((sum by (service_name) (rate(http_server_duration_milliseconds_bucket{le=\\\"1000\\\",service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m)) or 0 * sum by (service_name) (rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) \\\/ (sum by (service_name) (rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m)))) AND timestamp(sum by (service_name) (rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) < 1790093593\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"__auto\",\"range\":true,\"refId\":\"computed_before_creation_time\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4da4bdf26619c1d6998eb27f73c57a13",
+      "query" : {
+        "name" : "Event Rate",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"sum by (grafana_slo_uuid, service_name) (avg_over_time(grafana_slo_total_rate_5m{grafana_slo_uuid=\\\"r0x5a294q5ceep0mp2gaw\\\",service_name=~\\\"$service_name$\\\"}[$__interval:]))\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"{{service_name}}\",\"range\":true,\"refId\":\"recorded_data\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"grafanacloud-prom\"},\"expr\":\"(sum by (service_name) (rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) AND timestamp(sum by (service_name) (rate(http_server_duration_milliseconds_count{service_name=\\\"frontend\\\",service_name=~\\\"$service_name$\\\",service_namespace=\\\"banking-prod\\\"}[$__rate_interval] offset 2m))) < 1790093593\",\"instant\":false,\"interval\":\"\",\"legendFormat\":\"{{service_name}}\",\"range\":true,\"refId\":\"computed_before_creation_time\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_19826f5e08b83d2d498c62a88ac61b05",
+  "inputs" : [
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_921668567be10ff761807aff2c093a9d",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "choices" : [
+          {
+            "default" : false,
+            "disabled" : false,
+            "label" : "All",
+            "value" : "*"
+          }
+        ],
+        "default" : "*",
+        "display_location" : "top",
+        "formatting" : {
+          "all_value" : ".*",
+          "delimiter" : "|",
+          "escape" : "regex",
+          "prefix" : "(",
+          "suffix" : ")"
+        },
+        "initial_value" : "*",
+        "label" : "service_name",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "multiselect"
+      },
+      "id" : "input_721258c98f8843a1b6c2e78891789c54",
+      "token" : "service_name"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-28d",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_018312d2183c43de84ab410076d90704",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_00d1044aa0bd4f389b2c4de9ec25775a",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_a0819caf12a842efb8af0798d84d3777",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_053bd8b6c8564f4288eb97e4cd2b48de",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_222acd689e524c5aa2ee10db83652e21",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_e9534afa34974cdfa9d860ba55f447d2",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_85652be661a347c388a92d548e3dc210",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Banking Frontend Latency r0x5a294q5ceep0mp2gaw",
+  "provenance" : {
+    "imported_at" : "2026-12-21T06:48:19Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "grafana_slo_app-r0x5a294q5ceep0mp2gaw",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "rows" : [
+    {
+      "id" : "row_8b54d8b1919d09ac76a6bd6eb38e4196",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_ee6d207f22af2c069122c95712608f69"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_e6c772989c63fcd7962f3d8b8cc63aa0",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "id" : "viz_ee6d207f22af2c069122c95712608f69",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_5c577f3fdfdf174d731c3021595f2ac4"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "",
+          "id" : "panel_970ed69d1e220f60f561be17b00c12a9",
+          "layout" : {
+            "height" : 60,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_a3da9496b4813fb4ce9f384ef7b6542c",
+              "id" : "viz_5c577f3fdfdf174d731c3021595f2ac4",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "vertical",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,1:orange",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_19e2077521a2d9ae2591507909e3a590"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The time window over which the service level objective is being measured over",
+          "id" : "panel_9c1d1abe22d32fbe78eed71bdd6b6c2f",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Time Window"
+              },
+              "data_source_ref" : "ds_3a502219ede611f9de6fd5047be89ba3",
+              "id" : "viz_19e2077521a2d9ae2591507909e3a590",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "orientation" : "auto",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:super-light-blue",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_4918d6c4edd5156cc3251a957dec3c13"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The SLO's Objective value. Always between 0 and 100%",
+          "id" : "panel_3c26cf375ac3906635729aecf983f635",
+          "layout" : {
+            "height" : 120,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "SLO"
+              },
+              "data_source_ref" : "ds_9d301dd59d9d6098663804dab8961132",
+              "id" : "viz_4918d6c4edd5156cc3251a957dec3c13",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "orientation" : "auto",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:super-light-blue",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_f16821bd07dfdc960dbf334f0a2817f4"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "",
+          "id" : "panel_17c112987170e1d5a95a97659bee51c4",
+          "layout" : {
+            "height" : 60,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_a512f6f2afa69f8d29c3a959c9d24424",
+              "id" : "viz_f16821bd07dfdc960dbf334f0a2817f4",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "vertical",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,1:orange",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_1_col_0",
+              "viz_ids" : [
+                "viz_dbfd0a812be8bbd36644d33a9131c184"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Service level indicator",
+          "id" : "panel_4e55993beef4aa15fbfe8b8c1a7a17d1",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 9
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "SLI"
+              },
+              "data_source_ref" : "ds_fa197855e55a4137727b5bfaa3673ede",
+              "id" : "viz_dbfd0a812be8bbd36644d33a9131c184",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "0",
+                "gradient_mode" : "scheme",
+                "legend_position" : "hidden",
+                "line_interpolation" : "linear",
+                "line_width" : "2",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "auto",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:red,0.95:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_05514cae1c79df4547b56e4fbf404580"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Service level indicator's value over the last 28d",
+          "id" : "panel_d515e7f830eefa9aec4a52f915671768",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "28d SLI"
+              },
+              "data_source_ref" : "ds_16a346ff73a26cd06ddddfec09f25915",
+              "id" : "viz_05514cae1c79df4547b56e4fbf404580",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "no_value" : "No data",
+                "orientation" : "auto",
+                "precision" : "1",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,0.95:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_c8b93af38b3133f80b97ed41082ba82d"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The error budget burndown in the selected time",
+          "id" : "panel_69928e5d64071ac0b27da02bfbfa6f96",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 9
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Error Budget Burndown"
+              },
+              "data_source_ref" : "ds_00c3a539ff68c5284c3e61f000ef7725",
+              "id" : "viz_c8b93af38b3133f80b97ed41082ba82d",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "0",
+                "gradient_mode" : "scheme",
+                "legend_position" : "hidden",
+                "line_interpolation" : "linear",
+                "line_width" : "1",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "auto",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:red,0:yellow,0.2:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_96f163163dfe310ed5cb60d36394a29d"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The unspent error budget over the last {0.95 28d} Window",
+          "id" : "panel_8eaddc396b4903bc948ec7bf4a05759a",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "28d Remaining Error Budget"
+              },
+              "data_source_ref" : "ds_feeca0fd173c53daf3f1451e5d17f373",
+              "id" : "viz_96f163163dfe310ed5cb60d36394a29d",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "min" : "0",
+                "no_value" : "No data",
+                "orientation" : "horizontal",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,0:yellow,0.2:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_10_col_0",
+              "viz_ids" : [
+                "viz_d7070bb1bc4f519b8509e6fa9338b42b"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The burn rate is the rate that this SLO is spending its error budget over last 5 min [0, 1.0]. A 1x burn rate will consume the entire error budget allotted for that period.",
+          "id" : "panel_08318ed93c04290cd3d17babb65f30d6",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 9
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Error Budget Burn Rate"
+              },
+              "data_source_ref" : "ds_6b7e2684b81d42e980c81cd80cb328ad",
+              "id" : "viz_d7070bb1bc4f519b8509e6fa9338b42b",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "0",
+                "gradient_mode" : "scheme",
+                "legend_position" : "hidden",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:green,1:yellow,3:dark-red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_4a43d01495398d89821261cd36016ef6"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "The burn rate is the rate that this SLO is spending its error budget over last 5 min [0, 1.0]. A 1x burn rate will consume the entire error budget allotted for that period.",
+          "id" : "panel_44ce7167308067affa52969a1d47ea91",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 2
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Current Burn Rate"
+              },
+              "data_source_ref" : "ds_46ec3effa90f4aedc0ecc90852cc938e",
+              "id" : "viz_4a43d01495398d89821261cd36016ef6",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "value",
+                "no_value" : "No data",
+                "orientation" : "auto",
+                "precision" : "2",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,1:#EAB839,3:dark-red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_acb1013a787569522801abc5842aafb5"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "All active alerts for this SLO",
+          "id" : "panel_261e81eb67d1a6b3fa2f45529926b98a",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 8
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Burn Rate Alerts"
+              },
+              "id" : "viz_acb1013a787569522801abc5842aafb5",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_13_col_0",
+              "viz_ids" : [
+                "viz_5a775c65c18534da89679316acae2f55"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_867043a6bd5b4fee9863cd6dee8b4b19",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Assistant Investigations"
+              },
+              "id" : "viz_5a775c65c18534da89679316acae2f55",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_14_col_0",
+              "viz_ids" : [
+                "viz_cbc4a3068b59776d85ad887d15e30a78"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Service level indicator",
+          "id" : "panel_22824e324c74c8f03eecf5fd6cf9f567",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "SLI"
+              },
+              "data_source_ref" : "ds_fff159c1de715432c3a63e7d39afeba5",
+              "id" : "viz_cbc4a3068b59776d85ad887d15e30a78",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "0",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "linear",
+                "line_width" : "2",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "auto",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "thresholds" : "0:red,0.95:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_15_col_0",
+              "viz_ids" : [
+                "viz_89350c3b3cfb7231b3b8d469424114db"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Total Rate (for SLIs that compare rate of successful events to rate of total events, this is the latter)",
+          "id" : "panel_54801e5c2821231d0f7833fb30d34752",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Event Rate"
+              },
+              "data_source_ref" : "ds_4da4bdf26619c1d6998eb27f73c57a13",
+              "id" : "viz_89350c3b3cfb7231b3b8d469424114db",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "0",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "linear",
+                "line_width" : "2",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "auto",
+                "span_nulls" : "false",
+                "stacking_mode" : "none",
+                "unit" : "reqps"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

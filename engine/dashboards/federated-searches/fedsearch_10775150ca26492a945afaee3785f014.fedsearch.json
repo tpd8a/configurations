@@ -1,1 +1,1 @@
-{"config_version":2,"sql":"select __name__ as name, value from prom.instant WHERE query = 'node_load15' ","description":"example of simple prometheus syntax","name":"node_load15_now","id":"fedsearch_10775150ca26492a945afaee3785f014"}
+{"name":"node_load15_now","description":"example of simple prometheus syntax","sql":"select __name__ as name, value from prom.instant WHERE query = 'node_load15' ","config_version":2,"id":"fedsearch_10775150ca26492a945afaee3785f014"}

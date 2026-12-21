@@ -22,6 +22,36 @@
       ],
       "name" : "cpu",
       "symbol" : "cpu"
+    },
+    {
+      "endpoints" : [
+        {
+          "enabled" : true,
+          "fixedParams" : {
+
+          },
+          "id" : "DAE46663-0D8D-4327-9BA5-616CBBE9DBFC",
+          "inputMap" : {
+
+          },
+          "provider" : "",
+          "stream" : "",
+          "webhook" : {
+            "headers" : {
+
+            },
+            "secretHeaders" : [
+
+            ],
+            "url" : "http:\/\/127.0.0.1:8799"
+          }
+        }
+      ],
+      "id" : "test-hook",
+      "inputs" : [
+
+      ],
+      "name" : "test-hook"
     }
   ],
   "version" : 1

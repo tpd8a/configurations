@@ -1,0 +1,258 @@
+{
+  "absolute_geometry_version" : 1,
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_9a15d9e762cc40a8bff479d37d71665c",
+      "query" : {
+        "name" : "ds_9a15d9e7",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_a113874f782f461089c84eaff188ae8d",
+      "query" : {
+        "name" : "ds_a113874f",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_b8cc21b7375346ecb591ee62d352cdbb",
+      "query" : {
+        "name" : "ds_b8cc21b7",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_42990584ecf040c9a859ac314c958ef0",
+      "query" : {
+        "name" : "ds_42990584",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : ""
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_c0621cd055cc488e91ccf773bd73717d",
+  "inputs" : [
+
+  ],
+  "layout_type" : "absolute",
+  "name" : "G2a toolbar check",
+  "provenance" : {
+    "imported_at" : "2026-12-05T05:48:58Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_477990238a0e4e16b2f5ebab43f2c2ca",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_3297724ef6e645faa9f705e73367dfff"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_35f6786997aa4363a744cd2265c4f50d",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 0,
+            "panel_width" : 12
+          },
+          "title" : "One",
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Retitled via MCP"
+              },
+              "data_source_ref" : "ds_9a15d9e762cc40a8bff479d37d71665c",
+              "id" : "viz_3297724ef6e645faa9f705e73367dfff",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "title" : "Retitled via MCP",
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_e055bfe6b5f942a280562213658f6cd4"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_4c721eea02684791875d246ac91fd912",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 0,
+            "panel_width" : 12
+          },
+          "title" : "Two",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_a113874f782f461089c84eaff188ae8d",
+              "id" : "viz_e055bfe6b5f942a280562213658f6cd4",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_1389ff6536b348e09ead9d85e4ff6cca"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ebf099ff6dc6405dba01f44e7e8a2e34",
+          "layout" : {
+            "absolute_h" : 216,
+            "absolute_w" : 312,
+            "absolute_x" : 648,
+            "absolute_y" : 240,
+            "panel_width" : 12
+          },
+          "title" : "Three",
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_b8cc21b7375346ecb591ee62d352cdbb",
+              "id" : "viz_1389ff6536b348e09ead9d85e4ff6cca",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Row 1"
+    },
+    {
+      "id" : "row_867077a80f0a4d6282711e41a797bd7a",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_76bd468d7a6f487ea680d8cbe96ef8ee"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b01dae75962844f7b4c4736a499408bc",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 0,
+            "absolute_y" : 240,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_42990584ecf040c9a859ac314c958ef0",
+              "id" : "viz_76bd468d7a6f487ea680d8cbe96ef8ee",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ba27aaa9688f4cb69aa579b4f05ce0c6",
+          "layout" : {
+            "absolute_h" : 220,
+            "absolute_w" : 300,
+            "absolute_x" : 312,
+            "absolute_y" : 240,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+
+          ]
+        }
+      ],
+      "title" : "Row 2"
+    }
+  ]
+}

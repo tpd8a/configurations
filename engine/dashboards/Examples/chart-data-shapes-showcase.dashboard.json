@@ -14,12 +14,12 @@
         },
         "steps" : [
           {
-            "alias" : "ema_api_10",
+            "alias" : "ema_web",
             "args" : {
-              "period" : "10",
-              "source" : "api"
+              "period" : "8",
+              "source" : "web"
             },
-            "id" : "st_ema_api_10",
+            "id" : "st_ema_web",
             "library" : "ema"
           }
         ],
@@ -56,6 +56,55 @@
             },
             "id" : "st_bb",
             "library" : "bollinger"
+          },
+          {
+            "alias" : "bollinger",
+            "args" : {
+              "k" : "2",
+              "period" : "20",
+              "source" : "close"
+            },
+            "id" : "st_bollinger",
+            "library" : "bollinger"
+          },
+          {
+            "alias" : "ema",
+            "args" : {
+              "period" : "20",
+              "source" : "close"
+            },
+            "id" : "st_ema",
+            "library" : "ema"
+          },
+          {
+            "alias" : "bollinger_2",
+            "args" : {
+              "k" : "2",
+              "period" : "20",
+              "source" : "close"
+            },
+            "id" : "st_bollinger_2",
+            "library" : "bollinger"
+          },
+          {
+            "alias" : "macd",
+            "args" : {
+              "fast" : "12",
+              "signal" : "9",
+              "slow" : "26",
+              "source" : "close"
+            },
+            "id" : "st_macd",
+            "library" : "macd"
+          },
+          {
+            "alias" : "rsi_2",
+            "args" : {
+              "period" : "14",
+              "source" : "close"
+            },
+            "id" : "st_rsi_2",
+            "library" : "rsi"
           }
         ],
         "type" : "ds.sql"
@@ -273,7 +322,7 @@
   "name" : "Chart Data Shapes Showcase",
   "polling_interval_seconds" : 90000,
   "provenance" : {
-    "imported_at" : "2026-10-06T12:51:03Z",
+    "imported_at" : "2026-12-16T10:04:37Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -303,152 +352,95 @@
             "height" : 440,
             "panel_width" : 12
           },
-          "semantic_meta" : {
-            "category" : "health",
-            "role" : "informational",
-            "signals" : [
-              "cpu"
-            ]
-          },
           "title" : "Floating banner test",
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "api" : {
                     "color" : "#43A047",
-                    "dataLinks" : [
-
-                    ],
+                    "decimals" : 2,
                     "fieldId" : "api",
                     "fillOpacity" : 0.4,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
                     "lineStyle" : "dashed",
                     "lineWidth" : 4,
-                    "valueMappings" : [
-
-                    ]
+                    "unit" : "s"
                   },
                   "cache" : {
-                    "color" : "#FB8C00",
-                    "dataLinks" : [
-
-                    ],
+                    "color" : "series:6",
                     "fieldId" : "cache",
                     "fillOpacity" : 0.05,
-                    "hideFromLegend" : false,
                     "interpolation" : "stepBefore",
-                    "lineWidth" : 3.5,
-                    "valueMappings" : [
-
-                    ]
+                    "lineWidth" : 3.5
+                  },
+                  "db" : {
+                    "fieldId" : "db",
+                    "interpolation" : "smooth"
                   },
                   "web" : {
                     "axisPosition" : "right",
                     "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "web",
                     "fillOpacity" : 0.05,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
                     "lineStyle" : "solid",
                     "lineWidth" : 3.5,
                     "pointShape" : "diamond",
                     "showPoints" : true,
-                    "unit" : "bytes",
-                    "valueMappings" : [
-
-                    ]
+                    "unit" : "bytes"
                   },
                   "worker" : {
                     "axisPosition" : "left",
                     "color" : "#8E24AA",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "worker",
-                    "fillOpacity" : 0.30000000000000004,
-                    "hideFromLegend" : false,
+                    "fillOpacity" : 0.3,
                     "interpolation" : "smooth",
                     "lineStyle" : "dotted",
                     "lineWidth" : 5,
-                    "unit" : "s",
-                    "valueMappings" : [
-
-                    ]
-                  }
-                },
-                "fitMode" : {
-                  "fit" : {
-
+                    "unit" : "s"
                   }
                 },
                 "legend" : {
+                  "columns" : [
+                    "atCrosshair",
+                    "last",
+                    "first",
+                    "min",
+                    "mean",
+                    "max",
+                    "total",
+                    "count",
+                    "delta",
+                    "range"
+                  ],
                   "maxRows" : 4,
                   "position" : "bottom",
                   "showValues" : false,
                   "sortBy" : "markOrder",
+                  "style" : "table",
                   "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "0883999D-A32F-4B8A-A921-FABF6057B5D8",
                     "marks" : [
                       {
                         "id" : "2E5B4C4A-EAC4-4E47-A022-CF78D4A16F35",
                         "kind" : "line",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiYXBpIjp7ImhpZGRlbiI6ZmFsc2UsIm5lZ2F0ZSI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjNDNBMDQ3In19LCJmaWxsT3BhY2l0eSI6MC40MDAwMDAwMDAwMDAwMDAwMiwibGluZVN0eWxlIjoiZGFzaGVkIiwibGluZUludGVycG9sYXRpb24iOiJzbW9vdGgiLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJsaW5lV2lkdGgiOjR9LCJ3ZWIiOnsiZXhjbHVkZUZyb21TdGFjayI6ZmFsc2UsInVuaXQiOiJieXRlcyIsInBvaW50U2hhcGUiOiJkaWFtb25kIiwibGluZVdpZHRoIjozLjUsImhpZGVGcm9tTGVnZW5kIjpmYWxzZSwibmVnYXRlIjpmYWxzZSwibGluZVN0eWxlIjoic29saWQiLCJheGlzIjoicmlnaHQiLCJmaWxsT3BhY2l0eSI6MC4wNTAwMDAwMDAwMDAwMDAwMDMsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjRTUzOTM1In19LCJoaWRkZW4iOmZhbHNlLCJzaG93UG9pbnRzIjp0cnVlLCJsaW5lSW50ZXJwb2xhdGlvbiI6InNtb290aCJ9LCJjYWNoZSI6eyJoaWRkZW4iOmZhbHNlLCJuZWdhdGUiOmZhbHNlLCJjb2xvdXIiOnsiaGV4Ijp7Il8wIjoiI0ZCOEMwMCJ9fSwiZmlsbE9wYWNpdHkiOjAuMDUwMDAwMDAwMDAwMDAwMDAzLCJsaW5lSW50ZXJwb2xhdGlvbiI6InN0ZXBTdGFydCIsImhpZGVGcm9tTGVnZW5kIjpmYWxzZSwiZXhjbHVkZUZyb21TdGFjayI6ZmFsc2UsImxpbmVXaWR0aCI6My41fSwid29ya2VyIjp7InVuaXQiOiJzIiwiaGlkZGVuIjpmYWxzZSwibmVnYXRlIjpmYWxzZSwiY29sb3VyIjp7ImhleCI6eyJfMCI6IiM4RTI0QUEifX0sImZpbGxPcGFjaXR5IjowLjMwMDAwMDAwMDAwMDAwMDA0LCJsaW5lU3R5bGUiOiJkb3R0ZWQiLCJsaW5lSW50ZXJwb2xhdGlvbiI6InNtb290aCIsImF4aXMiOiJsZWZ0IiwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJleGNsdWRlRnJvbVN0YWNrIjpmYWxzZSwibGluZVdpZHRoIjo1fX19"
+                        "optionsJSON" : {
+                          "field" : "",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "showPoints" : false
+                        },
+                        "role" : "main"
                       }
                     ],
-                    "shapeId" : "line-over-time",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -458,77 +450,23 @@
                         "y",
                         [
                           "api",
-                          "web",
                           "worker",
                           "cache",
-                          "db"
+                          "db",
+                          "web"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
                 "seriesFields" : [
-
+                  "api",
+                  "worker",
+                  "cache",
+                  "db"
                 ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "timeField" : "_time",
+                "version" : 1
               },
               "config" : {
                 "title" : "Line Chart (Wide-Form)"
@@ -567,314 +505,106 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "api" : {
-                    "axisPosition" : "right",
                     "color" : "#43A047",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "api",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fieldId" : "api"
                   },
                   "web" : {
                     "axisPosition" : "left",
-                    "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
-                    "fieldId" : "web",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "color" : "series:1",
+                    "fieldId" : "web"
+                  },
+                  "worker" : {
+                    "axisPosition" : "left",
+                    "fieldId" : "worker"
                   }
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "F846DA39-DE58-4740-AB0E-1DAA610D4EEC",
                     "marks" : [
                       {
                         "id" : "D76EC385-BE61-4750-8DED-DCD60A4CFD57",
                         "kind" : "column",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiYXBpIjp7ImF4aXMiOiJyaWdodCIsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjNDNBMDQ3In19LCJleGNsdWRlRnJvbVN0YWNrIjpmYWxzZSwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJuZWdhdGUiOmZhbHNlLCJoaWRkZW4iOmZhbHNlfSwid2ViIjp7ImF4aXMiOiJsZWZ0IiwiY29sb3VyIjp7ImhleCI6eyJfMCI6IiNFNTM5MzUifX0sImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsIm5lZ2F0ZSI6ZmFsc2UsImhpZGRlbiI6ZmFsc2V9fX0="
+                        "optionsJSON" : {
+                          "axis" : "right",
+                          "cornerRadius" : 6,
+                          "field" : "",
+                          "fill" : {
+                            "fade" : {
+
+                            }
+                          },
+                          "stackMode" : "stacked"
+                        }
                       }
                     ],
-                    "shapeId" : "column-over-time",
                     "slotBindings" : {
                       "storage" : [
-                        "y",
-                        [
-                          "api",
-                          "web"
-                        ],
                         "x",
                         [
                           "_time"
+                        ],
+                        "y",
+                        [
+                          "api",
+                          "web",
+                          "worker"
                         ]
                       ]
                     },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : false,
                         "scale" : "linear",
-                        "showGridlines" : true
+                        "showGridlines" : true,
+                        "unit" : "percent"
                       }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
-                "title" : "Area Chart (Stacked)"
+                "title" : " the"
               },
               "data_source_ref" : "ds_237b0db8fc24456aa4f224f4fb7d3c91",
               "id" : "viz_a1e255e8397748b08805862385d96cad",
               "layer" : 1,
+              "options" : {
+                "stackMode" : "stacked"
+              },
+              "title" : " the",
               "type" : "chart",
               "width" : 6
             },
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "30823DE4-20C6-4339-A5AC-993937E30951",
-                        "kind" : "pricetile",
-                        "optionsJSON" : "e30="
+                        "kind" : "pricetile"
                       }
                     ],
-                    "shapeId" : "price-tile",
                     "slotBindings" : {
                       "storage" : [
-                        "y",
-                        [
-                          "price"
-                        ],
                         "x",
                         [
                           "symbol"
+                        ],
+                        "y",
+                        [
+                          "price"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "data_source_ref" : "ds_5a2ae47535594c80ac4c8bcf85155828",
               "id" : "viz_7c26b79cd2d641ce811c9bf99f642f0d",
@@ -913,23 +643,6 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "headcount" : {
                     "dataLinks" : [
@@ -947,16 +660,7 @@
                         ]
                       }
                     ],
-                    "fieldId" : "headcount",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
-                  }
-                },
-                "fitMode" : {
-                  "fit" : {
-
+                    "fieldId" : "headcount"
                   }
                 },
                 "legend" : {
@@ -966,42 +670,15 @@
                   "sortBy" : "markOrder",
                   "togglable" : true
                 },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "F46EAA52-5CCF-4038-BB9C-E9B7F3E6B839",
                     "marks" : [
                       {
                         "id" : "2CE4FAE5-3968-42A2-B1CA-FC54268D3F13",
-                        "kind" : "singlevalue",
-                        "optionsJSON" : "e30="
+                        "kind" : "singlevalue"
                       }
                     ],
-                    "shapeId" : "single-value",
                     "slotBindings" : {
                       "storage" : [
                         "y",
@@ -1009,40 +686,9 @@
                           "headcount"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
                 "trellis" : {
                   "dimensionFields" : [
                     "department"
@@ -1051,10 +697,7 @@
                   "sharedScales" : true,
                   "size" : "medium"
                 },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Column Chart (Categories)"
@@ -1065,7 +708,7 @@
               "options" : {
                 "fills_panel" : "true"
               },
-              "type" : "chart",
+              "type" : "single_value",
               "width" : 12
             }
           ]
@@ -1182,56 +825,43 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "direction" : "neutral",
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "0AD6835B-219F-415D-9C1A-9B28A8519E97",
                     "marks" : [
                       {
                         "id" : "4FC0EF73-6377-40E2-99E3-138DB9BAACEA",
                         "kind" : "column",
-                        "optionsJSON" : "eyJmaWVsZCI6ICIiLCAiYXhpcyI6ICJsZWZ0IiwgInN0YWNrTW9kZSI6ICJzdGFja2VkIiwgImZpbGwiOiB7InBhbGV0dGUiOiB7fX0sICJzZXJpZXNPdmVycmlkZXMiOiB7fSwgImNvcm5lclJhZGl1cyI6IDJ9"
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 2,
+                          "field" : "",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "percent"
+                        }
                       }
                     ],
-                    "yAxis" : {
-                      "gridLines" : true,
-                      "position" : "left",
-                      "scale" : "linear"
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
+                        "y",
+                        [
+                          "api",
+                          "web",
+                          "cache"
+                        ]
+                      ]
                     }
                   }
                 ],
-                "trellis" : {
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "valueFields" : [
-
-                ],
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Stacked Column (Wide Multi)"
@@ -1239,6 +869,7 @@
               "data_source_ref" : "ds_d7f447794f134a16b95c93963472a5d9",
               "id" : "viz_9e93b1c8a47d4f5d9b2f8055efc822b3",
               "layer" : 1,
+              "title" : "Stacked Column (Wide Multi)",
               "type" : "chart",
               "width" : 12
             }
@@ -1323,6 +954,7 @@
               "data_source_ref" : "ds_d7f447794f134a16b95c93963472a5d9",
               "id" : "viz_f3f20e81cdcb48689819df11126bfca1",
               "layer" : 1,
+              "title" : "Stacked Area (Wide Multi)",
               "type" : "chart",
               "width" : 12
             }
@@ -1360,26 +992,6 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "headcount" : {
                     "color" : "#FB8C00",
@@ -1398,96 +1010,54 @@
                         ]
                       }
                     ],
-                    "fieldId" : "headcount",
-                    "hideFromLegend" : false,
-                    "valueMappings" : [
-
-                    ]
+                    "fieldId" : "headcount"
                   }
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "80A319CE-83EB-4033-B5E1-6879D58891B8",
                         "kind" : "pie",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiaGVhZGNvdW50Ijp7ImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjRkI4QzAwIn19LCJleGNsdWRlRnJvbVN0YWNrIjpmYWxzZSwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJuZWdhdGUiOmZhbHNlLCJoaWRkZW4iOmZhbHNlfX19"
+                        "optionsJSON" : {
+                          "seriesOverrides" : {
+                            "headcount" : {
+                              "colour" : {
+                                "hex" : {
+                                  "_0" : "#FB8C00"
+                                }
+                              },
+                              "excludeFromStack" : false,
+                              "hidden" : false,
+                              "hideFromLegend" : false,
+                              "negate" : false
+                            }
+                          }
+                        }
                       }
                     ],
-                    "shapeId" : "pie",
                     "slotBindings" : {
                       "storage" : [
-                        "y",
-                        [
-                          "headcount"
-                        ],
                         "x",
                         [
                           "department"
+                        ],
+                        "y",
+                        [
+                          "headcount"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   },
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "BB6A92E3-2484-4EBC-8052-8D6412CFAA5B",
                     "marks" : [
                       {
                         "id" : "2C1EFCA0-7A37-4D0F-AF40-F4E20BB79D94",
-                        "kind" : "column",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiaGVhZGNvdW50Ijp7ImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJjb2xvdXIiOnsiaGV4Ijp7Il8wIjoiI0ZCOEMwMCJ9fSwibmVnYXRlIjpmYWxzZSwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJoaWRkZW4iOmZhbHNlfX19"
+                        "kind" : "column"
                       }
                     ],
-                    "shapeId" : "column-by-category",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -1499,71 +1069,10 @@
                           "headcount"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "Pie Chart"
@@ -1858,7 +1367,7 @@
             "absolute_x" : 936,
             "absolute_y" : 672,
             "height" : 380,
-            "panel_width" : 4
+            "panel_width" : 12
           },
           "visualizations" : [
             {
@@ -1955,77 +1464,98 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "direction" : "neutral",
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "8A9BD2EA-742D-4FD3-A6BC-BF5CCCE0454B",
                     "label" : "Price",
                     "marks" : [
                       {
                         "id" : "78BCB362-E9B7-4DA4-A92B-559987A386FE",
                         "kind" : "candle",
-                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImNhbmRsZXN0aWNrIn0="
+                        "optionsJSON" : {
+                          "closeField" : "close",
+                          "dojiThreshold" : 0.01,
+                          "highField" : "high",
+                          "lowField" : "low",
+                          "openField" : "open",
+                          "polarity" : "higherIsBetter",
+                          "renderer" : "candlestick"
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "bollinger_2",
+                        "id" : "B8AAD296-A212-4ECF-A290-E10FEEE96B83",
+                        "kind" : "indicator_band",
+                        "optionsJSON" : {
+                          "field" : "",
+                          "fillOpacity" : 0.15,
+                          "lowerField" : "bollinger_2_lower",
+                          "midField" : "bollinger_2_mid",
+                          "upperField" : "bollinger_2_upper"
+                        }
                       }
-                    ],
-                    "yAxis" : {
-                      "gridLines" : true,
-                      "position" : "left",
-                      "scale" : "linear"
-                    }
+                    ]
                   },
                   {
                     "heightRatio" : 0.3,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "BA323350-FCC4-49DE-8859-D4757800F597",
                     "label" : "Volume",
                     "marks" : [
                       {
                         "id" : "A6187618-A584-44EF-8E09-8CA5545292EB",
                         "kind" : "column",
-                        "optionsJSON" : "eyJmaWVsZCI6ICJ2b2x1bWUiLCAiYXhpcyI6ICJsZWZ0IiwgInN0YWNrTW9kZSI6ICJub25lIiwgImZpbGwiOiB7InBhbGV0dGUiOiB7fX0sICJzZXJpZXNPdmVycmlkZXMiOiB7fSwgImNvcm5lclJhZGl1cyI6IDEuNX0="
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "cornerRadius" : 1.5,
+                          "field" : "volume",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "stackMode" : "none"
+                        }
                       }
-                    ],
-                    "yAxis" : {
-                      "gridLines" : true,
-                      "position" : "left",
-                      "scale" : "linear"
-                    }
+                    ]
+                  },
+                  {
+                    "heightRatio" : 0.25,
+                    "id" : "pane_macd",
+                    "label" : "MACD",
+                    "marks" : [
+                      {
+                        "derivedFromIndicatorId" : "macd",
+                        "id" : "E8522E0B-78FB-4883-AC96-58E96000C8F1",
+                        "kind" : "indicator_bar",
+                        "optionsJSON" : {
+                          "field" : "macd_hist",
+                          "index" : 0
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "macd",
+                        "id" : "72AD1DF8-8B69-4765-98A3-AF63DD063215",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "macd_line",
+                          "index" : 0
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "macd",
+                        "id" : "3BD7E48A-4B0F-43E1-8734-0739F2D12F92",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : true,
+                          "field" : "macd_signal",
+                          "index" : 0
+                        }
+                      }
+                    ]
                   }
                 ],
-                "trellis" : {
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "valueFields" : [
-
-                ],
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Candlestick (OHLCV)"
@@ -2033,6 +1563,7 @@
               "data_source_ref" : "ds_9c044512994348e4b823581dc490a35d",
               "id" : "viz_d1236e8be1e04dc78a3dd74e0285bde8",
               "layer" : 1,
+              "title" : "Candlestick (OHLCV)",
               "type" : "chart",
               "width" : 12
             }
@@ -2060,56 +1591,81 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "direction" : "neutral",
-                "fitMode" : {
-                  "fit" : {
-
+                "fieldOverrides" : {
+                  "macd_line" : {
+                    "color" : "series:1",
+                    "fieldId" : "macd_line"
+                  },
+                  "rsi" : {
+                    "color" : "series:2",
+                    "fieldId" : "rsi"
                   }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "ED51D48B-E3E2-41DF-AF2F-0590F149BE1C",
                     "marks" : [
                       {
                         "id" : "D0FB01FF-E019-4450-84BD-57B1BFC23F82",
                         "kind" : "candle",
-                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImhvbGxvdyJ9"
+                        "optionsJSON" : {
+                          "closeField" : "close",
+                          "dojiThreshold" : 0.01,
+                          "highField" : "high",
+                          "lowField" : "low",
+                          "openField" : "open",
+                          "polarity" : "higherIsBetter",
+                          "renderer" : "hollow"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "heightRatio" : 0.25,
+                    "id" : "pane_rsi_2",
+                    "label" : "Relative Strength Index",
+                    "marks" : [
+                      {
+                        "derivedFromIndicatorId" : "rsi_2",
+                        "id" : "C9407EA9-32ED-4908-8419-F55D9CD249A1",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "rsi_2",
+                          "index" : 0
+                        }
                       }
                     ],
                     "yAxis" : {
-                      "gridLines" : true,
-                      "position" : "left",
-                      "scale" : "linear"
+                      "primary" : {
+                        "hidden" : false,
+                        "max" : 100,
+                        "min" : 0,
+                        "scale" : "linear",
+                        "showGridlines" : true
+                      }
                     }
                   }
                 ],
-                "trellis" : {
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "valueFields" : [
-
+                "thresholds" : [
+                  {
+                    "axisFieldId" : "rsi_2",
+                    "color" : "red",
+                    "id" : "8FECBA45-FFCC-4AFA-8E66-CEEDC7402F03",
+                    "indicatorId" : "rsi_2",
+                    "style" : "dashedLine",
+                    "value" : 70
+                  },
+                  {
+                    "axisFieldId" : "rsi_2",
+                    "color" : "red",
+                    "id" : "F1DF29ED-AE6D-4DA2-86AF-3767162B362A",
+                    "indicatorId" : "rsi_2",
+                    "style" : "dashedLine",
+                    "value" : 30
+                  }
                 ],
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Hollow Candlestick"
@@ -2150,82 +1706,56 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "9EA6EC4E-72B3-4C40-850F-769BACCC66A9",
                         "kind" : "candle",
-                        "optionsJSON" : "e30="
+                        "optionsJSON" : {
+                          "closeField" : "close",
+                          "dojiThreshold" : 0.01,
+                          "highField" : "high",
+                          "lowField" : "low",
+                          "openField" : "open",
+                          "polarity" : "higherIsBetter",
+                          "renderer" : "candlestick"
+                        },
+                        "role" : "main"
                       },
                       {
+                        "derivedFromIndicatorId" : "bb",
                         "id" : "A4917F58-EC25-4F68-A890-515B01E4F019",
                         "kind" : "indicator_band",
-                        "optionsJSON" : "eyJmaWVsZCI6ImJiIiwiZmlsbE9wYWNpdHkiOjAuMTV9"
+                        "optionsJSON" : {
+                          "field" : "bb",
+                          "fillOpacity" : 0.15
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "bollinger",
+                        "id" : "34A44492-2B59-436E-B1B6-BE0EDA1CBEA4",
+                        "kind" : "indicator_band",
+                        "optionsJSON" : {
+                          "field" : "",
+                          "fillOpacity" : 0.15,
+                          "lowerField" : "bollinger_lower",
+                          "midField" : "bollinger_mid",
+                          "upperField" : "bollinger_upper"
+                        }
+                      },
+                      {
+                        "derivedFromIndicatorId" : "ema",
+                        "id" : "0A1F21A6-0704-4727-930B-4361F5258C23",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "ema",
+                          "index" : 0
+                        }
                       }
                     ],
-                    "shapeId" : "candlestick",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -2240,71 +1770,17 @@
                           "close"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
                 "seriesFields" : [
-
+                  "open",
+                  "high",
+                  "low",
+                  "close"
                 ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "timeField" : "_time",
+                "version" : 2
               },
               "config" : {
                 "title" : "Bollinger Bands"
@@ -2312,6 +1788,7 @@
               "data_source_ref" : "ds_9c044512994348e4b823581dc490a35d",
               "id" : "viz_c949ecdc52d841fb9511708ba903e919",
               "layer" : 1,
+              "title" : "Bollinger Bands",
               "type" : "chart",
               "width" : 12
             }
@@ -2339,181 +1816,93 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "api" : {
+                    "axisPosition" : "left",
                     "color" : "#8E24AA",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "api",
                     "fillOpacity" : 0.2,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
                     "lineStyle" : "solid",
-                    "lineWidth" : 4.5,
-                    "valueMappings" : [
-
-                    ]
+                    "lineWidth" : 4.5
+                  },
+                  "ema" : {
+                    "color" : "series:7",
+                    "fieldId" : "ema",
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dotted"
                   },
                   "ema_api_10" : {
                     "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "ema_api_10",
-                    "hideFromLegend" : false,
                     "lineStyle" : "dotted",
-                    "lineWidth" : 3,
-                    "valueMappings" : [
-
-                    ]
+                    "lineWidth" : 3
+                  },
+                  "sma" : {
+                    "color" : "series:5",
+                    "fieldId" : "sma",
+                    "interpolation" : "smooth",
+                    "lineStyle" : "dotted"
                   }
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "680A2C87-B946-4397-B381-389CD5098F53",
                         "kind" : "line",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiYXBpIjp7ImhpZGRlbiI6ZmFsc2UsIm5lZ2F0ZSI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjOEUyNEFBIn19LCJsaW5lSW50ZXJwb2xhdGlvbiI6InNtb290aCIsImxpbmVTdHlsZSI6InNvbGlkIiwiZmlsbE9wYWNpdHkiOjAuMjAwMDAwMDAwMDAwMDAwMDEsImhpZGVGcm9tTGVnZW5kIjpmYWxzZSwiZXhjbHVkZUZyb21TdGFjayI6ZmFsc2UsImxpbmVXaWR0aCI6NC41fSwiZW1hX2FwaV8xMCI6eyJoaWRkZW4iOmZhbHNlLCJuZWdhdGUiOmZhbHNlLCJjb2xvdXIiOnsiaGV4Ijp7Il8wIjoiI0U1MzkzNSJ9fSwibGluZVN0eWxlIjoiZG90dGVkIiwiaGlkZUZyb21MZWdlbmQiOmZhbHNlLCJleGNsdWRlRnJvbVN0YWNrIjpmYWxzZSwibGluZVdpZHRoIjozfX19"
+                        "optionsJSON" : {
+                          "field" : "api",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "showPoints" : false
+                        },
+                        "role" : "main"
+                      },
+                      {
+                        "derivedFromIndicatorId" : "ema_web",
+                        "id" : "8C02256C-0403-4CF9-BDF4-4640CB916A72",
+                        "kind" : "indicator_line",
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "ema_web",
+                          "index" : 0
+                        }
                       }
                     ],
-                    "shapeId" : "line-over-time",
                     "slotBindings" : {
                       "storage" : [
-                        "y",
-                        [
-                          "api",
-                          "ema_api_10"
-                        ],
                         "x",
                         [
                           "_time"
+                        ],
+                        "y",
+                        [
+                          "api"
                         ]
                       ]
                     },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : false,
                         "scale" : "linear",
-                        "showGridlines" : true
+                        "showGridlines" : false
                       }
                     }
                   }
                 ],
                 "seriesFields" : [
-
+                  "api",
+                  "ema_api_10"
                 ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "showGridLinesXOverride" : false,
+                "timeField" : "_time",
+                "version" : 2
               },
               "config" : {
                 "title" : "Line + EMA Overlay"
@@ -2555,77 +1944,16 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
                     "heightRatio" : 0.7,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "EE0651BF-95B7-4719-B733-F40A2E87DE49",
-                        "kind" : "candle",
-                        "optionsJSON" : "e30="
+                        "kind" : "candle"
                       }
                     ],
-                    "shapeId" : "candlestick",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -2642,7 +1970,6 @@
                       ]
                     },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : true,
                         "scale" : "linear",
@@ -2652,99 +1979,42 @@
                   },
                   {
                     "heightRatio" : 0.3,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "pane_macd_close",
                     "label" : "MACD",
                     "marks" : [
                       {
                         "id" : "32245656-E5EF-4371-96F1-604B925F7A08",
                         "kind" : "indicator_bar",
-                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MiwicG9sYXJpdHkiOiJoaWdoZXJJc0JldHRlciJ9"
+                        "optionsJSON" : {
+                          "field" : "macd_close",
+                          "index" : 2,
+                          "polarity" : "higherIsBetter"
+                        }
                       },
                       {
                         "id" : "3F625247-4003-41D5-833F-1D31823770A0",
                         "kind" : "indicator_line",
-                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MCwiZGFzaGVkIjpmYWxzZX0="
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "macd_close",
+                          "index" : 0
+                        }
                       },
                       {
                         "id" : "F549BDC8-3C0E-4B49-AB34-3C34F342A690",
                         "kind" : "indicator_line",
-                        "optionsJSON" : "eyJmaWVsZCI6Im1hY2RfY2xvc2UiLCJpbmRleCI6MSwiZGFzaGVkIjp0cnVlfQ=="
+                        "optionsJSON" : {
+                          "dashed" : true,
+                          "field" : "macd_close",
+                          "index" : 1
+                        }
                       }
-                    ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
+                    ]
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
                 "showAxisLabelsXOverride" : false,
                 "showGridLinesXOverride" : false,
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "MACD Indicator"
@@ -2779,175 +2049,30 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
                     "heightRatio" : 0.7,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "EE0651BF-95B7-4719-B733-F40A2E87DE49",
-                        "kind" : "table",
-                        "optionsJSON" : "e30="
+                        "kind" : "table"
                       }
-                    ],
-                    "shapeId" : "table",
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
+                    ]
                   },
                   {
                     "heightRatio" : 0.3,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "pane_macd_close",
                     "label" : "MACD",
                     "marks" : [
                       {
                         "id" : "69397F94-0267-42B3-9502-791441CDBED6",
-                        "kind" : "table",
-                        "optionsJSON" : "e30="
+                        "kind" : "table"
                       }
-                    ],
-                    "shapeId" : "table-totals",
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
+                    ]
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "MACD Indicator"
@@ -2956,9 +2081,16 @@
               "id" : "viz_a044b0245c8e4946ba07701831c7bdfc",
               "layer" : 1,
               "options" : {
-                "show_totals_row" : "true"
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
               },
-              "type" : "chart",
+              "type" : "table",
               "width" : 12
             }
           ]
@@ -2985,77 +2117,16 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
                     "heightRatio" : 0.75,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "2649B7EA-8EAA-4967-A902-5FDD7E49348F",
-                        "kind" : "candle",
-                        "optionsJSON" : "e30="
+                        "kind" : "candle"
                       }
                     ],
-                    "shapeId" : "candlestick",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -3070,47 +2141,44 @@
                           "close"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   },
                   {
                     "heightRatio" : 0.25,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "pane_rsi14",
                     "label" : "RSI",
                     "marks" : [
                       {
                         "id" : "8B0ED988-A189-4A6E-8609-86D856B247E0",
                         "kind" : "indicator_line",
-                        "optionsJSON" : "eyJmaWVsZCI6InJzaTE0IiwiaW5kZXgiOjAsImRhc2hlZCI6ZmFsc2V9"
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "rsi14",
+                          "index" : 0
+                        }
                       },
                       {
                         "id" : "DF9F2B6A-602C-43F7-9C07-2500727FCE62",
                         "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6NzAsImF4aXMiOiJsZWZ0IiwiY29sb3VyIjoic2Vjb25kYXJ5IiwiZGFzaGVkIjp0cnVlfQ=="
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "colour" : "secondary",
+                          "dashed" : true,
+                          "value" : 70
+                        }
                       },
                       {
                         "id" : "9A915143-DED8-4ABC-8A77-ED681A0C9D50",
                         "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6MzAsImF4aXMiOiJsZWZ0IiwiY29sb3VyIjoic2Vjb25kYXJ5IiwiZGFzaGVkIjp0cnVlfQ=="
+                        "optionsJSON" : {
+                          "axis" : "left",
+                          "colour" : "secondary",
+                          "dashed" : true,
+                          "value" : 30
+                        }
                       }
                     ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : false,
                         "max" : 100,
@@ -3121,60 +2189,7 @@
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "RSI Indicator"
@@ -3209,82 +2224,25 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "EB9FAC17-EF12-4009-B7B7-651291FD5381",
-                        "kind" : "candle",
-                        "optionsJSON" : "e30="
+                        "kind" : "candle"
                       },
                       {
                         "id" : "11DF073B-8364-4BF8-9FBD-2D9327FE9148",
                         "kind" : "indicator_line",
-                        "optionsJSON" : "eyJmaWVsZCI6InZ3YXBfdiIsImluZGV4IjowLCJkYXNoZWQiOnRydWUsImZpbGxIZXgiOiIjRkZCMzAwIn0="
+                        "optionsJSON" : {
+                          "dashed" : true,
+                          "field" : "vwap_v",
+                          "fillHex" : "#FFB300",
+                          "index" : 0
+                        }
                       }
                     ],
-                    "shapeId" : "candlestick",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -3299,71 +2257,10 @@
                           "close"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "config" : {
                 "title" : "VWAP Overlay"
@@ -3398,96 +2295,28 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "F1138C33-BDD6-422B-92F5-4E05295ECE34",
                     "label" : "Price",
                     "marks" : [
                       {
                         "id" : "2638127C-C31C-48E0-B943-B80B9929FC4A",
                         "kind" : "candle",
-                        "optionsJSON" : "eyJvcGVuRmllbGQiOiAib3BlbiIsICJoaWdoRmllbGQiOiAiaGlnaCIsICJsb3dGaWVsZCI6ICJsb3ciLCAiY2xvc2VGaWVsZCI6ICJjbG9zZSIsICJwb2xhcml0eSI6ICJoaWdoZXJJc0JldHRlciIsICJkb2ppVGhyZXNob2xkIjogMC4wMSwgInJlbmRlcmVyIjogImNhbmRsZXN0aWNrIn0="
+                        "optionsJSON" : {
+                          "closeField" : "close",
+                          "dojiThreshold" : 0.01,
+                          "highField" : "high",
+                          "lowField" : "low",
+                          "openField" : "open",
+                          "polarity" : "higherIsBetter",
+                          "renderer" : "candlestick"
+                        }
                       }
-                    ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
+                    ]
                   },
                   {
                     "heightRatio" : 0.25,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "pane_rsi14",
                     "label" : "RSI",
                     "marks" : [
@@ -3495,28 +2324,35 @@
                         "derivedFromIndicatorId" : "rsi14",
                         "id" : "5C6C2A44-76D2-45F8-9EFD-AAB9911F9CA0",
                         "kind" : "line",
-                        "optionsJSON" : "eyJmaWxsT3BhY2l0eSI6MCwic2VyaWVzT3ZlcnJpZGVzIjp7fSwic2hvd1BvaW50cyI6ZmFsc2UsImZpbGwiOnsicGFsZXR0ZSI6e319LCJmaWVsZCI6InJzaTE0In0="
+                        "optionsJSON" : {
+                          "field" : "rsi14",
+                          "fill" : {
+                            "palette" : {
+
+                            }
+                          },
+                          "fillOpacity" : 0,
+                          "showPoints" : false
+                        }
                       },
                       {
                         "derivedFromIndicatorId" : "rsi14",
                         "id" : "B8530FB6-BA0E-462C-AB14-3725FC62D16F",
                         "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6NzAuMH0="
+                        "optionsJSON" : {
+                          "value" : 70
+                        }
                       },
                       {
                         "derivedFromIndicatorId" : "rsi14",
                         "id" : "285CB6AE-0307-44DC-A6B1-5BCE2916FEA8",
                         "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6MzAuMH0="
+                        "optionsJSON" : {
+                          "value" : 30
+                        }
                       }
                     ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : false,
                         "max" : 100,
@@ -3528,9 +2364,6 @@
                   },
                   {
                     "heightRatio" : 0.25,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "pane_rsi",
                     "label" : "Relative Strength Index",
                     "marks" : [
@@ -3538,28 +2371,14 @@
                         "derivedFromIndicatorId" : "rsi",
                         "id" : "74DE53E2-A064-43C6-B0F2-C5C16D0C2569",
                         "kind" : "indicator_line",
-                        "optionsJSON" : "eyJkYXNoZWQiOmZhbHNlLCJmaWVsZCI6InJzaSIsImluZGV4IjowfQ=="
-                      },
-                      {
-                        "derivedFromIndicatorId" : "rsi",
-                        "id" : "1F8E0819-8E45-4987-B933-7456D3B137A5",
-                        "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6NzAuMH0="
-                      },
-                      {
-                        "derivedFromIndicatorId" : "rsi",
-                        "id" : "27A669EE-A981-4B8A-A094-F311FA186D28",
-                        "kind" : "rule",
-                        "optionsJSON" : "eyJ2YWx1ZSI6MzAuMH0="
+                        "optionsJSON" : {
+                          "dashed" : false,
+                          "field" : "rsi",
+                          "index" : 0
+                        }
                       }
                     ],
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
                     "yAxis" : {
-                      "position" : "left",
                       "primary" : {
                         "hidden" : false,
                         "max" : 100,
@@ -3570,60 +2389,25 @@
                     }
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
                 "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
+                  {
+                    "axisFieldId" : "rsi",
+                    "color" : "red",
+                    "id" : "1F8E0819-8E45-4987-B933-7456D3B137A5",
+                    "indicatorId" : "rsi",
+                    "style" : "dashedLine",
+                    "value" : 70
+                  },
+                  {
+                    "axisFieldId" : "rsi",
+                    "color" : "red",
+                    "id" : "27A669EE-A981-4B8A-A094-F311FA186D28",
+                    "indicatorId" : "rsi",
+                    "style" : "dashedLine",
+                    "value" : 30
                   }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                ],
+                "version" : 1
               },
               "config" : {
                 "title" : "RSI via .ta stage (new)"
@@ -3880,104 +2664,31 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "api" : {
                     "color" : "#1E88E5",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "api",
                     "fillOpacity" : 0.25,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
-                    "lineWidth" : 5,
-                    "valueMappings" : [
-
-                    ]
+                    "lineWidth" : 5
                   },
                   "ema_api_10" : {
                     "axisPosition" : "right",
                     "color" : "#E53935",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "ema_api_10",
-                    "hideFromLegend" : false,
                     "lineWidth" : 3,
-                    "showPoints" : true,
-                    "valueMappings" : [
-
-                    ]
+                    "showPoints" : true
                   }
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "BD8C2857-515C-47AB-B61C-B409078FEB86",
                     "marks" : [
                       {
                         "id" : "30A54046-0515-401E-BE6E-0BF0AF900AAC",
-                        "kind" : "line",
-                        "optionsJSON" : "eyJzZXJpZXNPdmVycmlkZXMiOnsiYXBpIjp7Im5lZ2F0ZSI6ZmFsc2UsImhpZGRlbiI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjMUU4OEU1In19LCJmaWxsT3BhY2l0eSI6MC4yNSwibGluZUludGVycG9sYXRpb24iOiJzbW9vdGgiLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJsaW5lV2lkdGgiOjV9LCJlbWFfYXBpXzEwIjp7Im5lZ2F0ZSI6ZmFsc2UsImhpZGRlbiI6ZmFsc2UsImNvbG91ciI6eyJoZXgiOnsiXzAiOiIjRTUzOTM1In19LCJzaG93UG9pbnRzIjp0cnVlLCJoaWRlRnJvbUxlZ2VuZCI6ZmFsc2UsImV4Y2x1ZGVGcm9tU3RhY2siOmZhbHNlLCJheGlzIjoicmlnaHQiLCJsaW5lV2lkdGgiOjN9fX0="
+                        "kind" : "line"
                       }
                     ],
-                    "shapeId" : "line-over-time",
                     "slotBindings" : {
                       "storage" : [
                         "x",
@@ -3989,74 +2700,13 @@
                           "api"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
                 "seriesFields" : [
                   "cpu"
                 ],
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-                    "y",
-                    [
-                      "cpu"
-                    ]
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Line + Rule Marks"
@@ -4097,89 +2747,30 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
                 "fieldOverrides" : {
                   "region" : {
                     "color" : "#7CB342",
-                    "dataLinks" : [
-
-                    ],
                     "fieldId" : "region",
                     "fillOpacity" : 0.45,
-                    "hideFromLegend" : false,
                     "interpolation" : "smooth",
-                    "lineWidth" : 2,
-                    "valueMappings" : [
-
-                    ]
+                    "lineWidth" : 2
                   }
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "03D3DA47-1C5A-4CDB-B3FD-E6D228A254A9",
                     "marks" : [
                       {
                         "id" : "1F224EF2-AD3E-4B76-9AE1-6FC294D2BCD2",
-                        "kind" : "area",
-                        "optionsJSON" : "e30="
+                        "kind" : "area"
                       }
                     ],
-                    "shapeId" : "stacked-area-over-time",
                     "slotBindings" : {
                       "storage" : [
+                        "x",
+                        [
+                          "_time"
+                        ],
                         "y",
                         [
                           "latency"
@@ -4187,49 +2778,14 @@
                         "stack",
                         [
 
-                        ],
-                        "x",
-                        [
-                          "_time"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
                 ],
                 "seriesFields" : [
                   "latency"
                 ],
-                "slotBindings" : {
-                  "storage" : [
-                    "y",
-                    [
-                      "latency"
-                    ]
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
                 "trellis" : {
                   "dimensionFields" : [
                     "region"
@@ -4238,10 +2794,7 @@
                   "sharedScales" : true,
                   "size" : "medium"
                 },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
                 "title" : "Trellis \/ Small Multiples"
@@ -4577,9 +3130,17 @@
               "id" : "viz_a5eda1fac13a4d52bbecd55459eff32d",
               "layer" : 1,
               "options" : {
-                "count" : "15",
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "page_size" : "15",
                 "show_row_numbers" : "true",
-                "show_totals_row" : "false"
+                "show_totals_row" : "false",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
               },
               "type" : "table",
               "width" : 12
@@ -4608,124 +3169,18 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
-                "cursor" : {
-                  "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
-                },
-                "legend" : {
-                  "maxRows" : 4,
-                  "position" : "bottom",
-                  "showValues" : false,
-                  "sortBy" : "markOrder",
-                  "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
-                },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "647D53E3-3AD3-444A-9403-46935714E98F",
-                        "kind" : "landscape",
-                        "optionsJSON" : "e30="
+                        "kind" : "landscape"
                       }
-                    ],
-                    "shapeId" : "landscape",
-                    "slotBindings" : {
-                      "storage" : [
-
-                      ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
-                    }
+                    ]
                   }
                 ],
-                "seriesFields" : [
-
-                ],
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
-                "trellis" : {
-                  "dimensionFields" : [
-
-                  ],
-                  "enabled" : false,
-                  "sharedScales" : true,
-                  "size" : "medium"
-                },
-                "version" : 2,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 2
               },
               "data_source_ref" : "ds_6a4dbd3fec9f4dde8bf8ceb11c28b027",
               "id" : "viz_aa65979461024246a8f29071af095066",
@@ -4733,7 +3188,7 @@
               "options" : {
                 "sceneRef" : "\/Users\/peter\/Library\/Containers\/com.transparentd8a.Construct\/Data\/Documents\/ConstructTV\/workspace\/user\/dashboards\/k8s-schematic.local.json"
               },
-              "type" : "chart",
+              "type" : "landscape",
               "width" : 12
             }
           ]

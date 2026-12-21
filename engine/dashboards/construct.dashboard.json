@@ -1,0 +1,90 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_d6f9dbc2faf640c083dcbb12e4fe811f",
+      "query" : {
+        "name" : "ds_1",
+        "query" : {
+          "method" : "GET"
+        },
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM splunk_enterprise_rest_api.search_job_flow(query := 'index=\"construct_ai\" \n| head 100\n| spath', namespace := 'search')"
+        },
+        "time_mode" : {
+          "earliest" : "-7d@h",
+          "latest" : "now",
+          "mode" : "fixed"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_f22223b49ecc43c7929451570bbc6e5f",
+  "inputs" : [
+
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Construct",
+  "provenance" : {
+    "imported_at" : "2026-12-01T10:23:53Z",
+    "source" : "local"
+  },
+  "provider_refs" : [
+
+  ],
+  "rows" : [
+    {
+      "id" : "row_5dc8c92f7a974cda89d329c09d0cb4c7",
+      "layout" : {
+        "visibility" : {
+
+        }
+      },
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "col_0",
+              "viz_ids" : [
+                "viz_70e5a7bd0621466798fc2c9427bb3264"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2a70766aec234588b7e340ee5f2bb4da",
+          "layout" : {
+            "panel_width" : 12,
+            "visibility" : {
+
+            }
+          },
+          "visualizations" : [
+            {
+              "data_source_ref" : "ds_d6f9dbc2faf640c083dcbb12e4fe811f",
+              "id" : "viz_70e5a7bd0621466798fc2c9427bb3264",
+              "layer" : 1,
+              "options" : {
+                "count" : "20",
+                "list.drilldown" : "full",
+                "list.wrap" : "1",
+                "maxLines" : "10",
+                "raw.drilldown" : "none",
+                "refresh.display" : "progressbar",
+                "rowNumbers" : "0",
+                "table.drilldown" : "all",
+                "table.sortDirection" : "asc",
+                "table.wrap" : "1",
+                "type" : "raw"
+              },
+              "title" : "Events from Construct",
+              "type" : "events",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

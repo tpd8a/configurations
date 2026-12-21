@@ -114,24 +114,6 @@
     {
       "id" : "ds_3f8a2c1e9b7d4a6f8e2c5b1d7a9f0e34",
       "query" : {
-        "alerts" : [
-          {
-            "condition" : {
-              "kind" : "compare",
-              "op" : "gt",
-              "series" : "failures",
-              "value" : {
-                "number" : 23
-              }
-            },
-            "id" : "23A3A34F-0266-40D1-B303-4EE2D67BFA47",
-            "name" : "failures gt 23",
-            "severity" : "Notice",
-            "showOn" : [
-              "viz_5d9b3e7a1c4f4b2e9a8d6c1f3e5b7a29"
-            ]
-          }
-        ],
         "name" : "failures_by_url",
         "refresh_seconds" : 0,
         "sql" : {

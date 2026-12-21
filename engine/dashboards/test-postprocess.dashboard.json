@@ -29,9 +29,12 @@
       "id" : "ds_abf3f27ebdd74e0586ce93234cf66acd",
       "query" : {
         "name" : "my_base_search",
+        "query" : {
+          "method" : "GET"
+        },
         "refresh_seconds" : 600,
         "sql" : {
-          "query" : "SELECT * FROM splunk_enterprise_rest_api.search_job_flow(query := '|  tstats count where index=_internal by source', namespace := 'search')"
+          "query" : "SELECT * FROM splunk_enterprise_rest_api.search_job_flow(query := '|  tstats count where index=_internal by source | head 4', namespace := 'search') "
         },
         "time_mode" : {
           "earliest" : "-24h@h",
@@ -100,7 +103,7 @@
   "layout_type" : "bootstrap",
   "name" : "Test PostProcess",
   "provenance" : {
-    "imported_at" : "2026-10-22T18:25:44Z",
+    "imported_at" : "2026-11-25T19:21:52Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -134,18 +137,58 @@
           },
           "visualizations" : [
             {
-              "config" : {
-                "title" : ""
+              "chart" : {
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "FF07D3BA-E72B-4765-934B-44CBAD24F999",
+                        "kind" : "pie",
+                        "optionsJSON" : {
+                          "innerRadiusRatio" : 0,
+                          "labelField" : "",
+                          "maxSlices" : 8,
+                          "showLabels" : true,
+                          "showPercentages" : true,
+                          "sortBy" : "valueDescending",
+                          "valueField" : "count"
+                        }
+                      }
+                    ],
+                    "shapeId" : "pie",
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "source"
+                        ],
+                        "y",
+                        [
+                          "count"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "version" : 2
               },
               "data_source_ref" : "ds_abf3f27ebdd74e0586ce93234cf66acd",
               "id" : "viz_a447aac211a047d1b3f345f59770cac6",
               "layer" : 1,
               "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
                 "drilldown" : "none",
-                "refresh.display" : "progressbar"
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "refresh.display" : "progressbar",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
               },
-              "title" : "",
-              "type" : "table",
+              "type" : "chart",
               "width" : 12
             }
           ]
@@ -188,8 +231,16 @@
               "id" : "viz_4bdf8a06b9c745f78c400305d610a6d9",
               "layer" : 1,
               "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
                 "drilldown" : "none",
-                "refresh.display" : "progressbar"
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "refresh.display" : "progressbar",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
               },
               "title" : "",
               "type" : "table",

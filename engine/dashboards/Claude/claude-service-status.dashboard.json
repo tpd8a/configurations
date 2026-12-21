@@ -31,7 +31,7 @@
   "layout_type" : "bootstrap",
   "name" : "Claude Service Status",
   "provenance" : {
-    "imported_at" : "2026-11-13T09:52:59Z",
+    "imported_at" : "2026-12-20T13:46:42Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -64,7 +64,15 @@
               "id" : "viz_1aadee9cefd34bf99851edb77420650d",
               "layer" : 1,
               "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
                 "renderer" : "power",
+                "show_row_numbers" : "true",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
                 "wrap_cells" : "true"
               },
               "type" : "table",

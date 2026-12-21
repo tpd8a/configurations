@@ -1,0 +1,1332 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_c1c1436fcb6b6cb79a904ba2defa3e6b",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: Data Source",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'prometheus'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_4c7826981756e8b335542ba6573fa2c2",
+      "query" : {
+        "name" : "Variable: cluster",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'grafanacloud-prom', dsType := 'prometheus', labelName := 'cluster')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_12df652fa6dfe2a2829a5f6f67d1569d",
+      "query" : {
+        "name" : "Variable: namespace",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_labels(dsUid := 'grafanacloud-prom', dsType := 'prometheus', labelName := 'namespace')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_1c4bcdbfd65b83efa0027f01b5676fc1",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: Events Data Source",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'loki'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e6f946bad2b06da01b2a2c73299d9e69",
+      "query" : {
+        "name" : "CPU Utilisation (from requests)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) \\\/ sum(kube_pod_container_resource_requests{job=\\\"integrations\\\/kubernetes\\\/kube-state-metrics\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", resource=\\\"cpu\\\"})\",\"format\":\"time_series\",\"instant\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '450', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_54548aa84baba11495d6081b1006c984",
+      "query" : {
+        "name" : "CPU Utilisation (from limits)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) \\\/ sum(kube_pod_container_resource_limits{job=\\\"integrations\\\/kubernetes\\\/kube-state-metrics\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", resource=\\\"cpu\\\"})\",\"format\":\"time_series\",\"instant\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '450', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_510c7302c012637b2b2a3497892cdf7e",
+      "query" : {
+        "name" : "Memory Utilisation (from requests)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\", image!=\\\"\\\"}) \\\/ sum(kube_pod_container_resource_requests{job=\\\"integrations\\\/kubernetes\\\/kube-state-metrics\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", resource=\\\"memory\\\"})\",\"format\":\"time_series\",\"instant\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '450', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_63b34cd1051d470c22f534787cc728b7",
+      "query" : {
+        "name" : "Memory Utilisation (from limits)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\", image!=\\\"\\\"}) \\\/ sum(kube_pod_container_resource_limits{job=\\\"integrations\\\/kubernetes\\\/kube-state-metrics\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", resource=\\\"memory\\\"})\",\"format\":\"time_series\",\"instant\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '450', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_137012db3b697645669cdb7f1210f641",
+      "query" : {
+        "name" : "CPU Usage",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"scalar(kube_resourcequota{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", type=\\\"hard\\\",resource=\\\"requests.cpu\\\"})\",\"format\":\"time_series\",\"legendFormat\":\"quota - requests\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"scalar(kube_resourcequota{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", type=\\\"hard\\\",resource=\\\"limits.cpu\\\"})\",\"format\":\"time_series\",\"legendFormat\":\"quota - limits\",\"refId\":\"C\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_885989733afb257777f5531680400aa3",
+      "query" : {
+        "name" : "CPU Quota",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(cluster:namespace:pod_cpu:active:kube_pod_container_resource_requests{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod) \\\/ sum(cluster:namespace:pod_cpu:active:kube_pod_container_resource_requests{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"C\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(cluster:namespace:pod_cpu:active:kube_pod_container_resource_limits{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"D\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod) \\\/ sum(cluster:namespace:pod_cpu:active:kube_pod_container_resource_limits{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"E\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_3d58eff70c8ddb3e45b801456fe005af",
+      "query" : {
+        "name" : "Memory Usage (w\/o cache)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", container!=\\\"\\\", image!=\\\"\\\"}) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"scalar(kube_resourcequota{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", type=\\\"hard\\\",resource=\\\"requests.memory\\\"})\",\"format\":\"time_series\",\"legendFormat\":\"quota - requests\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"scalar(kube_resourcequota{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\", type=\\\"hard\\\",resource=\\\"limits.memory\\\"})\",\"format\":\"time_series\",\"legendFormat\":\"quota - limits\",\"refId\":\"C\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_f563d02f00c12000bff141891aeee7b1",
+      "query" : {
+        "name" : "Memory Quota",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\", image!=\\\"\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_requests{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\", image!=\\\"\\\"}) by (pod) \\\/ sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_requests{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"C\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_limits{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"D\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_working_set_bytes{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\", image!=\\\"\\\"}) by (pod) \\\/ sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_limits{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"E\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_rss{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"F\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_cache{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"G\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(container_memory_swap{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\",container!=\\\"\\\"}) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"H\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_5923c67177ea8e1f341a8909ae9d9a36",
+      "query" : {
+        "name" : "Current Network Usage",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_packets_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"C\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_packets_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"D\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_packets_dropped_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"E\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_packets_dropped_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"F\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_cd9fe3a51be5cddb85b32fc3da6f5893",
+      "query" : {
+        "name" : "Receive Bandwidth",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_bytes_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_2a8e93043db5e583fcdfcb496dfdec3c",
+      "query" : {
+        "name" : "Transmit Bandwidth",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_bytes_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_01fa58375dae0ba4633a0789ec085d36",
+      "query" : {
+        "name" : "Rate of Received Packets",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_packets_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_406c1da721b5492cbd888f43973b0183",
+      "query" : {
+        "name" : "Rate of Transmitted Packets",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_packets_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_6679e295edec84aeecb4bbc915a08bac",
+      "query" : {
+        "name" : "Rate of Received Packets Dropped",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_receive_packets_dropped_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_78515fbc5d5bb0701b268f40ec869eec",
+      "query" : {
+        "name" : "Rate of Transmitted Packets Dropped",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum(irate(container_network_transmit_packets_dropped_total{cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])) by (pod)\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d77b36d1d9fda984104cd97fbfe9aa9e",
+      "query" : {
+        "name" : "IOPS(Reads+Writes)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"ceil(sum by(pod) (rate(container_fs_reads_total{container!=\\\"\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]) + rate(container_fs_writes_total{container!=\\\"\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval])))\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_3d0aef7f10a71814e4af9e42eed270c1",
+      "query" : {
+        "name" : "ThroughPut(Read+Write)",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_reads_bytes_total{container!=\\\"\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]) + rate(container_fs_writes_bytes_total{container!=\\\"\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"time_series\",\"legendFormat\":\"{{pod}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '900', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_f3a312a42b4287b6737df5feae5e079d",
+      "query" : {
+        "name" : "Current Storage IO",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$datasource', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_reads_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_writes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"B\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_reads_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]) + rate(container_fs_writes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"C\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_reads_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"D\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_writes_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"E\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$datasource$\"},\"expr\":\"sum by(pod) (rate(container_fs_reads_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]) + rate(container_fs_writes_bytes_total{job=\\\"integrations\\\/kubernetes\\\/cadvisor\\\", device=~\\\"(\\\/dev\\\/)?(mmcblk.p.+|nvme.+|rbd.+|sd.+|vd.+|xvd.+|dm-.+|dasd.+)\\\", container!=\\\"\\\", cluster=\\\"$cluster$\\\", namespace=\\\"$namespace$\\\"}[$__rate_interval]))\",\"format\":\"table\",\"instant\":true,\"legendFormat\":\"\",\"refId\":\"F\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800', interval := '1m')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_9608d53556a462c221a5a8a87bdf901f",
+  "inputs" : [
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_c1c1436fcb6b6cb79a904ba2defa3e6b",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "default" : "grafanacloud-prom",
+        "display_location" : "top",
+        "initial_value" : "grafanacloud-prom",
+        "label" : "Data Source",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_79b21eb79df044ebb1e78529ee8c0812",
+      "token" : "datasource"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_4c7826981756e8b335542ba6573fa2c2",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "default" : "play-db-cluster",
+        "display_location" : "top",
+        "initial_value" : "play-db-cluster",
+        "label" : "cluster",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_ea628ba858474b9990a85862e30c60c2",
+      "token" : "cluster"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_12df652fa6dfe2a2829a5f6f67d1569d",
+          "field_for_label" : "value",
+          "field_for_value" : "value"
+        },
+        "default" : "quickpizza",
+        "display_location" : "top",
+        "initial_value" : "quickpizza",
+        "label" : "namespace",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_e99ce6fd8d9f494d9ffb3cdd0b0aedd7",
+      "token" : "namespace"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_1c4bcdbfd65b83efa0027f01b5676fc1",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "choices" : [
+          {
+            "default" : true,
+            "disabled" : false,
+            "label" : "All",
+            "value" : "*"
+          }
+        ],
+        "default" : "*",
+        "display_location" : "top",
+        "formatting" : {
+          "all_value" : ".+",
+          "delimiter" : "|",
+          "escape" : "regex",
+          "prefix" : "(",
+          "suffix" : ")"
+        },
+        "initial_value" : "*",
+        "label" : "Events Data Source",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "multiselect"
+      },
+      "id" : "input_f4a6125ceb1c45278a3f6fed4adec8d7",
+      "token" : "lokids"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-7d",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_39115eba43de4947833dcf5a5c3c4106",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_8c9d91782bc949e1bdfdead2136685d5",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_85c65ab387b64af8b091a82da191e93d",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_616f936988484d03ba937ea6baa6cfe3",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_734955f6fa7d462f9ecf5a9bcace51c2",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_52b3cbb00e0b42d48f2a4c618efea53b",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_4b6f3ae4939e4a0fb5fba9c7a0ed20eb",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "kube-state-metrics - pods by namespace",
+  "provenance" : {
+    "imported_at" : "2026-12-21T06:58:23Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "e3351884-c207-4689-ad34-dfef36330b50",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "refresh" : {
+    "autorun_default" : true,
+    "interval_seconds" : 30
+  },
+  "rows" : [
+    {
+      "id" : "row_4b06a8f9a3fb87932480dffec2ad97d3",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_1_col_0",
+              "viz_ids" : [
+                "viz_cc972a6118d3d07ef00debf606b416dc"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_89830d7f84e5d8a534010893fd3a0e48",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "CPU Utilisation (from requests)"
+              },
+              "data_source_ref" : "ds_e6f946bad2b06da01b2a2c73299d9e69",
+              "id" : "viz_cc972a6118d3d07ef00debf606b416dc",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "none",
+                "orientation" : "horizontal",
+                "reduction" : "mean",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_b5a10643bce0dc2c623a773840059964"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_58fed216d1bb2a49a0ddbaf239423b46",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "CPU Utilisation (from limits)"
+              },
+              "data_source_ref" : "ds_54548aa84baba11495d6081b1006c984",
+              "id" : "viz_b5a10643bce0dc2c623a773840059964",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "none",
+                "orientation" : "horizontal",
+                "reduction" : "mean",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_5eb5fd8e5e51b6c02321e2ab377b0495"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_529cbb5aee109215f2fd44d571e7c83b",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Memory Utilisation (from requests)"
+              },
+              "data_source_ref" : "ds_510c7302c012637b2b2a3497892cdf7e",
+              "id" : "viz_5eb5fd8e5e51b6c02321e2ab377b0495",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "none",
+                "orientation" : "horizontal",
+                "reduction" : "mean",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_17b788b87293f33c44f6474f5126f359"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_be86cf57285c37c5e623148412c42530",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 3
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Memory Utilisation (from limits)"
+              },
+              "data_source_ref" : "ds_63b34cd1051d470c22f534787cc728b7",
+              "id" : "viz_17b788b87293f33c44f6474f5126f359",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "none",
+                "orientation" : "horizontal",
+                "reduction" : "mean",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Headlines"
+    },
+    {
+      "id" : "row_62cd3953d69a94242b9f6747166d8921",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_eea8e6d254cf016848d0cc4803ba2a7f"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_22e5be013545606cc009b67418d5280a",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "CPU Usage"
+              },
+              "data_source_ref" : "ds_137012db3b697645669cdb7f1210f641",
+              "id" : "viz_eea8e6d254cf016848d0cc4803ba2a7f",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "overrides" : "[{\"matcher\":{\"id\":\"byName\",\"options\":\"quota - requests\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"#F2495C\",\"mode\":\"fixed\"}},{\"id\":\"custom.fillOpacity\",\"value\":0},{\"id\":\"custom.lineWidth\",\"value\":2},{\"id\":\"custom.stacking\",\"value\":{\"group\":\"A\",\"mode\":\"none\"}},{\"id\":\"custom.lineStyle\",\"value\":{\"dash\":[10,10],\"fill\":\"dash\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"quota - limits\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"#FF9830\",\"mode\":\"fixed\"}},{\"id\":\"custom.fillOpacity\",\"value\":0},{\"id\":\"custom.lineWidth\",\"value\":2},{\"id\":\"custom.stacking\",\"value\":{\"group\":\"A\",\"mode\":\"none\"}},{\"id\":\"custom.lineStyle\",\"value\":{\"dash\":[10,10],\"fill\":\"dash\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "CPU Usage"
+    },
+    {
+      "id" : "row_c4fd4d68af3d38a67e1a2d0244d2bc07",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_ea91295aa6e4df09a307a632e9ce2a30"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f2664afe297cc04a0db45f5f584654c9",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "CPU Quota"
+              },
+              "data_source_ref" : "ds_885989733afb257777f5531680400aa3",
+              "id" : "viz_ea91295aa6e4df09a307a632e9ce2a30",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "CPU Quota"
+    },
+    {
+      "id" : "row_021d4dea712e33ecd49cabfd780a20ff",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_931a1531eb635b1513f7f7624877f63c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_174f82dfba47ea7887c37f0e09a61f6a",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Memory Usage (w\/o cache)"
+              },
+              "data_source_ref" : "ds_3d58eff70c8ddb3e45b801456fe005af",
+              "id" : "viz_931a1531eb635b1513f7f7624877f63c",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "overrides" : "[{\"matcher\":{\"id\":\"byName\",\"options\":\"quota - requests\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"#F2495C\",\"mode\":\"fixed\"}},{\"id\":\"custom.fillOpacity\",\"value\":0},{\"id\":\"custom.lineWidth\",\"value\":2},{\"id\":\"custom.stacking\",\"value\":{\"group\":\"A\",\"mode\":\"none\"}},{\"id\":\"custom.lineStyle\",\"value\":{\"dash\":[10,10],\"fill\":\"dash\"}}]},{\"matcher\":{\"id\":\"byName\",\"options\":\"quota - limits\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"#FF9830\",\"mode\":\"fixed\"}},{\"id\":\"custom.fillOpacity\",\"value\":0},{\"id\":\"custom.lineWidth\",\"value\":2},{\"id\":\"custom.stacking\",\"value\":{\"group\":\"A\",\"mode\":\"none\"}},{\"id\":\"custom.lineStyle\",\"value\":{\"dash\":[10,10],\"fill\":\"dash\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "bytes",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Memory Usage"
+    },
+    {
+      "id" : "row_f5b620043482f4e372612d629a1d7c60",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_c63a669fdcc4de7838ffaa83680e375f"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_2f6c0000cbef6f42c1626a8e33e76c46",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Memory Quota"
+              },
+              "data_source_ref" : "ds_f563d02f00c12000bff141891aeee7b1",
+              "id" : "viz_c63a669fdcc4de7838ffaa83680e375f",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Memory Quota"
+    },
+    {
+      "id" : "row_67fdc5ca17afebc51a3ee9287021d0dd",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_6c257c5be46dc6d5a37b918eebe9d74f"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_34fbbd67590ee9e2eef6140cc3c2c85b",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Current Network Usage"
+              },
+              "data_source_ref" : "ds_5923c67177ea8e1f341a8909ae9d9a36",
+              "id" : "viz_6c257c5be46dc6d5a37b918eebe9d74f",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Current Network Usage"
+    },
+    {
+      "id" : "row_c5684df8a17e3a3f2a8b95216684b5c2",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_10_col_0",
+              "viz_ids" : [
+                "viz_1fb3c66e41d0cc2b9b92a52f32217a80"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_f08ac7f8303f9a6e6457374664852607",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Receive Bandwidth"
+              },
+              "data_source_ref" : "ds_cd9fe3a51be5cddb85b32fc3da6f5893",
+              "id" : "viz_1fb3c66e41d0cc2b9b92a52f32217a80",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "Bps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_925009f586be02d90ca9f9f1c3799190"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_5f9516fe2d6737419add1443dc970dfb",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Transmit Bandwidth"
+              },
+              "data_source_ref" : "ds_2a8e93043db5e583fcdfcb496dfdec3c",
+              "id" : "viz_925009f586be02d90ca9f9f1c3799190",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "Bps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Bandwidth"
+    },
+    {
+      "id" : "row_6e2b217c9acdd49c3386c55f55a5ba15",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_bdd0c2767ccd4dfe5a0192cdc50f8d90"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_dbf603f504f318eb5f0b3c4a1ba72504",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Rate of Received Packets"
+              },
+              "data_source_ref" : "ds_01fa58375dae0ba4633a0789ec085d36",
+              "id" : "viz_bdd0c2767ccd4dfe5a0192cdc50f8d90",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "pps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_13_col_0",
+              "viz_ids" : [
+                "viz_f292786cf62d6412e3204b4198b648ca"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b42bfff902aab94cdcfa7fc91805d72d",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Rate of Transmitted Packets"
+              },
+              "data_source_ref" : "ds_406c1da721b5492cbd888f43973b0183",
+              "id" : "viz_f292786cf62d6412e3204b4198b648ca",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "pps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Rate of Packets"
+    },
+    {
+      "id" : "row_20c6631860ce53a2910ce0ba324ccdc0",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_14_col_0",
+              "viz_ids" : [
+                "viz_84d82a67a170a3886226470913c9636f"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_b1cf33e1262ae545e893d710b8a422e1",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Rate of Received Packets Dropped"
+              },
+              "data_source_ref" : "ds_6679e295edec84aeecb4bbc915a08bac",
+              "id" : "viz_84d82a67a170a3886226470913c9636f",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "pps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_15_col_0",
+              "viz_ids" : [
+                "viz_f08c85cbdb153614739e15530205ec84"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_afe88019b33c88194f6d09176b084245",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Rate of Transmitted Packets Dropped"
+              },
+              "data_source_ref" : "ds_78515fbc5d5bb0701b268f40ec869eec",
+              "id" : "viz_f08c85cbdb153614739e15530205ec84",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "pps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Rate of Packets Dropped"
+    },
+    {
+      "id" : "row_6fe0a20d0f99e961137929e6b20e1fb9",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_16_col_0",
+              "viz_ids" : [
+                "viz_a0337f261bc59efe3ee4fbc4ffa26a37"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0fcb8341f68c8e5fd5ddbd3cfeae3c82",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "IOPS(Reads+Writes)"
+              },
+              "data_source_ref" : "ds_d77b36d1d9fda984104cd97fbfe9aa9e",
+              "id" : "viz_a0337f261bc59efe3ee4fbc4ffa26a37",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_17_col_0",
+              "viz_ids" : [
+                "viz_2fb4766f789f9788cbdbcb8220da7df0"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_9393ac34c80213fd7e6bbea6d426cb9a",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "ThroughPut(Read+Write)"
+              },
+              "data_source_ref" : "ds_3d0aef7f10a71814e4af9e42eed270c1",
+              "id" : "viz_2fb4766f789f9788cbdbcb8220da7df0",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "0",
+                "min" : "0",
+                "series_dimension_fields" : "pod",
+                "series_label_template" : "{{pod}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "Bps",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Storage IO"
+    },
+    {
+      "id" : "row_018362d34e54dbb91f88f29e86257b66",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_18_col_0",
+              "viz_ids" : [
+                "viz_9184e969b37933c6fbbee3c2fe761b51"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_48b8f3f96399e6f08d9a5ea7099ddb37",
+          "layout" : {
+            "height" : 210,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Current Storage IO"
+              },
+              "data_source_ref" : "ds_f3a312a42b4287b6737df5feae5e079d",
+              "id" : "viz_9184e969b37933c6fbbee3c2fe761b51",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ],
+      "title" : "Storage IO - Distribution"
+    }
+  ]
+}

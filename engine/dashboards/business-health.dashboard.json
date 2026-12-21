@@ -1,0 +1,517 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_6dff68680670793684900a26a3a318b1",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: DS_PROMETHEUS",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'prometheus'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_36c67028fb5babe542f6980579c5425d",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: DS_TEMPO",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'tempo'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e0200b06b99aa4bad66ebfac48b7f12c",
+      "provider_ref" : "12CED4C6-7A28-4212-A38B-4C010070217D",
+      "query" : {
+        "name" : "Variable: DS_LOKI",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT uid AS value, name AS label FROM grafana_api.getdatasources WHERE type = 'loki'"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d3dde2494ad7cee1688b7611d50a811a",
+      "query" : {
+        "name" : "Latest recommendations",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query_logs(dsUid := '$DS_LOKI$', targetsJson := '[{\"datasource\":{\"type\":\"loki\",\"uid\":\"$DS_LOKI$\"},\"expr\":\"{service_name=\\\"quickpizza-recommendations\\\"} |= \\\"New pizza recommendation\\\" | json | line_format \\\"\\\\u001b[1m\\\\u001b[0m \\\\u001b[90m[{{alignRight 5 .pod}}{{if .attributes_thread_name}}\\\/{{alignRight 20 .attributes_thread_name}}{{end}}]\\\\u001b[0m \\\\u001b[36m{{if .container }}{{alignRight 15 .container}}{{end}}\\\\u001b[0m{{if .traceID}} \\\\u001b[37m\\\\u001b[3m[traceid={{.traceID}}]{{end}}: {{.pizza}}\\\"\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_51b6c7128c626483fc11f82c455bcc80",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$DS_PROMETHEUS$', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"max(up{service_namespace=\\\"quickpizza\\\"}) by (\\\"service_name\\\")\",\"instant\":true,\"legendFormat\":\"{{service_name}}\",\"range\":false,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '975')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_efd46f23b59909a69e12f54c29a704a4",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$DS_PROMETHEUS$', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"sum(rate(quickpizza_server_http_requests_total{service_name=\\\"quickpizza-public-api\\\"}[$__rate_interval]))\",\"instant\":false,\"legendFormat\":\"Traffic\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_148e1750cbc477cd4370471aa6ed7e0c",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$DS_PROMETHEUS$', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"sum(rate(quickpizza_server_pizza_recommendations_total{}[$__rate_interval]))\",\"instant\":false,\"legendFormat\":\"Pizza Generation\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d5732c841ba6c54f7c5ea3187c9bc581",
+      "query" : {
+        "name" : "",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$DS_PROMETHEUS$', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"histogram_quantile(0.95,sum(rate(quickpizza_server_number_of_ingredients_per_pizza_bucket[$__rate_interval])) by (le))\",\"instant\":false,\"legendFormat\":\"Ingredients per pizza\",\"range\":true,\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d19f5dcbf1c7b3e2753eb5b9c4e0a7f3",
+      "query" : {
+        "name" : "Pizza Type",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := '$DS_PROMETHEUS$', targetsJson := '[{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"sum(quickpizza_server_pizza_recommendations_total{vegetarian=\\\"true\\\"})\\\/sum(quickpizza_server_pizza_recommendations_total{})\",\"instant\":false,\"legendFormat\":\"🌿 Vegetarian\",\"range\":true,\"refId\":\"A\"},{\"datasource\":{\"type\":\"prometheus\",\"uid\":\"$DS_PROMETHEUS$\"},\"expr\":\"sum(quickpizza_server_pizza_recommendations_total{vegetarian=\\\"false\\\"})\\\/sum(quickpizza_server_pizza_recommendations_total{})\",\"instant\":false,\"legendFormat\":\"🥩 With Meat\",\"range\":true,\"refId\":\"B\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '300')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_873966beebb8f23a54478c917ce9ba05",
+  "inputs" : [
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_6dff68680670793684900a26a3a318b1",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "default" : "grafanacloud-play-prom",
+        "display_location" : "top",
+        "initial_value" : "grafanacloud-play-prom",
+        "label" : "DS_PROMETHEUS",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_a1e0b38533c54ef2bf718487c87b0126",
+      "token" : "DS_PROMETHEUS"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_36c67028fb5babe542f6980579c5425d",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "default" : "grafanacloud-play-traces",
+        "display_location" : "top",
+        "initial_value" : "grafanacloud-play-traces",
+        "label" : "DS_TEMPO",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_366364c2cc034db9a1a4afddaa4a6b8f",
+      "token" : "DS_TEMPO"
+    },
+    {
+      "config" : {
+        "choice_search" : {
+          "data_source_ref" : "ds_e0200b06b99aa4bad66ebfac48b7f12c",
+          "field_for_label" : "label",
+          "field_for_value" : "value"
+        },
+        "default" : "grafanacloud-play-logs",
+        "display_location" : "top",
+        "initial_value" : "grafanacloud-play-logs",
+        "label" : "DS_LOKI",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "dropdown"
+      },
+      "id" : "input_fae68c6c79b6415abfedee98b6969f39",
+      "token" : "DS_LOKI"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-6h",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_9b64143e3bb445a4b502cc63bee1647c",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_05ac8ea903e348679b1ed52a07bac33d",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_0aeae5104d15415da8ece49c800264c3",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_fde28f288c9345338db0293cbff81708",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_a4c065a4113746b5ad30340e0da51e87",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_38655db0960a4276813977a66fd89599",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_4d638a4dfc1b4f9396d38d1c5190bce4",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Business Health",
+  "provenance" : {
+    "imported_at" : "2026-12-21T06:49:30Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "f41e046e-928f-4c5e-9a12-cd1fbd79609e",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "rows" : [
+    {
+      "id" : "row_52544060b2ceeb932ca81fd15f0e6c35",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "panel_0_0_col_0",
+              "viz_ids" : [
+                "viz_6bc5f4ebd1f300e9dd838f0f6a5fb78d",
+                "viz_d82188987f92034a02b1108df0b73bc3",
+                "viz_8d8237d94dabcdfcabae962a764b7105",
+                "viz_39607d6e8f74e43e936098fb25aa8407"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_0efe7fe247c354d4d72073f4613e94d9",
+          "layout" : {
+            "height" : 570,
+            "panel_width" : 5
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_6bc5f4ebd1f300e9dd838f0f6a5fb78d",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            },
+            {
+              "config" : {
+                "title" : "Latest recommendations"
+              },
+              "data_source_ref" : "ds_d3dde2494ad7cee1688b7611d50a811a",
+              "id" : "viz_d82188987f92034a02b1108df0b73bc3",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "2",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_8d8237d94dabcdfcabae962a764b7105",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_39607d6e8f74e43e936098fb25aa8407",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 7
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "panel_0_1_col_0",
+              "viz_ids" : [
+                "viz_2c131773e9df720ae7a796636d666a35",
+                "viz_a2ce89ccb037f6b39cbc785ee8121e36",
+                "viz_57bd783ba594f736a09ac7c87b57e127"
+              ],
+              "width" : 3
+            },
+            {
+              "id" : "panel_0_1_col_1",
+              "viz_ids" : [
+                "viz_220001a4b0832cb78e4b4129c012cbbe",
+                "viz_7d8000e6f4f1458f35687dba312ca526",
+                "viz_b7119e788578224d58dec8095a340464"
+              ],
+              "width" : 3
+            }
+          ],
+          "id" : "panel_dd4176c82a342d4a40b08c0b0de57f7d",
+          "layout" : {
+            "height" : 570,
+            "panel_width" : 6
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_51b6c7128c626483fc11f82c455bcc80",
+              "id" : "viz_2c131773e9df720ae7a796636d666a35",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,1:green",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_efd46f23b59909a69e12f54c29a704a4",
+              "id" : "viz_a2ce89ccb037f6b39cbc785ee8121e36",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,10:#EAB839,100:#6ED0E0",
+                "thresholds_mode" : "absolute",
+                "unit" : "reqps"
+              },
+              "type" : "single_value",
+              "width" : 3
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_148e1750cbc477cd4370471aa6ed7e0c",
+              "id" : "viz_57bd783ba594f736a09ac7c87b57e127",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,5:#EAB839,6:#6ED0E0",
+                "thresholds_mode" : "absolute",
+                "unit" : "🍕\/s"
+              },
+              "type" : "single_value",
+              "width" : 3
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_220001a4b0832cb78e4b4129c012cbbe",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 6
+            },
+            {
+              "config" : {
+                "title" : ""
+              },
+              "data_source_ref" : "ds_d5732c841ba6c54f7c5ea3187c9bc581",
+              "id" : "viz_7d8000e6f4f1458f35687dba312ca526",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "orientation" : "auto",
+                "reduction" : "min",
+                "thresholds" : "0:red,5:#EAB839,6:#6ED0E0,8:red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 3
+            },
+            {
+              "config" : {
+                "title" : "Pizza Type"
+              },
+              "data_source_ref" : "ds_d19f5dcbf1c7b3e2753eb5b9c4e0a7f3",
+              "id" : "viz_b7119e788578224d58dec8095a340464",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "100",
+                "gradient_mode" : "none",
+                "legend_position" : "right",
+                "line_interpolation" : "linear",
+                "line_width" : "1",
+                "min" : "0",
+                "overrides" : "[{\"matcher\":{\"id\":\"byFrameRefID\",\"options\":\"A\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"semi-dark-green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byFrameRefID\",\"options\":\"B\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"semi-dark-red\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "series",
+                "series_label_template" : "{{series}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "thresholds" : "0:green,80:red",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100",
+                "y_axis_title" : ""
+              },
+              "type" : "chart",
+              "width" : 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
