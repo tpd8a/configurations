@@ -24,7 +24,7 @@
         },
         "refresh_seconds" : 0,
         "sql" : {
-          "query" : "SELECT name, uid FROM getdatasources"
+          "query" : "SELECT name, uid FROM grafana_api.getdatasources"
         },
         "type" : "ds.sql"
       }
@@ -34,12 +34,26 @@
   "inputs" : [
     {
       "config" : {
+        "change_handler" : {
+          "groups" : [
+            {
+              "actions" : [
+                {
+                  "token" : "label_tok",
+                  "type" : "set",
+                  "value" : ""
+                }
+              ]
+            }
+          ]
+        },
         "choice_search" : {
           "data_source_ref" : "ds_28845e6397ab4cdb9c17e5c5dc59b2ce",
           "field_for_label" : "name",
           "field_for_value" : "uid"
         },
         "display_location" : "top",
+        "help" : "Choose from the Grafana list of providers",
         "label" : "Dropdown",
         "location" : {
           "visualization" : {
@@ -47,6 +61,13 @@
           }
         },
         "search_when_changed" : true,
+        "style" : {
+          "presentation" : "pills",
+          "tint" : "accent",
+          "width" : {
+            "fit" : true
+          }
+        },
         "type" : "dropdown"
       },
       "id" : "input_e9deb327450d252bdb008b3f9bd8dada",
@@ -56,7 +77,7 @@
   "layout_type" : "bootstrap",
   "name" : "Grafana Test",
   "provenance" : {
-    "imported_at" : "2026-12-08T14:19:05Z",
+    "imported_at" : "2026-12-21T09:24:05Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -89,146 +110,52 @@
           "visualizations" : [
             {
               "chart" : {
-                "adaptMode" : "auto",
-                "alerts" : [
-
-                ],
-                "annotations" : [
-
-                ],
-                "colorPalette" : {
-                  "theme" : {
-
-                  }
-                },
                 "cursor" : {
                   "shared" : true,
-                  "snapToBucket" : true
-                },
-                "dimensionFields" : [
-
-                ],
-                "direction" : "neutral",
-                "fieldOverrides" : {
-
-                },
-                "fitMode" : {
-                  "fit" : {
-
-                  }
+                  "snapToBucket" : true,
+                  "values" : "legend"
                 },
                 "legend" : {
                   "maxRows" : 4,
-                  "position" : "bottom",
+                  "position" : "right",
                   "showValues" : false,
                   "sortBy" : "markOrder",
+                  "style" : "table",
                   "togglable" : true
-                },
-                "meta" : {
-                  "background" : {
-                    "clear" : {
-
-                    }
-                  }
-                },
-                "nullHandling" : "gap",
-                "panelLegend" : {
-                  "allowClickToggle" : true,
-                  "position" : "bottom",
-                  "showStats" : [
-
-                  ],
-                  "sortBy" : "none"
-                },
-                "panelXAxis" : {
-                  "hidden" : false,
-                  "scale" : "linear",
-                  "showGridlines" : true
                 },
                 "panes" : [
                   {
-                    "heightRatio" : 1,
-                    "hiddenFields" : [
-
-                    ],
                     "id" : "main",
                     "marks" : [
                       {
                         "id" : "CCCE0350-F423-450A-BF44-014A1069E542",
                         "kind" : "area",
-                        "optionsJSON" : "e30="
+                        "optionsJSON" : {
+                          "seriesField" : "cpu",
+                          "stackMode" : "stacked",
+                          "strokeOpacity" : 1
+                        }
                       }
                     ],
-                    "shapeId" : "stacked-area-over-time",
                     "slotBindings" : {
                       "storage" : [
                         "x",
                         [
                           "Time"
                         ],
-                        "stack",
-                        [
-                          "cpu"
-                        ],
                         "y",
                         [
                           "Value"
+                        ],
+                        "stack",
+                        [
+                          "cpu"
                         ]
                       ]
-                    },
-                    "yAxis" : {
-                      "position" : "left",
-                      "primary" : {
-                        "hidden" : false,
-                        "scale" : "linear",
-                        "showGridlines" : true
-                      }
                     }
                   }
-                ],
-                "seriesFields" : [
-
                 ],
                 "seriesLabelTemplate" : "cpu {{cpu}}",
-                "severityCatalog" : {
-                  "terms" : [
-                    {
-                      "colourHex" : "#5AC8FA",
-                      "rank" : 1,
-                      "term" : "Notice"
-                    },
-                    {
-                      "colourHex" : "#FF9500",
-                      "rank" : 2,
-                      "term" : "Watch"
-                    },
-                    {
-                      "colourHex" : "#FF3B30",
-                      "rank" : 3,
-                      "term" : "Action"
-                    }
-                  ]
-                },
-                "slotBindings" : {
-                  "storage" : [
-
-                  ]
-                },
-                "thresholds" : [
-
-                ],
-                "time" : {
-                  "bucketSize" : {
-                    "auto" : {
-
-                    }
-                  }
-                },
-                "tooltip" : {
-                  "mode" : "multi",
-                  "sort" : "descending",
-                  "sticky" : false
-                },
                 "trellis" : {
                   "dimensionFields" : [
 
@@ -237,16 +164,113 @@
                   "sharedScales" : true,
                   "size" : "large"
                 },
-                "version" : 1,
-                "xAxis" : {
-                  "gridLines" : true
-                }
+                "version" : 1
               },
               "config" : {
-                "title" : "Idle CPU — via engine MCP"
+                "title" : "Idle CPU — via engine MCP $dsuid_tok$"
               },
               "data_source_ref" : "ds_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
               "id" : "viz_b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "layer" : 1,
+              "options" : {
+                "stackMode" : "stacked",
+                "yAxisUnit" : "percent"
+              },
+              "title" : "Idle CPU — via engine MCP $dsuid_tok$",
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "col_98c6632186be44dd95b9a3ad94c292e6",
+              "viz_ids" : [
+                "viz_5d4f0252e85f42da8b4b250b31f1a4cb"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_3fad1bf51eb34b87b23867bf3eb2eb38",
+          "layout" : {
+            "height" : 680,
+            "panel_width" : 12
+          },
+          "title" : "Grafana chart (idle CPU per core) (copy)",
+          "visualizations" : [
+            {
+              "chart" : {
+                "cursor" : {
+                  "horizontalLine" : false,
+                  "shared" : false,
+                  "snapToBucket" : false,
+                  "values" : "legend"
+                },
+                "legend" : {
+                  "columns" : [
+                    "last"
+                  ],
+                  "maxRows" : 4,
+                  "position" : "bottom",
+                  "showValues" : false,
+                  "sortBy" : "markOrder",
+                  "style" : "table",
+                  "togglable" : true
+                },
+                "panes" : [
+                  {
+                    "id" : "main",
+                    "marks" : [
+                      {
+                        "id" : "CCCE0350-F423-450A-BF44-014A1069E542",
+                        "kind" : "pie",
+                        "optionsJSON" : {
+                          "innerRadiusRatio" : 0,
+                          "labelField" : "",
+                          "maxSlices" : 16,
+                          "showLabels" : true,
+                          "showPercentages" : true,
+                          "sortBy" : "valueDescending",
+                          "valueField" : "Value"
+                        },
+                        "role" : "main"
+                      }
+                    ],
+                    "slotBindings" : {
+                      "storage" : [
+                        "x",
+                        [
+                          "cpu"
+                        ],
+                        "y",
+                        [
+                          "Value"
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                "seriesFields" : [
+                  "Value"
+                ],
+                "seriesLabelTemplate" : "cpu {{cpu}}",
+                "timeField" : "cpu",
+                "trellis" : {
+                  "dimensionFields" : [
+
+                  ],
+                  "enabled" : false,
+                  "sharedScales" : true,
+                  "size" : "large"
+                },
+                "version" : 1
+              },
+              "config" : {
+                "title" : "Idle CPU — via engine MCP $dsuid_tok$"
+              },
+              "data_source_ref" : "ds_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "id" : "viz_5d4f0252e85f42da8b4b250b31f1a4cb",
               "layer" : 1,
               "options" : {
                 "stackMode" : "stacked",
