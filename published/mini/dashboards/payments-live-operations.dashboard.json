@@ -1,0 +1,1002 @@
+{
+  "config_version" : 2,
+  "data_sources" : [
+    {
+      "id" : "ds_9e7f87375a288be52dad094512fdc328",
+      "query" : {
+        "name" : "Settled · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_amount_minor_sum{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result=\\\"settled\\\"}[5m])) \\\/ 100\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d98d6cfeae3a84b2a8688fd5c5b66842",
+      "query" : {
+        "name" : "Payments · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[5m]))\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_00022c884034b231b35641361c3b3026",
+      "query" : {
+        "name" : "Success · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result=\\\"settled\\\"}[5m])) \\\/ sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[5m]))\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_9d721da5739136eb17c8841d27593bca",
+      "query" : {
+        "name" : "Failures · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result!=\\\"settled\\\"}[5m])) or vector(0)\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d22b536a9e017ae18ddace42674278d2",
+      "query" : {
+        "name" : "Declines · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\", decision=\\\"FRAUD_DECISION_REJECT\\\"}[5m])) or vector(0)\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_dbfad16bee4406862d7f3fe95fd58fc8",
+      "query" : {
+        "name" : "FedNow · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\", result=\\\"accepted\\\"}[5m])) \\\/ sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\"}[5m]))\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_457526230b14605013821aeb3267181f",
+      "query" : {
+        "name" : "Avg Size · 5m",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_amount_minor_sum{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[5m])) \\\/ sum(increase(app_banking_transfer_amount_minor_count{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[5m])) \\\/ 100\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_1c14c8b4c5dcb1aadc9a65957d5428ab",
+      "query" : {
+        "name" : "Settled · 24h",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(increase(app_banking_transfer_amount_minor_sum{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result=\\\"settled\\\"}[24h])) \\\/ 100\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '225')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_263acaa269e54f19a2a787457f9fc102",
+      "query" : {
+        "name" : "Payment Flow — totals over the dashboard time range",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"label_replace(label_replace(round(sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))), \\\"stage\\\", \\\"initiated\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"Initiated\\\", \\\"\\\", \\\"\\\") or label_replace(label_replace(round(sum(increase(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))), \\\"stage\\\", \\\"fraud\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"Fraud screen\\\", \\\"\\\", \\\"\\\") or label_replace(label_replace(round(sum(increase(app_banking_fednow_submissions_total{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\", result=\\\"accepted\\\"}[$__range]))), \\\"stage\\\", \\\"rail\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"FedNow rail\\\", \\\"\\\", \\\"\\\") or label_replace(label_replace(round(sum(increase(app_banking_own_account_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__range]))), \\\"stage\\\", \\\"internal\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"Internal settlement\\\", \\\"\\\", \\\"\\\") or label_replace(label_replace(round(sum(increase(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result!=\\\"settled\\\"}[$__range])) or vector(0)), \\\"stage\\\", \\\"failed\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"Failed\\\", \\\"\\\", \\\"\\\")\",\"format\":\"table\",\"instant\":true,\"refId\":\"A\"},{\"expr\":\"label_replace(label_replace(round(sum(increase(app_banking_transfer_amount_minor_sum{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result=\\\"settled\\\"}[$__range])) \\\/ 100), \\\"stage\\\", \\\"settled\\\", \\\"\\\", \\\"\\\"), \\\"display\\\", \\\"Settled\\\", \\\"\\\", \\\"\\\")\",\"format\":\"table\",\"instant\":true,\"refId\":\"B\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '1800')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_54714d788414014e140d1f519ddc425a",
+      "query" : {
+        "name" : "Money Settling",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_transfer_amount_minor_sum{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result=\\\"settled\\\"}[$__rate_interval])) * 60 \\\/ 100\",\"legendFormat\":\"settled $\\\/min\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_2fec44e1a84a8e5b1dab5f9aa1f5a8a5",
+      "query" : {
+        "name" : "Payment Outcomes",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(result) (rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 60\",\"legendFormat\":\"{{result}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_bcc0eee55a8dc901a8471532cf329c76",
+      "query" : {
+        "name" : "Payment Lifecycle Transitions",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(from, to) (rate(app_banking_transfer_state_transitions_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 60\",\"legendFormat\":\"{{from}} → {{to}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_d2ac671bd9f227c407016a28615fee51",
+      "query" : {
+        "name" : "Failures by Reason",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(result) (rate(app_banking_transfer_requests_total{service_name=\\\"transfer\\\", service_namespace=\\\"$namespace$\\\", result!=\\\"settled\\\"}[$__rate_interval])) * 60\",\"legendFormat\":\"{{result}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_e878218cc85bb682368b1722930cb0e6",
+      "query" : {
+        "name" : "Fraud Screening by Risk Tier",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum by(risk_tier) (rate(app_banking_fraud_checks_total{service_name=\\\"fraud-detection\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 60\",\"legendFormat\":\"{{risk_tier}}\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    },
+    {
+      "id" : "ds_78d935eed71e897e618b036fce30523a",
+      "query" : {
+        "name" : "FedNow Rail — Value Settled",
+        "refresh_seconds" : 0,
+        "sql" : {
+          "query" : "SELECT * FROM grafana_play.ds_query(dsUid := 'grafanacloud-prom', targetsJson := '[{\"expr\":\"sum(rate(app_banking_fednow_payment_amount_minor_sum{service_name=\\\"fednow\\\", service_namespace=\\\"$namespace$\\\"}[$__rate_interval])) * 60 \\\/ 100\",\"legendFormat\":\"rail $\\\/min\",\"refId\":\"A\"}]', from := '$time.from_ms$', to := '$time.to_ms$', maxDataPoints := '600')"
+        },
+        "type" : "ds.sql"
+      }
+    }
+  ],
+  "id" : "dash_2d2c9038182779dc294402dadb0eac94",
+  "inputs" : [
+    {
+      "config" : {
+        "default" : "appenv-grafana-play-cluster",
+        "display_location" : "top",
+        "initial_value" : "appenv-grafana-play-cluster",
+        "label" : "Cluster",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_b340428ce7a3439aae3afb503d72e78e",
+      "token" : "cluster"
+    },
+    {
+      "config" : {
+        "default" : "banking-prod",
+        "display_location" : "top",
+        "initial_value" : "banking-prod",
+        "label" : "Namespace",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_ff526bfc51574924946aacff439b3143",
+      "token" : "namespace"
+    },
+    {
+      "config" : {
+        "default" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "display_location" : "top",
+        "initial_value" : "https:\/\/oncall-prod-us-central-0.grafana.net\/oncall",
+        "label" : "OnCall API URL",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "text"
+      },
+      "id" : "input_907312881c2e4b0199a4d08c3213db33",
+      "token" : "oncall_api"
+    },
+    {
+      "config" : {
+        "display_location" : "top",
+        "label" : "Time Range",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "time_config" : {
+          "default_earliest" : "-30m",
+          "default_latest" : "now"
+        },
+        "type" : "time"
+      },
+      "id" : "input_67ac27af2b0e49b19ea37a4f9098803c",
+      "token" : "time"
+    },
+    {
+      "config" : {
+        "default" : "5m",
+        "display_location" : "top",
+        "initial_value" : "5m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_636a8a7d61664d01aa4cc1f8476d9c23",
+      "token" : "__rate_interval"
+    },
+    {
+      "config" : {
+        "default" : "1m",
+        "display_location" : "top",
+        "initial_value" : "1m",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_7d7e3e8e4c724385ad9bdbc27e6c4b41",
+      "token" : "__interval"
+    },
+    {
+      "config" : {
+        "default" : "60000",
+        "display_location" : "top",
+        "initial_value" : "60000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_284dc6386bb6433dbb8fbfe670aa68ee",
+      "token" : "__interval_ms"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_aa6c6335021649c89526c9ae5a94b4c0",
+      "token" : "__range"
+    },
+    {
+      "config" : {
+        "default" : "86400",
+        "display_location" : "top",
+        "initial_value" : "86400",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_7154457a32f84fd6be6f7d1feef025ef",
+      "token" : "__range_s"
+    },
+    {
+      "config" : {
+        "default" : "86400000",
+        "display_location" : "top",
+        "initial_value" : "86400000",
+        "location" : {
+          "global" : {
+
+          }
+        },
+        "search_when_changed" : true,
+        "type" : "hidden"
+      },
+      "id" : "input_f1ec50385f1743a3933c973daa7b5b1b",
+      "token" : "__range_ms"
+    }
+  ],
+  "layout_type" : "bootstrap",
+  "name" : "Payments — Live Operations",
+  "provenance" : {
+    "imported_at" : "2026-12-21T13:17:54Z",
+    "importer_version" : "2.0",
+    "origin_dashboard" : "appenv-banking-payments-live",
+    "original_format" : "grafana_json",
+    "source" : "local"
+  },
+  "provider_refs" : [
+    "12CED4C6-7A28-4212-A38B-4C010070217D"
+  ],
+  "refresh" : {
+    "autorun_default" : true,
+    "interval_seconds" : 10
+  },
+  "rows" : [
+    {
+      "id" : "row_b6b15f4df3a02a68924d21da55a2bbe7",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_1_col_0",
+              "viz_ids" : [
+                "viz_619743f187fb3693db9bf685f8b398ef"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_fcaa7de79e2709046e76becc4aa789e6",
+          "layout" : {
+            "height" : 90,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : ""
+              },
+              "id" : "viz_619743f187fb3693db9bf685f8b398ef",
+              "layer" : 1,
+              "type" : "text",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_7e7e81def313012ad1454379392a5ec4",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_2_col_0",
+              "viz_ids" : [
+                "viz_5ddf648a9f48d66bc2b35e47c7c4c504"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_e7415096f26ab3e82b8b2e6fa7389cd6",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Settled · 5m"
+              },
+              "data_source_ref" : "ds_9e7f87375a288be52dad094512fdc328",
+              "id" : "viz_5ddf648a9f48d66bc2b35e47c7c4c504",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "currencyUSD"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_3_col_0",
+              "viz_ids" : [
+                "viz_dd239419330e85ce7a886d290559ca89"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_85380abd40513e00eecbe56c839ea0b3",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Payments · 5m"
+              },
+              "data_source_ref" : "ds_d98d6cfeae3a84b2a8688fd5c5b66842",
+              "id" : "viz_dd239419330e85ce7a886d290559ca89",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:blue",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_4_col_0",
+              "viz_ids" : [
+                "viz_c8fe294dd33fc34bbdd874356694cd6c"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_a3a23dcd3571c5ade534f572a43fcf38",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Success · 5m"
+              },
+              "data_source_ref" : "ds_00022c884034b231b35641361c3b3026",
+              "id" : "viz_c8fe294dd33fc34bbdd874356694cd6c",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "no_value" : "0",
+                "precision" : "1",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,0.7:orange,0.8:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_5_col_0",
+              "viz_ids" : [
+                "viz_0784380415f101702c476d3170533b50"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_d8f3524439adf80e27f3b0c5fd22ca1c",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Failures · 5m"
+              },
+              "data_source_ref" : "ds_9d721da5739136eb17c8841d27593bca",
+              "id" : "viz_0784380415f101702c476d3170533b50",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,5:orange,15:red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_6_col_0",
+              "viz_ids" : [
+                "viz_fd642f84f0e658b8089e5c3ee810ffd3"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_57c5739b4226d288f7d0be8d6229133d",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Declines · 5m"
+              },
+              "data_source_ref" : "ds_d22b536a9e017ae18ddace42674278d2",
+              "id" : "viz_fd642f84f0e658b8089e5c3ee810ffd3",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green,1:orange,5:red",
+                "thresholds_mode" : "absolute"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_7_col_0",
+              "viz_ids" : [
+                "viz_d29bee9419c8e0ed2e54208aa2d1effd"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_bfa85e8069e7f2864ee54a7d45a71e75",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "FedNow · 5m"
+              },
+              "data_source_ref" : "ds_dbfad16bee4406862d7f3fe95fd58fc8",
+              "id" : "viz_d29bee9419c8e0ed2e54208aa2d1effd",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background_solid",
+                "no_value" : "0",
+                "precision" : "1",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:red,0.9:orange,0.99:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "percentunit",
+                "value_scale" : "100"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_8_col_0",
+              "viz_ids" : [
+                "viz_b1c22c66d23dcddd5fa733866f4799ca"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_fb65300e1c05310b0550340e6a6e5b56",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Avg Size · 5m"
+              },
+              "data_source_ref" : "ds_457526230b14605013821aeb3267181f",
+              "id" : "viz_b1c22c66d23dcddd5fa733866f4799ca",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:purple",
+                "thresholds_mode" : "absolute",
+                "unit" : "currencyUSD"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_9_col_0",
+              "viz_ids" : [
+                "viz_672be4ca8ef6a4e42710aa385cb1ec13"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_147d928d6f2cccc7b3025d268c5b8b89",
+          "layout" : {
+            "height" : 150,
+            "panel_width" : 1
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Settled · 24h"
+              },
+              "data_source_ref" : "ds_1c14c8b4c5dcb1aadc9a65957d5428ab",
+              "id" : "viz_672be4ca8ef6a4e42710aa385cb1ec13",
+              "layer" : 1,
+              "options" : {
+                "color_mode" : "background",
+                "no_value" : "0",
+                "precision" : "0",
+                "reduction" : "lastNotNull",
+                "thresholds" : "0:green",
+                "thresholds_mode" : "absolute",
+                "unit" : "currencyUSD"
+              },
+              "type" : "single_value",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_3c57d4db739dc87c9fc4530acfdabfc9",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_10_col_0",
+              "viz_ids" : [
+                "viz_31108657d1e7b706680f5d6b7779a38d"
+              ],
+              "width" : 12
+            }
+          ],
+          "description" : "Each node totals its stage over the dashboard time range and refreshes with the dashboard. Counts are per-stage throughput in the same window (not a tracked cohort), so stages may not reconcile exactly. The Settled node shows dollars settled; green edges are the money path, the dashed red edge is the failure branch.",
+          "id" : "panel_269f5f7f9d30a34a1298a54f3d095c6d",
+          "layout" : {
+            "height" : 270,
+            "panel_width" : 12
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Payment Flow — totals over the dashboard time range"
+              },
+              "data_source_ref" : "ds_263acaa269e54f19a2a787457f9fc102",
+              "id" : "viz_31108657d1e7b706680f5d6b7779a38d",
+              "layer" : 1,
+              "options" : {
+                "arrays" : "sparkline",
+                "booleans" : "yes_no",
+                "decimals" : "0",
+                "fixed_header" : "true",
+                "no_value" : "-",
+                "striped_rows" : "true",
+                "time_format" : "iso8601",
+                "wrap_cells" : "true"
+              },
+              "type" : "table",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_b070c33530d93ef3dfb5bf8fdbbe5c41",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_11_col_0",
+              "viz_ids" : [
+                "viz_300df56d9db0f2c5962ee809c492d821"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_8f4969737588e26594066928c747021b",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Money Settling"
+              },
+              "data_source_ref" : "ds_54714d788414014e140d1f519ddc425a",
+              "id" : "viz_300df56d9db0f2c5962ee809c492d821",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "65",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byNames\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]}]",
+                "series_label_template" : "settled $\/min",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "unit" : "currencyUSD",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_12_col_0",
+              "viz_ids" : [
+                "viz_3ae67d9f59f2645395d1868941f883d0"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_ebf8274c4f01fccb19e4c770ec687690",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Payment Outcomes"
+              },
+              "data_source_ref" : "ds_2fec44e1a84a8e5b1dab5f9aa1f5a8a5",
+              "id" : "viz_3ae67d9f59f2645395d1868941f883d0",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "65",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled|accepted|APPROVE\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected|REJECT|invalid|error|failed\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|idempot\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "result",
+                "series_label_template" : "{{result}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_13_col_0",
+              "viz_ids" : [
+                "viz_1c67f1a6ec68f14da121a3fa773c98cb"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_53f64566cf10fee26af8984afd05e6d9",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Payment Lifecycle Transitions"
+              },
+              "data_source_ref" : "ds_bcc0eee55a8dc901a8471532cf329c76",
+              "id" : "viz_1c67f1a6ec68f14da121a3fa773c98cb",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "line",
+                "fill_opacity" : "18",
+                "gradient_mode" : "opacity",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "2",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/settled$|→ settled\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/failed|insufficient\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "from,to",
+                "series_label_template" : "{{from}} → {{to}}",
+                "show_points" : "never",
+                "span_nulls" : "true",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id" : "row_78a30b7b097211d225dfb3790f454eca",
+      "panels" : [
+        {
+          "columns" : [
+            {
+              "id" : "viz_14_col_0",
+              "viz_ids" : [
+                "viz_102fefe856756265a2e23dbfe590be91"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_487391f26fe056beeef7e97a5f757b86",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Failures by Reason"
+              },
+              "data_source_ref" : "ds_d2ac671bd9f227c407016a28615fee51",
+              "id" : "viz_102fefe856756265a2e23dbfe590be91",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "75",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/insufficient|rejected\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/review|idempot\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "result",
+                "series_label_template" : "{{result}}",
+                "show_points" : "never",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_15_col_0",
+              "viz_ids" : [
+                "viz_b63e0297dc4d3922161033ad45dc9579"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_708c038ee2dc370f4f9ebdbdb16beb9f",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "Fraud Screening by Risk Tier"
+              },
+              "data_source_ref" : "ds_e878218cc85bb682368b1722930cb0e6",
+              "id" : "viz_b63e0297dc4d3922161033ad45dc9579",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "65",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/low\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/medium\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"orange\",\"mode\":\"fixed\"}}]},{\"matcher\":{\"id\":\"byRegexp\",\"options\":\"\\\/high\\\/\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"red\",\"mode\":\"fixed\"}}]}]",
+                "series_dimension_fields" : "risk_tier",
+                "series_label_template" : "{{risk_tier}}",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "stacking_mode" : "normal",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        },
+        {
+          "columns" : [
+            {
+              "id" : "viz_16_col_0",
+              "viz_ids" : [
+                "viz_ae26734220e5afc195eaf3ae03c94e13"
+              ],
+              "width" : 12
+            }
+          ],
+          "id" : "panel_6fab9261cdcd094b2373ead6ab881827",
+          "layout" : {
+            "height" : 240,
+            "panel_width" : 4
+          },
+          "visualizations" : [
+            {
+              "config" : {
+                "title" : "FedNow Rail — Value Settled"
+              },
+              "data_source_ref" : "ds_78d935eed71e897e618b036fce30523a",
+              "id" : "viz_ae26734220e5afc195eaf3ae03c94e13",
+              "layer" : 1,
+              "options" : {
+                "chart_type" : "line",
+                "draw_style" : "bars",
+                "fill_opacity" : "65",
+                "gradient_mode" : "none",
+                "legend_position" : "bottom",
+                "line_interpolation" : "smooth",
+                "line_width" : "1",
+                "overrides" : "[{\"matcher\":{\"id\":\"byNames\"},\"properties\":[{\"id\":\"color\",\"value\":{\"fixedColor\":\"green\",\"mode\":\"fixed\"}}]}]",
+                "series_label_template" : "rail $\/min",
+                "show_points" : "never",
+                "span_nulls" : "false",
+                "unit" : "currencyUSD",
+                "y_axis_title" : "per minute"
+              },
+              "type" : "chart",
+              "width" : 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
