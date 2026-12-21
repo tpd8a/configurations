@@ -99,7 +99,8 @@
     {
       "id" : "row_734133e59d6c4d28b826402779d4a948",
       "layout" : {
-        "fill" : true
+        "fill" : true,
+        "fill_min" : 360
       },
       "panels" : [
         {
@@ -128,41 +129,6 @@
                 "time_field" : "_time",
                 "timeline_enabled" : "true"
               },
-              "type" : "events",
-              "width" : 12
-            }
-          ]
-        },
-        {
-          "columns" : [
-            {
-              "id" : "col_0",
-              "viz_ids" : [
-                "viz_1ee5af037ee64b49afaf4d0194788912"
-              ],
-              "width" : 12
-            }
-          ],
-          "id" : "panel_a37d75a2832a4eb4a5fecf73a42c52c5",
-          "layout" : {
-            "panel_width" : 12
-          },
-          "title" : "LM Studio — real-time tail",
-          "visualizations" : [
-            {
-              "config" : {
-                "title" : "Panel with issue"
-              },
-              "data_source_ref" : "ds_fa6fdb446d8048d79311f1cd01d2e475",
-              "id" : "viz_1ee5af037ee64b49afaf4d0194788912",
-              "layer" : 1,
-              "options" : {
-                "raw_field" : "message",
-                "stats_mode" : "severity",
-                "time_field" : "_time",
-                "timeline_enabled" : "true"
-              },
-              "title" : "Panel with issue",
               "type" : "events",
               "width" : 12
             }
