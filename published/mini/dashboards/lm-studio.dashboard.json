@@ -4,6 +4,7 @@
     {
       "id" : "ds_c8d386c69cd54b8ca70f925e01918582",
       "query" : {
+        "live_interval_ms" : 5000,
         "name" : "ds_C977575F",
         "query" : {
           "method" : "GET",
@@ -13,7 +14,7 @@
         },
         "refresh_seconds" : 60,
         "sql" : {
-          "query" : "SELECT\n  REGEXP_EXTRACT(_raw, '^\\[([^\\]]+)\\]\\[([^\\]]+)\\](?:\\[([^\\]]+)\\])?\\s*([\\s\\S]*)$',\n                 ARRAY['_time', 'level', 'component', 'message']),\n  _time, level, component, message, _source, _offset, _raw\nFROM server_logs.lines(path := '2026-12\/2026-*log', break := '^\\[', max_events := 1000)"
+          "query" : "SELECT ts AS _time, level, component, message, _source, _offset\nFROM server_logs.lm_studio(path := '2026-12\/2026-*log') "
         },
         "type" : "ds.sql"
       }
@@ -51,35 +52,6 @@
           }
         },
         "search_when_changed" : true,
-        "time_config" : {
-          "presets" : [
-            {
-              "earliest" : "rt",
-              "label" : "Real-time",
-              "latest" : "rt"
-            },
-            {
-              "earliest" : "rt-1m",
-              "label" : "RT last 1m",
-              "latest" : "rt"
-            },
-            {
-              "earliest" : "rt-5m",
-              "label" : "RT last 5m",
-              "latest" : "rt"
-            },
-            {
-              "earliest" : "rt-30m",
-              "label" : "RT last 30m",
-              "latest" : "rt"
-            },
-            {
-              "earliest" : "-24h",
-              "label" : "Last 24 hours",
-              "latest" : "now"
-            }
-          ]
-        },
         "type" : "time"
       },
       "id" : "input_1ed69e10f9154a37ae9011024713c8cc",
@@ -89,7 +61,7 @@
   "layout_type" : "bootstrap",
   "name" : "LM Studio",
   "provenance" : {
-    "imported_at" : "2026-12-13T12:21:38Z",
+    "imported_at" : "2026-12-22T11:59:18Z",
     "source" : "local"
   },
   "provider_refs" : [
@@ -100,7 +72,7 @@
       "id" : "row_734133e59d6c4d28b826402779d4a948",
       "layout" : {
         "fill" : true,
-        "fill_min" : 360
+        "fill_min" : 420
       },
       "panels" : [
         {
